@@ -14,5 +14,12 @@ Eine einzige HTML-Datei, läuft offline im Browser, keine Installation.
 ## Hinweis
 Kein Ersatz für die amtlichen Texte – ohne Gewähr. Fehler und Vorschläge bitte als [Issue](https://github.com/jensstark/kvr-trainer/issues) melden (mit Versionsnummer und möglichst Screenshot).
 
+## Datenquellen der Reviere (Helgoland, Elbe, Schlei)
+- Seezeichen, Feuer, Küstenlinien: © OpenStreetMap-Mitwirkende / OpenSeaMap, ODbL
+- Tiefenlinien: Bundesamt für Seeschifffahrt und Hydrographie (BSH), Open Data
+- Tiefenflächen und Lotungen: EMODnet Bathymetry Consortium (EMODnet Digital Bathymetry); Elbe Cuxhaven–Otterndorf aus „1850 HRDTM 1/512 Elbe approach“ (BSH, Vermessung 2010), CC BY 4.0
+
+Übungskarten, nicht zur Navigation.
+
 ## Lizenz
 MIT – © 2026 Jens Stark, entwickelt mit Claude Opus (Anthropic). Siehe [LICENSE](LICENSE).
