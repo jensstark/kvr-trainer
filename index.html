@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<!--
+KVR-Trainer 1.7.6
+
+MIT License
+
+Copyright (c) 2026 Jens Stark
+Developed with Claude Opus (Anthropic)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVR-Trainer</title>
+<meta name="claude:search" content="Ein Lernspiel für Segler und Motorbootfahrer: Vom eigenen Boot aus erscheinen Fahrzeuge, Seezeichen, Leuchtfeuer, Brückensignale und Tafeln bei Tag, Nacht oder Nebel, dazu Schallsignale zum Anhören. Man beantwortet Fragen zu Lichterführung, Ausweichregeln, Verkehrstrennungsgebieten und Notsignalen; eine Seekarte daneben zeigt die Lage. Ähnlich einem Sportbootführerschein-Trainer für KVR, IALA A und Seeschifffahrtsstraßen-Ordnung.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1820;--panel:#12252f;--line:#21404e;--ink:#e8eef0;--dim:#93aab3;--port:#ff5a4e;--stb:#3fd68a;--warn:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible+span{outline:2px solid var(--warn);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:18px 0 10px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,48px)}
+h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
+.sub{color:var(--dim);margin:4px 0 0}
+.score{display:flex;gap:18px;font-family:"Barlow Condensed";font-size:20px}
+.score span{display:block;font-size:13px;font-family:Barlow;color:var(--dim)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:6px 0 12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:10px 14px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:22px;color:var(--dim);font-size:15px}
+.chips input:checked+span{border-color:var(--ink);color:var(--ink);background:var(--panel)}
+</style>
+<header><div class="wrap">
+ <div><h1><b>Lichter</b>, Signale &amp; <i>Seezeichen</i></h1>
+ <p class="sub">KVR-Trainer vom eigenen Boot aus – Tag, Nacht und Nebel</p></div>
+ <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
+</div>
+<div class="wrap ctl">
+ <div style="display:flex;align-items:center;gap:12px"><div class="seg" role="group" aria-label="Tageszeit">
+  <button data-m="day" aria-pressed="false">Tag</button><button data-m="night" aria-pressed="true">Nacht</button><button data-m="mix" aria-pressed="false">Gemischt</button>
+ </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.7.6</span></div>
+ <div class="chips" id="cats">
+  <label><input type="checkbox" value="ves" checked><span>Fahrzeuge erkennen</span></label>
+  <label><input type="checkbox" value="mark" checked><span>Seezeichen erkennen</span></label>
+  <label><input type="checkbox" value="pass" checked><span>Seezeichen &amp; Feuer nutzen</span></label>
+  <label><input type="checkbox" value="dec" checked><span>Ausweichen</span></label>
+  <label><input type="checkbox" value="vtg" checked><span>VTG &amp; enge Fahrwasser</span></label>
+  <label><input type="checkbox" value="fog" checked><span>Nebel, Schall &amp; Not</span></label>
+  <label><input type="checkbox" value="sss" checked><span>SeeSchStrO</span></label>
+  <label><input type="checkbox" value="nok" checked><span>Nord-Ostsee-Kanal</span></label>
+ </div>
+</div>
+</header>
+
+<style>
+main .wrap{display:grid;gap:14px}
+.view{position:relative;border-radius:10px;overflow:hidden;background:#02040a;border:1px solid var(--line)}
+canvas#cv{display:block;width:100%;height:auto}
+.pair{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start}
+.chart{margin:0}.chart canvas{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:10px;border:1px solid var(--line)}
+.chart figcaption{color:var(--dim);font-size:14px;padding-top:6px}
+@media(max-width:760px){.pair{grid-template-columns:1fr}.chart{max-width:420px}}
+.q{display:grid;gap:12px}
+.q h2{font-size:clamp(22px,3vw,30px)}
+.q h2 small{display:block;font:600 15px Barlow;color:var(--warn);margin-top:6px}
+.sit{margin:0;color:var(--dim)}
+.snd{display:none;gap:10px;flex-wrap:wrap;align-items:center}
+.snd.on{display:flex}
+.snd button{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:10px 18px;min-height:44px;font-weight:600}
+.snd button+button{background:none;color:var(--ink);border:1px solid var(--line)}
+.snd output{font:700 24px "Barlow Condensed";letter-spacing:.12em}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.opts button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:56px;text-align:left;display:flex;gap:10px;align-items:center}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts kbd{font:600 13px Barlow;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--dim);flex:none}
+.opts .box{flex:none;width:22px;height:22px;border:2px solid var(--dim);border-radius:4px;display:grid;place-items:center;font-weight:700}
+.opts button[aria-checked=true]{border-color:var(--ink)}
+.opts button[aria-checked=true] .box{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.opts button[aria-checked=true] .box::after{content:"✓"}
+.opts button.ok{border-color:var(--stb);background:#123826}
+.opts button.miss{border:2px dashed var(--stb)}
+.opts button.no{border-color:var(--port);background:#3a1714}
+.opts button:disabled{cursor:default}
+.sub2{justify-self:start;background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:10px 26px;min-height:44px;font-weight:600;display:none}
+.sub2.on{display:block}
+.fb{display:none;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.fb.on{display:grid}
+.fb h2{font-size:26px;margin-bottom:6px}
+.fb h2.ok{color:var(--stb)}.fb h2.no{color:var(--port)}
+.fb p{margin:6px 0}
+.fb .ref{color:var(--warn);font-weight:600}
+.next{margin-top:8px;background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:10px 22px;min-height:44px;font-weight:600}
+footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
+</style>
+<main><div class="wrap">
+ <div class="pair">
+  <div class="view"><canvas id="cv" aria-label="Blick vom eigenen Boot"></canvas></div>
+  <figure class="chart"><canvas id="top" width="440" height="440" aria-label="Seekarte"></canvas><figcaption id="cap">Seekarte, genordet</figcaption></figure>
+ </div>
+ <section class="q">
+  <p class="sit" id="sit"></p>
+  <div class="snd" id="snd"><button id="play">▶ Signal abspielen</button><button id="txt">Als Text zeigen</button><output id="nota"></output></div>
+  <h2 id="qq"></h2>
+  <div class="opts" id="opts"></div>
+  <button class="sub2" id="sub">Antworten</button>
+  <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
+ </section>
+</div></main>
+<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.7.6 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.</div></footer>
+
+<script>
+{
+const R=Math.PI/180;
+const n180=a=>((a%360)+540)%360-180;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const deg=a=>String(Math.round(((a%360)+360)%360)).padStart(3,'0')+'°';
+const side8=a=>['nördlich','nordöstlich','östlich','südöstlich','südlich','südwestlich','westlich','nordwestlich'][Math.round((((a%360)+360)%360)/45)%8];
+
+/* ================= Fahrzeuge ================= */
+const M=(l,h)=>({k:'mast',c:'W',l,t:0,h});
+const SD=(l,h,t,t0=0)=>[{k:'G',c:'G',l,t:t0+t,h},{k:'R',c:'R',l,t:t0-t,h}];
+const ST=(l,h,t=0)=>({k:'stern',c:'W',l,t,h});
+const TW=(l,h)=>({k:'stern',c:'Y',l,t:0,h});
+const RD=(c,l,h,t=0)=>({k:'round',c,l,t,h});
+const FL=(c,l,h,p)=>({k:'flash',c,l,t:0,h,p});
+const ISO=(k,l,h,t=0)=>({k,c:'Y',l,t,h});
+const BIG=()=>[M(25,22),M(-25,32),...SD(8,14,9),ST(-55,9)];
+const SMALL=()=>[M(5,11),...SD(0,6,3.5),ST(-17,4)];
+const HULL={
+ tiny:[{l0:-4,l1:4,b:2.6,fb:1,sup:[[-2,1,2.2]]}],
+ small:[{l0:-17,l1:17,b:7,fb:3,sup:[[-9,3,7]]}],
+ big:[{l0:-55,l1:55,b:18,fb:8,sup:[[-53,-33,17]]}],
+ fish:[{l0:-14,l1:14,b:6,fb:3,sup:[[-3,6,6.5]]}],
+ tow:[{l0:-12,l1:12,b:7,fb:3,sup:[[-4,6,7.5]]},{l0:-90,l1:-48,b:12,fb:4,sup:[]}],
+ towlong:[{l0:-12,l1:12,b:7,fb:3,sup:[[-4,6,7.5]]},{l0:-262,l1:-220,b:12,fb:4,sup:[]}],
+ push:[{l0:-10,l1:10,b:8,fb:3,sup:[[-6,3,9]]},{l0:11,l1:70,b:14,fb:3.5,sup:[]}],
+ along:[{l0:-12,l1:12,b:7,fb:3,sup:[[-4,6,7.5]]},{l0:-20,l1:26,b:11,fb:3.5,sup:[],t:-10}],
+ sail:[{l0:-5.5,l1:5.5,b:3.5,fb:1.2,sup:[]}],
+ sub:[{l0:-35,l1:35,b:7,fb:1.4,sup:[[-5,6,7.5]]}],
+ plane:[{l0:-6,l1:6,b:15,fb:.6,sup:[]}],
+ ferry:[{l0:-16,l1:16,b:9,fb:2.6,sup:[[-6,6,7]]}]
+};
+const T={
+ power_tiny:{n:'Maschinenfahrzeug unter 12 m',hull:'tiny',L:()=>[RD('W',-1,3.4),...SD(2.5,1.4,.9)],r:'Regel 23 d i',d:'Statt Topplicht und Hecklicht darf es ein weißes Rundumlicht führen, dazu Seitenlichter.'},
+ power_small:{n:'Maschinenfahrzeug unter 50 m',hull:'small',L:()=>SMALL(),r:'Regel 23 a',d:'Ein Topplicht vorn, Seitenlichter, Hecklicht. Ein zweites Topplicht ist unter 50 m Länge nicht vorgeschrieben.'},
+ power_big:{n:'Maschinenfahrzeug, wahrscheinlich 50 m oder länger',hull:'big',L:()=>BIG(),r:'Regel 23 a',d:'Zwei Topplichter, das achtere höher als das vordere, dazu Seitenlichter und Hecklicht. Aus der Stellung der Topplichter liest man den Kurs ab.'},
+ sail:{n:'Segelfahrzeug',hull:'sail',vars:3,L:v=>v==0?[...SD(3,1.6,1.7),ST(-5.5,1.4)]:v==1?[{k:'G',c:'G',l:.5,t:.35,h:15.6},{k:'R',c:'R',l:.5,t:-.35,h:15.6},{k:'stern',c:'W',l:.2,t:0,h:15.6}]:[RD('R',.5,16.6),RD('G',.5,15.2),...SD(3,1.6,1.7),ST(-5.5,1.4)],r:'Regel 25',d:'Nur Seitenlichter und Hecklicht, kein Topplicht. Unter 20 m auch als Dreifarbenlaterne im Masttopp; wahlweise zusätzlich Rot über Grün rundum (nie zusammen mit der Dreifarbenlaterne).'},
+ motorsail:{n:'Segelfahrzeug unter Maschine',hull:'sail',L:()=>[M(.5,9),...SD(3,1.6,1.7),ST(-5.5,1.4)],day:[{s:'coneD',l:3.2,h:9}],dk:'motorsail',dn:'Segelfahrzeug, das zugleich mit Maschine fährt',r:'Regel 25 e, 23',d:'Es gilt als Maschinenfahrzeug: nachts Topplicht, Seitenlichter, Hecklicht. Am Tage vorn ein Kegel mit der Spitze nach unten.'},
+ tow:{n:'Schleppverband, Schlepplänge bis 200 m',hull:'tow',L:()=>[M(6,13),M(6,11),...SD(2,6,4),ST(-12,4),TW(-12,5.6),...SD(-52,3,6),ST(-90,3)],r:'Regel 24 a, e',d:'Schlepper: zwei Topplichter senkrecht übereinander, Seitenlichter, Hecklicht und darüber das gelbe Schlepplicht. Anhang: Seitenlichter und Hecklicht.'},
+ tow_long:{n:'Schleppverband, Schlepplänge über 200 m',hull:'towlong',L:()=>[M(6,15),M(6,13),M(6,11),...SD(2,6,4),ST(-12,4),TW(-12,5.6),...SD(-224,3,6),ST(-262,3)],day:[{s:'dia',l:6,h:9},{s:'dia',l:-241,h:6}],dk:'towlong',dn:'Schleppverband über 200 m',r:'Regel 24 a, e',d:'Nachts drei Topplichter senkrecht übereinander statt zwei. Am Tage je ein Rhombus auf Schlepper und Anhang – also zwei Rhomben, wenn beide in Sicht sind.'},
+ push:{n:'Schubverband (nicht starr verbunden)',hull:'push',L:()=>[M(3,13),M(3,11),...SD(0,6,4),ST(-10,4),...SD(68,4,7)],r:'Regel 24 c, f',d:'Schubschiff: zwei Topplichter übereinander, Seitenlichter, Hecklicht – aber kein gelbes Schlepplicht. Das geschobene Fahrzeug führt vorn Seitenlichter.'},
+ along:{n:'Längsseits schleppender Verband',hull:'along',L:()=>[M(6,13),M(6,11),...SD(2,6,4),ST(-12,4),...SD(24,3,5.5,-10),ST(-20,3,-10)],r:'Regel 24 c, f',d:'Schlepper: zwei Topplichter übereinander, Seitenlichter, Hecklicht, kein Schlepplicht. Das längsseits geschleppte Fahrzeug: vorn Seitenlichter und ein Hecklicht.'},
+ trawl:{n:'Trawler beim Fischen (mit Fahrt durchs Wasser)',hull:'fish',L:()=>[RD('G',4,10),RD('W',4,8),...SD(1,4.5,3.5),ST(-14,3.5)],day:[{s:'hour',l:4,h:9.5}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 b',d:'Grün über Weiß rundum; Seitenlichter und Hecklicht nur bei Fahrt durchs Wasser. Unter 50 m ist das achtere Topplicht freigestellt. Am Tage ein Stundenglas.'},
+ trawl_big:{n:'Trawler ab 50 m beim Fischen (mit Fahrt durchs Wasser)',hull:'big',L:()=>[RD('G',25,20),RD('W',25,17.5),M(-25,30),...SD(8,14,9),ST(-55,9)],day:[{s:'hour',l:25,h:20}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 b',d:'Grün über Weiß rundum und ein Topplicht achterlicher und höher als das grüne Licht; bei Fahrt durchs Wasser Seitenlichter und Hecklicht. Am Tage ein Stundenglas.'},
+ fish:{n:'Fischendes Fahrzeug, nicht trawlend (mit Fahrt durchs Wasser)',hull:'fish',L:()=>[RD('R',4,10),RD('W',4,8),...SD(1,4.5,3.5),ST(-14,3.5)],day:[{s:'hour',l:4,h:9.5}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 c',d:'Rot über Weiß rundum; Seitenlichter und Hecklicht nur bei Fahrt durchs Wasser. Am Tage ein Stundenglas.'},
+ fish_still:{n:'Fischendes Fahrzeug ohne Fahrt durchs Wasser',hull:'fish',side:0,L:()=>[RD('R',4,10),RD('W',4,8)],day:[{s:'hour',l:4,h:9.5}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 c',d:'Rot über Weiß rundum; ohne Fahrt durchs Wasser keine Seitenlichter und kein Hecklicht. Am Tage ein Stundenglas.'},
+ fish_gear:{n:'Fischendes Fahrzeug, Fanggerät über 150 m ausgebracht',hull:'fish',L:()=>[RD('R',4,10),RD('W',4,8),RD('W',4,6,4.5),...SD(1,4.5,3.5),ST(-14,3.5)],day:[{s:'hour',l:4,h:9.5},{s:'coneU',l:4,h:6,t:4.5}],dk:'fishgear',dn:'Fischendes Fahrzeug mit Fanggerät über 150 m',r:'Regel 26 c ii',d:'Zusätzlich zu Rot über Weiß ein weißes Rundumlicht in Richtung des Fanggeräts; am Tage dort ein Kegel mit der Spitze nach oben.'},
+ nuc:{n:'Manövrierunfähiges Fahrzeug (mit Fahrt durchs Wasser)',hull:'big',L:()=>[RD('R',25,25),RD('R',25,22),...SD(8,14,9),ST(-55,9)],day:[{s:'ball',l:25,h:24.5},{s:'ball',l:25,h:21}],dk:'nuc',dn:'Manövrierunfähiges Fahrzeug',r:'Regel 27 a',d:'Zwei rote Rundumlichter übereinander, keine Topplichter; bei Fahrt durchs Wasser zusätzlich Seitenlichter und Hecklicht. Am Tage zwei Bälle.'},
+ nuc_still:{n:'Manövrierunfähiges Fahrzeug ohne Fahrt durchs Wasser',hull:'big',side:0,L:()=>[RD('R',25,25),RD('R',25,22)],day:[{s:'ball',l:25,h:24.5},{s:'ball',l:25,h:21}],dk:'nuc',dn:'Manövrierunfähiges Fahrzeug',r:'Regel 27 a',d:'Nur die zwei roten Rundumlichter, ohne Seiten- und Hecklichter. Am Tage zwei Bälle übereinander.'},
+ ram:{n:'Manövrierbehindertes Fahrzeug (mit Fahrt durchs Wasser)',hull:'big',L:()=>[...BIG(),RD('R',5,20.5),RD('W',5,18),RD('R',5,15.5)],day:[{s:'ball',l:5,h:20.5},{s:'dia',l:5,h:17.5},{s:'ball',l:5,h:14.5}],dk:'ram',dn:'Manövrierbehindertes Fahrzeug',r:'Regel 27 b',d:'Rot–Weiß–Rot rundum übereinander; bei Fahrt durchs Wasser zusätzlich Topplicht(er), Seitenlichter und Hecklicht. Am Tage Ball–Rhombus–Ball.'},
+ dredge:{n:'Baggerschiff / Unterwasserarbeiten',hull:'big',side:0,vars:2,L:v=>{const s=v?1:-1;return [RD('R',0,20.5),RD('W',0,18),RD('R',0,15.5),RD('R',0,13.5,-9*s),RD('R',0,11.5,-9*s),RD('G',0,13.5,9*s),RD('G',0,11.5,9*s)]},day:v=>{const s=v?1:-1;return [{s:'ball',l:0,h:20.5},{s:'dia',l:0,h:17.5},{s:'ball',l:0,h:14.5},{s:'ball',l:0,h:13.5,t:-9*s},{s:'ball',l:0,h:11,t:-9*s},{s:'dia',l:0,h:13.5,t:9*s},{s:'dia',l:0,h:10.5,t:9*s}]},dk:'dredge',dn:'Baggerschiff / Unterwasserarbeiten',r:'Regel 27 d',d:'Rot–Weiß–Rot (Ball–Rhombus–Ball) wie manövrierbehindert; zwei rote Lichter bzw. Bälle zeigen die behinderte Seite, zwei grüne Lichter bzw. Rhomben die Seite, an der man passieren darf.'},
+ divers:{n:'Fahrzeug bei Taucherarbeiten',hull:'tiny',dayOnly:1,L:()=>[],day:[{s:'flagA',l:0,h:3.5}],dk:'divers',dn:'Fahrzeug bei Taucherarbeiten',r:'Regel 27 e',d:'Kann ein kleines Fahrzeug die Signale nach Regel 27 d nicht führen: Flagge „A“ des Internationalen Signalbuchs als mindestens 1 m hohe feste Tafel, rundum sichtbar. Langsam und mit Abstand vorbei.'},
+ cbd:{n:'Tiefgangbehindertes Fahrzeug',hull:'big',L:()=>[...BIG(),RD('R',5,20.5),RD('R',5,18),RD('R',5,15.5)],day:[{s:'cyl',l:5,h:19}],dk:'cbd',dn:'Tiefgangbehindertes Fahrzeug',r:'Regel 28',d:'Lichter eines Maschinenfahrzeugs, dazu drei rote Rundumlichter übereinander. Am Tage ein Zylinder.'},
+ pilot:{n:'Lotsenfahrzeug im Lotsdienst',hull:'small',night:1,L:()=>[RD('W',2,10.5),RD('R',2,8.5),...SD(0,5,3.5),ST(-17,3)],r:'Regel 29',d:'Weiß über Rot rundum am Masttopp, dazu Seitenlichter und Hecklicht, aber kein Topplicht.'},
+ anchor:{n:'Ankerlieger, 100 m oder länger',hull:'big',side:0,L:()=>[RD('W',52,13),RD('W',-53,9),...[-40,-20,0,20,40].map(l=>({k:'deck',c:'W',l,t:0,h:8.6}))],day:[{s:'ball',l:40,h:14}],dk:'anchor',dn:'Ankerlieger',r:'Regel 30 a, c',d:'Vorn ein weißes Rundumlicht, achtern ein niedrigeres; ab 100 m Länge zusätzlich die Arbeits- bzw. Decksbeleuchtung (Regel 30 c). Am Tage ein Ball vorn.'},
+ anchor_small:{n:'Ankerlieger unter 50 m',hull:'small',side:0,L:()=>[RD('W',12,9)],day:[{s:'ball',l:12,h:9}],dk:'anchor',dn:'Ankerlieger',r:'Regel 30 b',d:'Unter 50 m genügt ein weißes Rundumlicht dort, wo es am besten gesehen wird. Am Tage ein Ball.'},
+ aground:{n:'Festgekommenes Fahrzeug',hull:'big',side:0,L:()=>[RD('W',52,13),RD('W',-53,9),RD('R',5,21),RD('R',5,18.5)],day:[{s:'ball',l:5,h:21.5},{s:'ball',l:5,h:18.5},{s:'ball',l:5,h:15.5}],dk:'aground',dn:'Festgekommenes Fahrzeug',r:'Regel 30 d',d:'Ankerlichter plus zwei rote Rundumlichter übereinander. Am Tage drei Bälle übereinander.'},
+ mine:{n:'Minenräumfahrzeug',hull:'big',L:()=>[...BIG(),RD('G',25,26),RD('G',25,23.5,5.5),RD('G',25,23.5,-5.5)],day:[{s:'ball',l:25,h:26},{s:'ball',l:25,h:23.5,t:5.5},{s:'ball',l:25,h:23.5,t:-5.5}],dk:'mine',dn:'Minenräumfahrzeug',r:'Regel 27 f',d:'Lichter eines Maschinenfahrzeugs plus drei grüne Rundumlichter: eins am Vormasttopp, je eins an den Rahnocken. Nicht näher als 1000 m herangehen.'},
+ hover:{n:'Luftkissenfahrzeug (ohne Verdrängung)',hull:'small',night:1,L:()=>[...SMALL(),FL('Y',-4,12)],r:'Regel 23 b',d:'Lichter eines Maschinenfahrzeugs plus ein gelbes Rundum-Funkellicht.'},
+ dg:{n:'Fahrzeug mit bestimmten gefährlichen Gütern',sss:1,hull:'big',L:()=>[...BIG(),RD('R',5,20)],day:[{s:'flagB',l:25,h:25}],dk:'dg',dn:'Fahrzeug mit gefährlichen Gütern',r:'SeeSchStrO Anlage II Nr. 6',d:'Zusätzlich ein rotes Rundumlicht; am Tage die Flagge „B“. Gilt auch vor Anker und festgemacht.'},
+ zoll:{n:'Zollfahrzeug',sss:1,hull:'small',L:()=>[...SMALL(),RD('G',-4,15),RD('G',-4,13.5),RD('G',-4,12)],day:[{s:'flagG',l:-4,h:13}],dk:'zoll',dn:'Zollfahrzeug',r:'SeeSchStrO Anlage II Nr. 2',d:'Drei grüne Rundumlichter senkrecht übereinander zusätzlich zu den KVR-Lichtern; am Tage eine viereckige grüne Flagge.'},
+ sub:{n:'U-Boot der Marine in Überwasserfahrt',hull:'sub',night:1,L:()=>[M(1,8.6),FL('Y',1,9.6,.62),...SD(3,6.4,2),ST(-5,6.4)],r:'KVR Regel 1 c und e; Sondervorschriften für Fahrzeuge der Bundeswehr (Nachrichten für Seefahrer)',d:'Die Lichter eines Maschinenfahrzeugs, aber zusammengedrängt am Turm: ein Topplicht, Hecklicht hinten am Turm. Kann es nicht sicher erkannt werden, zeigt es zusätzlich mindestens 0,9 m über dem Topplicht ein gelbes Rundum-Licht mit 90 bis 105 Blitzen pro Minute. Achtung Verwechslung: Luftkissenfahrzeuge zeigen gelbes Funkellicht mit 120 oder mehr pro Minute.'},
+ sub_d:{n:'U-Boot der Marine in Überwasserfahrt',hull:'sub',dayOnly:1,L:()=>[M(1,8.6),...SD(3,6.4,2),ST(-5,6.4)],day:[{s:'none',l:0,h:0}],dk:'sub_d',dn:'U-Boot in Überwasserfahrt',r:'KVR Regel 1 c und e',d:'Am Tage keine besonderen Signalkörper – erkennbar am flachen Rumpf mit Turm.'},
+ seaplane:{n:'Wasserflugzeug auf dem Wasser',hull:'plane',L:()=>[M(1,4.2),...SD(0,3.4,7.5),ST(-6,4.6)],day:[{s:'none',l:0,h:0}],dk:'seaplane',dn:'Wasserflugzeug auf dem Wasser',r:'KVR Regel 18 e, Regel 31',d:'Kann es die vorgeschriebenen Lichter nicht führen, führt es Lichter, die ihnen so nahe wie möglich kommen: Topplicht, Seitenlichter an den Flügelspitzen, Hecklicht. Es muss sich in der Regel von allen Fahrzeugen gut klar halten und darf deren Manöver nicht behindern; besteht Kollisionsgefahr, gelten die Ausweichregeln.'},
+ ferry_free:{n:'Freifahrende Fähre in Fahrt (NOK, Trave, Warnow)',sss:1,night:1,hull:'ferry',L:()=>[M(4,10),...SD(0,7,4.5),ST(-16,4),ISO('iso',0,12),ISO('isoSF',15,4,4.5),ISO('isoSA',-15,4,4.5),ISO('isoPF',15,4,-4.5),ISO('isoPA',-15,4,-4.5)],r:'SeeSchStrO Anlage II Nr. 5.2',d:'Gelbe Gleichtaktlichter: eines im Topp und je eines vorn und hinten an jeder Seite; die Ecklichter sind nur von außen zu sehen (im Spiel: vordere Ecken von vorn bis etwas achterlicher als querab, hintere von achtern bis etwas vorlicher als querab). Dazu die Lichter nach den KVR.'},
+ ferry:{n:'Nicht freifahrende Fähre in Fahrt',sss:1,night:1,hull:'small',L:()=>[...SMALL(),RD('G',-4,14),RD('W',-4,12.5)],r:'SeeSchStrO Anlage II Nr. 5.1',d:'Grün über Weiß rundum zusätzlich zu den KVR-Lichtern.'},
+ police:{n:'Behördenfahrzeug im Einsatz bzw. DGzRS',sss:1,night:1,hull:'small',L:()=>[...SMALL(),FL('B',-4,11.5)],r:'SeeSchStrO Anlage II Nr. 1',d:'Blaues Funkellicht bei polizeilichen Aufgaben (bzw. DGzRS bei Rettungseinsätzen), zusätzlich zu den normalen Lichtern.'}
+};
+const dayOf=(t,v)=>typeof t.day=='function'?t.day(v):(t.day||[]);
+const ASP={vorn:{lb:'von vorn',r:[-1.5,1.5]},stb:{lb:'Steuerbordseite',r:[35,100]},bb:{lb:'Backbordseite',r:[-100,-35]},ach:{lb:'von achtern',r:[150,210]}};
+const visible=(L,phi,tt)=>L.filter(x=>{const a=Math.abs(phi);
+ if(x.k=='mast')return a<=112.5; if(x.k=='G')return phi>=-3&&phi<=112.5; if(x.k=='R')return phi<=3&&phi>=-112.5;
+ if(x.k=='stern')return a>=112.5; if(x.k=='flash'){const p=x.p||.5;return tt==null||(tt%p)<p/2}
+ if(x.k.startsWith('iso')&&x.k!='iso'){const sd=x.k[3]=='S'?phi>=-3:phi<=3,fw2=x.k[4]=='F'?a<=112.5:a>=67.5;return sd&&fw2&&(tt==null||(tt%2)<1)} if(x.k=='iso')return tt==null||(tt%2)<1; return true});
+const sig=(L,phi)=>{const v=visible(L,phi).slice().sort((a,b)=>b.h-a.h);return v.map(x=>x.c+(x.k=='flash'?'~':x.k.startsWith('iso')?'=':'')+(x.k=='round'&&Math.abs((x.t||0)*Math.cos(phi*R))>1.5?'s':'')).join('')+':'+v.length};
+
+/* ================= Seezeichen ================= */
+const seqOf=(c,parts)=>parts.map((d,i)=>[d,i%2?null:c]);
+const grp=(n,on,off,P)=>{const a=[];for(let i=0;i<n;i++)a.push(on,off);a[a.length-1]=P-(n*on+(n-1)*off);return a};
+const CH={
+ Fl:(c,P)=>({lb:`Fl ${c} ${P}s`,s:seqOf(c,[.5,P-.5])}),
+ Fl2:(c,P)=>({lb:`Fl(2) ${c} ${P}s`,s:seqOf(c,grp(2,.5,1,P))}),
+ Fl3:(c,P)=>({lb:`Fl(3) ${c} ${P}s`,s:seqOf(c,grp(3,.5,1,P))}),
+ Fl21:c=>({lb:`Fl(2+1) ${c} 10s`,s:seqOf(c,[.5,.5,.5,1.5,.5,6.5])}),
+ Q:c=>({lb:`Q ${c}`,s:seqOf(c,[.5,.5])}),
+ VQ:c=>({lb:`VQ ${c}`,s:seqOf(c,[.25,.25])}),
+ Qn:(n,P,v)=>({lb:`${v?'VQ':'Q'}(${n}) ${P}s`,s:seqOf('W',grp(n,v?.25:.5,v?.25:.5,P))}),
+ QS:v=>({lb:v?'VQ(6)+LFl 10s':'Q(6)+LFl 15s',s:seqOf('W',(()=>{const a=[];const o=v?.25:.5;for(let i=0;i<6;i++)a.push(o,o);a.push(2,(v?10:15)-6*2*o-2);return a})())}),
+ Iso:(c,P)=>({lb:`Iso ${c} ${P}s`,s:seqOf(c,[P/2,P/2])}),
+ Oc:(c,P)=>({lb:`Oc ${c} ${P}s`,s:seqOf(c,[P*.75,P*.25])}),
+ LFl:c=>({lb:`LFl ${c} 10s`,s:seqOf(c,[2,8])}),
+ MoA:()=>({lb:'Mo(A) W 8s',s:seqOf('W',[.5,.5,1.5,5.5])}),
+ Wreck:()=>({lb:'Oc.Al.Bu.Y 3s',s:[[1,'B'],[.5,null],[1,'Y'],[.5,null]]})
+};
+const lat=c=>pick([CH.Fl(c,4),CH.Fl2(c,6),CH.Fl3(c,10),CH.Q(c),CH.Oc(c,4),CH.Iso(c,4)]);
+const MK={
+ port:{n:'Backbord-Lateralzeichen',ch:()=>lat('R'),d:'Rote Stumpftonne, Toppzeichen roter Zylinder, rotes Feuer beliebiger Kennung außer Fl(2+1).',r:'IALA A'},
+ stb:{n:'Steuerbord-Lateralzeichen',ch:()=>lat('G'),d:'Grüne Spitztonne, Toppzeichen grüner Kegel Spitze oben, grünes Feuer beliebiger Kennung außer Fl(2+1).',r:'IALA A'},
+ prefP:{n:'Abzweigungszeichen, Backbordseite des Hauptfahrwassers',ch:()=>CH.Fl21('R'),d:'Rot mit grünem Band, Toppzeichen roter Zylinder, Feuer Fl(2+1) R. Für das Hauptfahrwasser eine Backbordtonne, für das abzweigende Fahrwasser eine Steuerbordtonne.',r:'IALA A, SeeSchStrO Anlage I B.13'},
+ prefS:{n:'Abzweigungszeichen, Steuerbordseite des Hauptfahrwassers',ch:()=>CH.Fl21('G'),d:'Grün mit rotem Band, Toppzeichen grüner Kegel, Feuer Fl(2+1) G. Für das Hauptfahrwasser eine Steuerbordtonne, für das abzweigende Fahrwasser eine Backbordtonne.',r:'IALA A, SeeSchStrO Anlage I B.13'},
+ prickP:{n:'Backbord-Pricke',day:1,d:'Pricke bzw. Stange mit Besen aufwärts – Backbordseite des Fahrwassers (z. B. auf der Schlei).',r:'SeeSchStrO Anlage I B.11'},
+ prickS:{n:'Steuerbord-Stangenzeichen',day:1,d:'Stange mit Besen abwärts – Steuerbordseite des Fahrwassers. „Pricke“ heißt in der SeeSchStrO nur das Backbordzeichen.',r:'SeeSchStrO Anlage I B.11'},
+ N:{n:'Nord-Kardinalzeichen',ch:()=>pick([CH.Q('W'),CH.VQ('W')]),d:'Schwarz über Gelb, zwei Kegel Spitzen oben. Weißes Funkelfeuer ununterbrochen (Q oder VQ). Fahrbares Wasser im Norden.',r:'IALA A'},
+ E:{n:'Ost-Kardinalzeichen',ch:()=>pick([CH.Qn(3,10),CH.Qn(3,5,1)]),d:'Schwarz–Gelb–Schwarz, Kegel Grund an Grund. Kennung Q(3) 10s oder VQ(3) 5s („3 Uhr“). Fahrbares Wasser im Osten.',r:'IALA A'},
+ S:{n:'Süd-Kardinalzeichen',ch:()=>pick([CH.QS(0),CH.QS(1)]),d:'Gelb über Schwarz, Kegel Spitzen unten. Kennung Q(6)+LFl 15s oder VQ(6)+LFl 10s („6 Uhr“ plus Langblitz). Fahrbares Wasser im Süden.',r:'IALA A'},
+ W:{n:'West-Kardinalzeichen',ch:()=>pick([CH.Qn(9,15),CH.Qn(9,10,1)]),d:'Gelb–Schwarz–Gelb, Kegel Spitze an Spitze. Kennung Q(9) 15s oder VQ(9) 10s („9 Uhr“). Fahrbares Wasser im Westen.',r:'IALA A'},
+ iso:{n:'Einzelgefahrenzeichen',ch:()=>pick([CH.Fl2('W',5),CH.Fl2('W',10)]),d:'Schwarz mit roten Bändern, zwei schwarze Bälle. Weißes Feuer Fl(2). Kleine Gefahrenstelle direkt unter dem Zeichen, ringsum fahrbares Wasser.',r:'IALA A'},
+ safe:{n:'Mitte-Fahrwasser-/Ansteuerungszeichen',ch:()=>pick([CH.Iso('W',8),CH.Oc('W',6),CH.LFl('W'),CH.MoA()]),d:'Rot-weiß senkrecht gestreift, ein roter Ball. Weißes Feuer Iso, Oc, LFl 10s oder Mo(A). Ringsum fahrbares Wasser.',r:'IALA A'},
+ spec:{n:'Sonderzeichen',ch:()=>pick([CH.Fl('Y',5),{lb:'Fl(4) Y 12s',s:seqOf('Y',grp(4,.5,1,12))}]),d:'Gelb, gelbes liegendes Kreuz, gelbes Feuer. Kennzeichnet ein Sondergebiet (z. B. Sperrgebiet, Leitung) – Seekarte beachten.',r:'IALA A'},
+ wreck:{n:'Wrack-Notbezeichnung (neue Gefahr)',ch:()=>CH.Wreck(),d:'Blau-gelb senkrecht gestreift, gelbes stehendes Kreuz, abwechselnd blaues und gelbes Feuer. Neu entdeckte, noch nicht bekannt gemachte Gefahr – weiträumig meiden.',r:'IALA A'}
+};
+
+/* ================= Zustand ================= */
+let mode='night',cats=new Set(['ves','mark','pass','dec','vtg','fog','sss','nok']),Q=null,answered=false,sel=new Set();
+let S={ok:0,n:0,st:0,best:0};
+const okS=s=>s&&typeof s.ok=='number'&&typeof s.n=='number';
+let got=false;
+try{const m=document.cookie.match(/(?:^|; )kvrscore=([^;]*)/);if(m){const s=JSON.parse(decodeURIComponent(m[1]));if(okS(s)){S=s;got=true}}}catch(e){}
+if(!got)try{const s=JSON.parse(localStorage.getItem('kvr-trainer-v1'));if(okS(s))S=s}catch(e){}
+const save=()=>{const v=JSON.stringify(S);
+ try{document.cookie=`kvrscore=${encodeURIComponent(v)}; Max-Age=31536000; Path=/; SameSite=None; Secure; Partitioned`}catch(e){}
+ try{localStorage.setItem('kvr-trainer-v1',v)}catch(e){}};
+const isNight=()=>mode=='night'?true:mode=='day'?false:Math.random()<.5;
+const mkQ=o=>Object.assign({b:0,ans:[],opts:[],multi:false,kind:'plain',chart:'pos'},o,{ans:[].concat(o.ans)});
+const HINT_MV='<p>Unterscheiden: Tonnen- und Leuchtfeuer haben in der Regel eine Kennung (blinken im Takt), Fahrzeuglichter brennen fest. Ausnahmen: Festfeuer (meist an Land und auf Molen) und Funkellichter an Fahrzeugen (z. B. Blau, Gelb). Am Tage: Tonnenform und Toppzeichen gegen Rumpf und Signalkörper.</p>';
+const MKN=()=>new Set(Object.values(MK).map(m=>m.n));
+const MMV={sail:'„Rot und Grün, doch oben leer – da kommt ein Segler her.“ (Oben leer heißt: kein weißes Topplicht.)',tow:'„Gelb überm Hecklicht – zwischen beiden fahr ich nicht.“ (Nicht zwischen Schlepper und Anhang durch.)',tow_long:'„Gelb überm Hecklicht – zwischen beiden fahr ich nicht.“ (Nicht zwischen Schlepper und Anhang durch.)',trawl:'„Grün über Weiß, Fischlein beiß.“',trawl_big:'„Grün über Weiß, Fischlein beiß.“',ram:'„Rot-Weiß-Rot, Manöver in Not.“',dredge:'„Rot-Weiß-Rot, Manöver in Not.“',pilot:'„Mütze weiß, Nase rot – Lotsenboot.“',nuc:'„Rot über Rot – der Kapitän ist tot.“ (deutsche Fassung von „Red over red – the captain is dead“)',nuc_still:'„Rot über Rot – der Kapitän ist tot.“ (deutsche Fassung von „Red over red – the captain is dead“)'};
+const MMK={N:1,E:1,S:1,W:1};
+const mmText=()=>{const a=[];
+ if(Q.v&&MMV[Q.v.k]&&Q.night&&!(Q.v.k=='sail'&&((Q.v.var||0)!=0||Math.abs(Q.v.phi)>112.5)))a.push(MMV[Q.v.k]+(['trawl','trawl_big'].includes(Q.v.k)?' Vorsicht: Grün über Weiß zeigt auf Seeschifffahrtsstraßen auch die nicht freifahrende Fähre.':''));
+ if(Q.m&&MMK[Q.m.k])a.push('Toppzeichen: Die Kegelspitzen zeigen auf die schwarzen Teile der Tonne.');
+ if(Q.sound=='L|KKKK')a.push('Vier kurze Töne – Lotse.');
+ if(Q.mm15)a.push('„Rot vor Grün lass weiterzieh\'n – Grün vor Rot, sonst gibt\'s Not.“ Gemeint ist dein Licht vor seinem: Siehst du sein rotes Licht, liegt dein grünes ihm gegenüber – er ist an deiner Steuerbordseite, du musst ausweichen.');
+ return a.length?'<p><b>Merkspruch:</b> '+a.join(' ')+'</p>':''};
+const multiQ=(trueP,falseP,nT,total)=>{const t=shuf(trueP).slice(0,nT),f=shuf(falseP).slice(0,total-t.length);return {opts:shuf([...t,...f]),ans:t,multi:true}};
+
+/* ================= Fahrzeuge erkennen ================= */
+function vesPool(night){const sss=cats.has('sss');return Object.keys(T).filter(k=>{const t=T[k];if(t.nok||t.sss&&!sss)return false;
+ if(night)return !t.dayOnly; return dayOf(t,0).length&&!t.night})}
+const lab=(k,a)=>T[k].n+(a?' · '+ASP[a].lb:'');
+function genVes(night){
+ const pool=vesPool(night);
+ if(!night){
+  const k=pick(pool),t=T[k],v=t.vars?Math.floor(Math.random()*t.vars):0,phi=pick([rnd(30,100),rnd(-100,-30),rnd(-30,30)]);
+  const keys=[...new Set(pool.map(x=>T[x].dk))].filter(x=>x!=t.dk);
+  const opts=shuf([t.dn,...shuf(keys).slice(0,3).map(d=>T[pool.find(x=>T[x].dk==d)].dn)]);
+  return mkQ({cat:'ves',kind:'ves',night,v:{k,phi,var:v,boom:pick([-1,1])},prompt:'Was ist das?',sit:'Am Tage in Sicht, etwa recht voraus.',opts:shuf([...opts.slice(0,3),pick(Object.values(MK)).n].concat(opts.includes(t.dn)&&!opts.slice(0,3).includes(t.dn)?[t.dn]:[])).slice(0,5),ans:t.dn,
+   exp:`<p><b>${t.n}.</b> ${t.d}</p><p class="ref">${t.r}</p>`});
+ }
+ for(let tries=0;tries<120;tries++){
+  const k=pick(pool),t=T[k],v=t.vars?Math.floor(Math.random()*t.vars):0;
+  const ak=t.side===0?null:pick(Object.keys(ASP)),phi=ak?rnd(...ASP[ak].r):rnd(-180,180);
+  const s=sig(t.L(v),phi),match=new Set(),cand=[];
+  for(const k2 of pool){const t2=T[k2];const as=t2.side===0?[null]:Object.keys(ASP);
+   for(const a2 of as){const ph=a2==ak?phi:a2?(ASP[a2].r[0]+ASP[a2].r[1])/2:phi;let same=false;
+    for(let v2=0;v2<(t2.vars||1);v2++)if(sig(t2.L(v2),ph)==s)same=true;
+    const lb=lab(k2,a2);if(same)match.add(lb);else cand.push({lb,same:k2==k,asp:a2==ak})}}
+  if(match.size>4)continue;
+  const total=Math.min(6,Math.max(4,match.size+2));
+  let ds=[...shuf(cand.filter(c=>c.same)).slice(0,1),...shuf(cand.filter(c=>!c.same&&c.asp)).slice(0,2)];
+  const rest=shuf(cand.filter(c=>!ds.includes(c)));while(ds.length<total-match.size&&rest.length)ds.push(rest.pop());ds=ds.slice(0,Math.max(1,total-match.size));
+  const ans=[...match],multi=ans.length>1;
+  const asTxt=ak?` Gesehen von ${ak=='vorn'?'vorn: beide Seitenlichter, es kommt direkt auf dich zu':ak=='stb'?'seiner Steuerbordseite: grünes Seitenlicht, es läuft von links nach rechts':ak=='bb'?'seiner Backbordseite: rotes Seitenlicht, es läuft von rechts nach links':'achtern: Hecklicht, es läuft von dir weg'}.`:'';
+  const others=multi?`<p>Genau so sehen aus dieser Richtung auch aus: ${ans.filter(a=>a!=lab(k,ak)).map(esc).join('; ')}. Nachts allein an den Lichtern nicht zu unterscheiden.</p>`:'';
+  return mkQ({cat:'ves',kind:'ves',night:true,v:{k,phi,var:v},prompt:multi?'Was kann das sein?':(ak?'Was ist das – und welche Seite siehst du?':'Was ist das?'),sit:'Nachts in Sicht, etwa recht voraus.',
+   opts:shuf([...ans,...ds.slice(0,Math.max(1,ds.length-1)).map(c=>c.lb),pick(Object.values(MK).filter(m=>!m.day)).n]),ans,multi,exp:`<p>Gezeigt: <b>${esc(lab(k,ak))}</b>. ${t.d}${asTxt}</p>${others}<p class="ref">${t.r}${ak?', Sektoren nach Regel 21':''}</p>`});
+ }
+ return genMark(night);
+}
+
+/* ================= Seezeichen erkennen ================= */
+function genMark(night){
+ const keys=Object.keys(MK).filter(k=>!(night&&MK[k].day)),k=pick(keys),m=MK[k],ch=m.ch?m.ch():null;
+ const vp=Object.keys(T).filter(x=>!T[x].nok&&(cats.has('sss')||!T[x].sss)&&(night?!T[x].dayOnly:dayOf(T[x],0).length&&!T[x].night)),vl=night?T[pick(vp)].n:T[pick(vp)].dn;
+ const opts=shuf([m.n,...shuf(keys.filter(x=>x!=k)).slice(0,2).map(x=>MK[x].n),vl]);
+ return mkQ({cat:'mark',kind:'mark',chart:'mark',night,m:{k,ch},b:rnd(-20,20),prompt:'Was ist das?',sit:night?'Nachts ein Licht in Sicht – beobachte es ein paar Sekunden.':'Voraus etwas in Sicht.',
+  opts,ans:m.n,exp:`<p><b>${m.n}</b>${ch?` – Kennung hier: <b>${ch.lb}</b>`:''}. ${m.d}</p><p class="ref">${m.r}</p>`});
+}
+
+/* ================= Seezeichen & Feuer nutzen ================= */
+function genPass(night){
+ const pool=['lat','lat','card','isosafe','pref','dredge',...(night?['lead','lead','range','range']:['prick','prick'])];
+ const c=pick(pool);
+ if(c=='lead')return genLead();
+ if(c=='range')return genRange();
+ if(c=='dredge'){
+  const v=Math.floor(Math.random()*2),phi=pick([rnd(-45,45),rnd(140,220)]),s=v?1:-1;
+  const gx=-(9*s)*Math.cos(phi*R),right=gx>0;
+  const opts=['Links an ihm vorbei (aus deiner Sicht)','Rechts an ihm vorbei (aus deiner Sicht)','Auf beiden Seiten möglich','Gar nicht – mindestens 1000 m Abstand halten'];
+  return mkQ({cat:'pass',kind:'ves',night,v:{k:'dredge',phi,var:v},prompt:'Wo passierst du dieses Fahrzeug?',sit:night?'Nachts voraus ein Fahrzeug bei der Arbeit, ohne Fahrt durchs Wasser.':'Voraus ein Fahrzeug bei der Arbeit, ohne Fahrt durchs Wasser.',opts,ans:opts[right?1:0],
+   exp:`<p><b>Baggerschiff / Unterwasserarbeiten.</b> ${night?'Die zwei grünen Rundumlichter':'Die zwei Rhomben'} zeigen die Seite, an der du passieren darfst; ${night?'die zwei roten':'die zwei Bälle'} die behinderte Seite. Hier liegt die freie Seite aus deiner Sicht ${right?'rechts':'links'}. Die 1000 m gelten für Minenräumer, nicht hier.</p><p class="ref">KVR Regel 27 d</p>`});
+ }
+ let k,inb=null,opts,ans,sit,why;
+ if(c=='lat'||c=='prick'||c=='pref'){
+  k=c=='lat'?pick(['port','stb']):c=='prick'?pick(['prickP','prickS']):pick(['prefP','prefS']);
+  const portish=['port','prickP','prefP'].includes(k);
+  inb=Math.random()<.6;
+  sit=(inb?'Du läufst von See kommend in Betonnungsrichtung ein':'Du läufst aus, also gegen die Betonnungsrichtung')+(c=='pref'?' und willst im Hauptfahrwasser bleiben.':'.');
+  ans=portish==inb?'An Backbord lassen':'An Steuerbord lassen';
+  opts=['An Backbord lassen','An Steuerbord lassen','Ringsum fahrbar','Nördlich passieren'];
+  why=c=='pref'?'Ein Abzweigungszeichen wirkt für das Hauptfahrwasser wie ein normales Lateralzeichen seiner Grundfarbe; das Band in der anderen Farbe gilt für das abzweigende Fahrwasser.':'In Betonnungsrichtung (von See kommend) bleiben Backbordzeichen an Backbord, Steuerbordzeichen an Steuerbord; gegen die Betonnungsrichtung umgekehrt.';
+ }else if(c=='card'){
+  k=pick(['N','E','S','W']);const dir={N:'Nördlich',E:'Östlich',S:'Südlich',W:'Westlich'}[k];
+  sit='Das Zeichen liegt vor dir, du suchst das fahrbare Wasser.';ans=dir+' passieren';
+  opts=['Nördlich passieren','Östlich passieren','Südlich passieren','Westlich passieren'];
+  why='Ein Kardinalzeichen steht in der genannten Himmelsrichtung von der Gefahr – fahrbares Wasser liegt auf der Seite, nach der es benannt ist.';
+ }else{
+  k=pick(['iso','safe']);sit='Das Zeichen liegt vor dir.';
+  ans=k=='iso'?'Gefahr direkt darunter – mit Abstand passieren':'Kein Hindernis – ringsum fahrbar';
+  opts=['Gefahr direkt darunter – mit Abstand passieren','Kein Hindernis – ringsum fahrbar','Nur westlich passieren','Sperrgebiet – nicht befahren'];
+  why=k=='iso'?'Das Einzelgefahrenzeichen liegt auf einer kleinen Gefahrenstelle; ringsum ist fahrbares Wasser, aber nicht dicht heranfahren.':'Das Ansteuerungs-/Mitte-Fahrwasser-Zeichen hat ringsum fahrbares Wasser.';
+ }
+ const m=MK[k],ch=m.ch?m.ch():null;
+ return mkQ({cat:'pass',kind:'mark',chart:'mark',night,inb,m:{k,ch},b:ans=='An Backbord lassen'?-rnd(4,15):ans=='An Steuerbord lassen'?rnd(4,15):rnd(-15,15),prompt:'Wie passierst du dieses Zeichen?',sit,opts:shuf(opts),ans,
+  exp:`<p>Das ist ein <b>${m.n}</b>${ch?` (${ch.lb})`:''}. ${why}</p><p class="ref">${m.r}</p>`});
+}
+const CORR=['Nach Steuerbord korrigieren','Nach Backbord korrigieren','Kurs halten – du bist richtig','Umkehren und neu ansteuern'];
+function genLead(){
+ const sec=pick(['W','R','G']),a=sec=='W'?rnd(-1.5,1.5):(sec=='R'?1:-1)*rnd(8,24);
+ const ans=sec=='R'?CORR[0]:sec=='G'?CORR[1]:CORR[2];
+ return mkQ({cat:'pass',kind:'lead',chart:'lead',night:true,C:0,sec,alpha:a,prompt:'Wohin korrigierst du?',sit:'Du steuerst nachts von See kommend ein Leitfeuer an (Oc WRG 6s). Die Karte zeigt seine Sektoren.',opts:CORR,ans,
+  exp:`<p>Du siehst <b>${{W:'Weiß',R:'Rot',G:'Grün'}[sec]}</b>. Der weiße Leitsektor markiert das Fahrwasser. Von See kommend siehst du Rot, wenn du nach Backbord abgekommen bist, und Grün, wenn du nach Steuerbord abgekommen bist – korrigieren, bis wieder Weiß erscheint.</p><p class="ref">Leitfeuer; Sektoren laut Seekarte und Leuchtfeuerverzeichnis</p>`});
+}
+function genRange(){
+ const o=pick([-1,1,0])*(Math.random()<.2?0:1)*rnd(.5,1);
+ const ans=o<-.1?CORR[0]:o>.1?CORR[1]:CORR[2];
+ return mkQ({cat:'pass',kind:'range',chart:'range',night:true,C:0,off:o,prompt:'Wohin korrigierst du?',sit:'Du willst nachts auf einer Richtfeuerlinie einlaufen: Unterfeuer vorn niedrig, Oberfeuer dahinter höher.',opts:CORR,ans,
+  exp:`<p>${Math.abs(o)<=.1?'Ober- und Unterfeuer stehen senkrecht übereinander: Du bist auf der Richtlinie.':`Das Oberfeuer erscheint ${o<0?'links':'rechts'} vom Unterfeuer – du stehst ${o<0?'links (an Backbord)':'rechts (an Steuerbord)'} der Linie. Korrigiere nach ${o<0?'Steuerbord':'Backbord'}, bis beide übereinander stehen.`}</p><p class="ref">Richtfeuer (Leitlinie aus zwei Feuern)</p>`});
+}
+
+/* ================= Ausweichen ================= */
+const OPT={keep:'Kurs und Geschwindigkeit beibehalten (Kurshalter)',give:'Ausweichen – ich bin ausweichpflichtig',stb14:'Beide ändern Kurs nach Steuerbord',noimp:'Sichere Durchfahrt nicht behindern',yield:'Warten bzw. ausweichen – ich bin wartepflichtig (§ 25 SeeSchStrO)'};
+function geom(bRange,Hfn,cond){
+ const v0=6;
+ for(let i=0;i<500;i++){
+  const b=rnd(...bRange)*(Math.random()<.5?-1:1),H=Hfn(b),p=[Math.sin(b*R),Math.cos(b*R)],u=[Math.sin(H*R),Math.cos(H*R)];
+  const cr=(a,c)=>a[0]*c[1]-a[1]*c[0];const den=cr(u,p);if(Math.abs(den)<1e-3)continue;
+  const v1=v0*cr([0,1],p)/den;const rv=[v1*u[0],v1*u[1]-v0];
+  if(v1<=.3||v1>25||rv[0]*p[0]+rv[1]*p[1]>=0)continue;
+  const phi=n180(b+180-H);if(cond&&!cond(phi,v1,b))continue;
+  return {b,H,v1,phi};
+ }
+ return null;
+}
+function mkDec(night,k,g,sit,a,why,ref,x={}){
+ const t=T[k],ks=a=='yield'?['yield','noimp']:[].concat(a);
+ return mkQ(Object.assign({cat:x.cat||'dec',kind:'ves',night,v:{k,phi:g.phi,var:t.vars?Math.floor(Math.random()*t.vars):0,boom:x.boom??pick([-1,1]),dark:!!x.dark},b:g.b,H:g.H,W:x.W,
+  prompt:'Was tust du?',sit:sit+` Peilung ${deg(g.b)} relativ.`,
+  opts:x.cat=='sss'?[OPT.keep,OPT.yield,OPT.stb14,OPT.noimp]:[OPT.keep,OPT.give,OPT.stb14,OPT.noimp],ans:ks.map(z=>OPT[z]),multi:true,exp:`<p>Das andere Fahrzeug: <b>${t.n}</b>. ${why}${a=='yield'?' „Sichere Durchfahrt nicht behindern“ beschreibt dasselbe Verhalten – deshalb sind beide richtig und gehören angekreuzt.':''}</p><p class="ref">${ref}</p>`},x.extra||{}));
+}
+const OWN={sail:'Du: Segelyacht 11 m unter Segel, Maschine aus.',motor:'Du: Motorboot 10 m – ein Maschinenfahrzeug.'};
+function genDec(night){
+ const motor=Math.random()<.45,own=motor?OWN.motor:OWN.sail,pr=', Peilung steht, Abstand nimmt ab.';
+ const c=pick(motor?['power','power','headon','sailother','privileged','cbd','over']:night?['power','privileged','cbd','over','sailx','sailx','plane']:['power','privileged','cbd','over','sail','sail','sailx','plane']);
+ if(c=='plane'){const g=geom([20,70],b=>b>0?rnd(200,250):rnd(110,160),ph=>Math.abs(ph)<90);if(!g)return genDec(night);
+  return mkDec(night,'seaplane',g,`${OWN.sail} Offene See. Ein Wasserflugzeug rollt nach der Landung auf dem Wasser${pr}`,'keep','Ein Wasserflugzeug auf dem Wasser hält sich in der Regel von allen Fahrzeugen gut klar. Besteht – wie hier – Kollisionsgefahr, gelten für es die Ausweichregeln (Regel 18 e Satz 2): Es wird wie ein Maschinenfahrzeug behandelt und weicht dir als Segelfahrzeug aus (Regel 18 a iv). Du bist Kurshalter, beobachtest aber und handelst notfalls selbst (Regel 17 a ii).','KVR Regeln 18 e, 18 a, 17');}
+ if(c=='over'){
+  const g=geom([3,22],()=>n180(rnd(-12,12)),(ph,v1)=>Math.abs(ph)>=140&&v1<5);if(!g)return genDec(night);
+  const k=pick(['power_small','trawl','sail','fish','nuc']);
+  return mkDec(night,k,g,`${own} Ein Fahrzeug voraus${pr}`,'give','Du kommst aus mehr als 22,5° achterlicher als querab auf – nachts siehst du sein Hecklicht, aber keins seiner Seitenlichter. Damit bist du Überholer und musst dich freihalten, egal welcher Art das andere Fahrzeug ist (Regel 13 a, b).','KVR Regel 13');
+ }
+ if(c=='headon'){
+  const g=geom([.3,2.5],()=>n180(180+rnd(-2.5,2.5)),ph=>Math.abs(ph)<5);if(!g)return genDec(night);
+  return mkDec(night,pick(['power_small','power_big']),g,`${own} Ein Fahrzeug recht voraus${pr}`,['stb14','give'],'Zwei Maschinenfahrzeuge auf entgegengesetzten Kursen: Nachts siehst du die Topplichter in Linie und beide Seitenlichter. Beide ändern den Kurs nach Steuerbord und passieren Backbord an Backbord (Regel 14). Beide sind damit ausweichpflichtig – beide Antworten sind richtig und gehören angekreuzt.','KVR Regel 14');
+ }
+ if(c=='sailx'){const sc=pick(['A','B','C']);
+  for(let i=0;i<150;i++){
+   const g=geom([10,80],()=>rnd(0,360),ph=>Math.abs(ph)<=105);if(!g)continue;
+   const W=sc=='C'?rnd(40,140):rnd(-140,-40),wo=n180(W-g.H);if(Math.abs(wo)<45||Math.abs(wo)>165)continue;
+   const p=[Math.sin(g.b*R),Math.cos(g.b*R)],w=[Math.sin(W*R),Math.cos(W*R)],othLuv=p[0]*w[0]+p[1]*w[1]>0;
+   if((sc!='B')!=othLuv)continue;
+   const why=sc=='A'?'Du hast Wind von Backbord und siehst einen Segler in Luv, dessen Windseite du nicht sicher erkennst: Dann musst du ausweichen (Regel 12 a iii).'
+    :sc=='B'?'Der andere steht in Lee. Seine Windseite musst du gar nicht kennen: Hat er Wind von Steuerbord, weichst du als Fahrzeug mit Wind von Backbord aus (Regel 12 a i); hat er Wind von Backbord wie du, stehst du luvwärts und weichst aus (Regel 12 a ii). In jedem Fall du.'
+    :'Der andere steht in Luv. Seine Windseite musst du gar nicht kennen: Hat er Wind von Backbord, weicht er dir aus (Regel 12 a i); hat er Wind von Steuerbord wie du, steht er luvwärts und weicht aus (Regel 12 a ii). Du bist Kurshalter (Regel 17).';
+   return mkDec(night,'sail',g,`${own} Wind von ${W>0?'Steuerbord':'Backbord'}. ${night?'Nachts':'Gegen die Sonne'} ein anderer Segler${pr} Seine Windseite erkennst du nicht.`,sc=='C'?'keep':'give',why+' Luv und Lee liest du aus Windrichtung und Peilung ab (Karte nach der Antwort).',sc=='A'?'KVR Regel 12 a iii':'KVR Regel 12 a i, ii',{W,boom:night?(wo>0?-1:1):0,dark:!night});
+  }
+  return genDec(night);
+ }
+ if(c=='sail'){
+  for(let i=0;i<80;i++){
+   const g=geom([10,80],()=>rnd(0,360),ph=>Math.abs(ph)<=105);if(!g)continue;
+   const W=pick([rnd(40,140),rnd(-140,-40)]),wo=n180(W-g.H);if(Math.abs(wo)<45||Math.abs(wo)>165)continue;
+   const ourStb=W>0,othStb=wo>0,p=[Math.sin(g.b*R),Math.cos(g.b*R)],w=[Math.sin(W*R),Math.cos(W*R)],othLuv=p[0]*w[0]+p[1]*w[1]>0;
+   let a,why;
+   if(ourStb!=othStb){a=ourStb?'keep':'give';why=`Ihr habt den Wind von verschiedenen Seiten. Wer den Wind von Backbord hat, weicht aus (Regel 12 a i). Du hast ihn von ${ourStb?'Steuerbord – der andere muss ausweichen, du bist Kurshalter (Regel 17)':'Backbord – du weichst aus'}.`}
+   else{a=othLuv?'keep':'give';why=`Ihr habt den Wind von derselben Seite (${ourStb?'Steuerbord':'Backbord'}). Dann weicht das luvwärtige Fahrzeug dem leewärtigen aus (Regel 12 a ii). ${othLuv?'Der andere steht in Luv – er weicht aus, du hältst Kurs.':'Du stehst in Luv – du weichst aus.'}`}
+   return mkDec(false,'sail',g,`${own} Wind von ${ourStb?'Steuerbord':'Backbord'} (dein Großbaum steht nach ${ourStb?'Backbord':'Steuerbord'}). Ein anderer Segler${pr} Am Großsegel erkennst du seine Windseite.`,a,why+' Luvseite ist die Seite gegenüber dem Großbaum (Regel 12 b).','KVR Regel 12',{W,boom:othStb?-1:1});
+  }
+  return genDec(night);
+ }
+ const g=geom([12,80],()=>rnd(0,360),ph=>Math.abs(ph)<=105&&Math.abs(ph)>8);if(!g)return genDec(night);
+ const sit=`${own} Offene See. Ein Fahrzeug${pr}`;
+ if(c=='power'){const k=pick(['power_small','power_big']);
+  if(!motor)return mkDec(night,k,g,sit,'keep','Ein Maschinenfahrzeug in Fahrt muss einem Segelfahrzeug ausweichen (Regel 18 a iv). Du bist Kurshalter: Kurs und Geschwindigkeit beibehalten (Regel 17 a i). Handelt der andere nicht, darfst du selbst manövrieren und musst es, wenn es sonst knallt (Regel 17 a ii, b).','KVR Regeln 17, 18 a');
+  return g.b>0?mkDec(night,k,g,sit,'give','Zwei Maschinenfahrzeuge auf kreuzenden Kursen: Wer das andere an seiner Steuerbordseite hat, weicht aus und vermeidet, vor dessen Bug zu kreuzen (Regel 15). Der andere steht an deiner Steuerbordseite – du weichst aus, am besten nach Steuerbord hinter sein Heck (Regel 16).','KVR Regeln 15, 16',{extra:{mm15:1}})
+   :mkDec(night,k,g,sit,'keep','Der andere hat dich an seiner Steuerbordseite und muss ausweichen (Regel 15). Du bist Kurshalter (Regel 17 a i), beobachtest aber, ob er handelt (Regel 17 a ii, b).','KVR Regeln 15, 17',{extra:{mm15:1}});}
+ if(c=='sailother')return mkDec(night,'sail',g,sit,'give','Ein Maschinenfahrzeug weicht einem Segelfahrzeug aus (Regel 18 a iv) – nachts erkennst du es an Seitenlichtern und Hecklicht ohne Topplicht.','KVR Regel 18 a iv');
+ if(c=='cbd'){const both=motor&&g.b>0;return mkDec(night,'cbd',g,`${own} Ansteuerung eines Tiefwasserhafens, außerhalb des Fahrwassers. Weit voraus ein Fahrzeug – noch keine Nahbereichslage, aber bei unveränderten Kursen würde die Peilung stehen.`,both?['noimp','give']:'noimp','Drei rote Rundumlichter bzw. ein Zylinder: tiefgangbehindert. Alle Fahrzeuge außer manövrierunfähigen oder -behinderten müssen vermeiden, dessen sichere Durchfahrt zu behindern – frühzeitig, sodass gar keine Nahbereichslage entsteht (Regel 18 d i; Regel 8 f).'+(both?' Als Maschinenfahrzeug hast du ihn außerdem an Steuerbord und bist nach Regel 15 ausweichpflichtig – beide Antworten sind richtig und gehören angekreuzt.':` Formal bist du hier Kurshalter, weil der andere an die Ausweichregeln gebunden bleibt (Regel 8 f iii mit Regel ${motor?'15':'18 a iv'}). „Kurs halten“ zählt trotzdem nicht: Deine Pflicht, ihn nicht zu behindern, besteht nach Regel 8 f ii auch bei Kollisionsgefahr fort – du handelst früh und hältst nicht durch.`),'KVR Regeln 8 f, 18 d, 28')}
+ const k=pick(['trawl','fish','nuc','ram']);
+ return mkDec(night,k,g,sit,'give',motor?`${T[k].n}: Ein Maschinenfahrzeug weicht manövrierunfähigen, manövrierbehinderten und fischenden Fahrzeugen aus (Regel 18 a i–iii).`:`${T[k].n}: Ein Segelfahrzeug muss manövrierunfähigen, manövrierbehinderten und fischenden Fahrzeugen ausweichen (Regel 18 b).`,motor?'KVR Regel 18 a':'KVR Regel 18 b');
+}
+
+/* ================= VTG & enge Fahrwasser ================= */
+function genVtg(night){
+ const c=pick(['cross','lane','coast','zone','tssdec','tsskeep','narrow','narrowdec']);
+ if(c=='tsskeep'){const C=Math.floor(rnd(0,360)),g=geom([25,45],b=>b>0?rnd(250,290):rnd(70,110),ph=>Math.abs(ph)<100);if(!g)return genVtg(night);
+  return mkDec(night,'power_small',g,`${OWN.sail} Du folgst dem Einbahnweg eines Verkehrstrennungsgebiets. Ein Maschinenfahrzeug quert das Gebiet; Peilung steht, Abstand nimmt ab.`,'keep','Regel 10 j schützt nur Maschinenfahrzeuge, die dem Einbahnweg folgen. Ein querendes Maschinenfahrzeug genießt diesen Schutz nicht; es gelten die normalen Regeln: Maschine weicht Segel (Regel 18 a iv). Du bist Kurshalter (Regel 17 a i) und beobachtest.','KVR Regeln 10 j, 18 a iv, 17',{cat:'vtg',extra:{C,chart:'tss',tss:{Dl:C,own:'keep'}}});}
+ const Dl=Math.floor(rnd(0,180));
+ if(c=='cross'){
+  const perp=Dl+90,opts=[`Kurs ${deg(perp)} – rechtwinklig zur Verkehrsrichtung`,`Kurs ${deg(perp-40)} – kürzester Weg zu deinem Ziel`,`Kurs ${deg(Dl)} – erst mit dem Verkehr mitlaufen`,`Kurs ${deg(perp+35)} – Vorhalt gegen den Strom, damit der Kurs über Grund rechtwinklig wird`];
+  return mkQ({cat:'vtg',kind:'plain',chart:'tss',tss:{Dl,own:'cross'},night,C:perp,prompt:'Mit welchem Kurs querst du?',sit:`Du musst das Verkehrstrennungsgebiet queren (Verkehrsrichtungen ${deg(Dl)} und ${deg(Dl+180)}); dein Ziel liegt schräg voraus.`,opts:shuf(opts),ans:opts[0],
+   exp:'<p>Queren möglichst vermeiden; wenn nötig, mit der <b>Vorausrichtung</b> (Kurs, nicht Kurs über Grund) möglichst rechtwinklig zur allgemeinen Verkehrsrichtung (Regel 10 c). So zeigst du dem Verkehr klar, dass du querst, und bist am kürzesten drin.</p><p class="ref">KVR Regel 10 c</p>'});
+ }
+ if(c=='lane'){
+  const sA=side8(Dl+90),sB=side8(Dl-90),opts=[`Den Einbahnweg ${sA} der Trennzone`,`Den Einbahnweg ${sB} der Trennzone`,'Die Trennzone','Die Küstenverkehrszone'];
+  return mkQ({cat:'vtg',kind:'plain',chart:'tss',tss:{Dl,own:'enter'},night,C:Dl,prompt:'Welchen Weg nimmst du?',sit:`Du fährst eine Motoryacht (25 m) und willst das Verkehrstrennungsgebiet in Richtung ${deg(Dl)} durchfahren.`,opts:shuf(opts),ans:opts[0],
+   exp:`<p>Auf dem Einbahnweg in dessen allgemeiner Verkehrsrichtung fahren (Regel 10 b i) – wie im Straßenverkehr liegt der Weg für deine Richtung rechts der Trennzone, hier also ${sA}. Die Trennzone ist kein Fahrweg (Regel 10 e); die Küstenverkehrszone ist für ein Maschinenfahrzeug ab 20 m im Durchgangsverkehr tabu, wenn der Einbahnweg sicher befahrbar ist (Regel 10 d). Eine Segelyacht oder ein Boot unter 20 m dürfte sie benutzen.</p><p class="ref">KVR Regel 10 b, d, e</p>`});
+ }
+ if(c=='coast'){
+  const q=multiQ(['Segelfahrzeug','Fahrzeug unter 20 m Länge','Fischendes Fahrzeug','Frachter 150 m auf dem Weg zu einem Hafen in der Küstenverkehrszone','Fahrzeug, das eine unmittelbare Gefahr abwendet'],['Frachter 150 m im Durchgangsverkehr','Tanker 80 m, der abkürzen will','Fahrgastschiff 60 m, weil der Einbahnweg voll ist'],pick([2,3,3]),5);
+  return mkQ(Object.assign({cat:'vtg',kind:'plain',chart:'tss',tss:{Dl,own:'coast'},night,C:Dl,prompt:'Wer darf die Küstenverkehrszone benutzen?',sit:'Der angrenzende Einbahnweg ist sicher befahrbar.',
+   exp:'<p>Die Küstenverkehrszone ist tabu, wenn der angrenzende Einbahnweg sicher befahrbar ist. Ausgenommen: Fahrzeuge unter 20 m, Segelfahrzeuge, fischende Fahrzeuge; außerdem jedes Fahrzeug auf dem Weg zu oder von einem Hafen, Bauwerk, einer Lotsenstation o. Ä. in der Zone und zur Abwendung unmittelbarer Gefahr (Regel 10 d). „Einbahnweg voll“ ist kein Grund.</p><p class="ref">KVR Regel 10 d</p>'},q));
+ }
+ if(c=='zone'){
+  const q=multiQ(['Das Verkehrstrennungsgebiet queren','Von der Seite in einen Einbahnweg einlaufen','In der Trennzone fischen','Eine unmittelbare Gefahr abwenden'],['In der Trennzone mitfahren, weil dort weniger Verkehr ist','Die Trennlinie überfahren, um abzukürzen','In der Trennzone auf besseren Wind warten'],pick([2,3]),5);
+  return mkQ(Object.assign({cat:'vtg',kind:'plain',chart:'tss',tss:{Dl,own:'none'},night,C:Dl,prompt:'Wofür darfst du eine Trennzone befahren bzw. eine Trennlinie überfahren?',sit:'Verkehrstrennungsgebiet mit Trennzone zwischen den Einbahnwegen.',
+   exp:'<p>Trennzonen nicht befahren und Trennlinien nicht überfahren – außer beim Queren, beim Ein- und Auslaufen von der Seite, in Notfällen zur Abwendung unmittelbarer Gefahr und zum Fischen in der Trennzone (Regel 10 e).</p><p class="ref">KVR Regel 10 e</p>'},q));
+ }
+ if(c=='tssdec'){
+  const motor=Math.random()<.4,g=geom([20,70],()=>-90+rnd(-8,8),ph=>Math.abs(ph)<100);if(!g||g.b<0)return genVtg(night);
+  const C=Math.floor(rnd(0,360));
+  return mkDec(night,pick(['power_big','power_big','power_small']),g,`${motor?'Du: Motorboot 10 m.':OWN.sail} Du querst rechtwinklig ein Verkehrstrennungsgebiet. Ein Maschinenfahrzeug folgt dem Einbahnweg, noch weit entfernt – bei unveränderten Kursen würde die Peilung stehen.`,motor?['noimp','give']:'noimp',
+   'Fahrzeuge unter 20 m und Segelfahrzeuge dürfen die sichere Durchfahrt eines Maschinenfahrzeugs auf dem Einbahnweg nicht behindern (Regel 10 j). Das geht über Regel 18 hinaus: frühzeitig so handeln, dass gar keine Kollisionsgefahr entsteht (Regel 8 f) – also vorher hinter ihm durch oder abwarten.'+(motor?' Als Maschinenfahrzeug hast du ihn außerdem an Steuerbord und bist nach Regel 15 ausweichpflichtig – beide Antworten sind richtig und gehören angekreuzt.':' Nach Regel 18 a iv wärst du als Segler Kurshalter. Regel 18 gilt aber nur, soweit Regel 10 nichts anderes bestimmt, und Regel 10 j verlangt von dir, nicht zu behindern; diese Pflicht besteht nach Regel 8 f ii auch bei Kollisionsgefahr fort. „Kurs halten“ zählt deshalb nicht.'),'KVR Regeln 10 j, 8 f, 18',{cat:'vtg',extra:{C,chart:'tss',tss:{Dl:C-90,own:'dec'}}});
+ }
+ if(c=='narrow'){
+  const opts=['So nah wie möglich am Steuerbordrand','In der Mitte des Fahrwassers','Am Backbordrand','Egal, solange niemand behindert wird'];
+  return mkQ({cat:'vtg',kind:'channel',chart:'narrow',night,C:Math.floor(rnd(0,360)),prompt:'Wo fährst du?',sit:'Du folgst einem engen Fahrwasser (KVR-Gebiet, keine Seeschifffahrtsstraße).',opts:shuf(opts),ans:opts[0],
+   exp:'<p>Wer einem engen Fahrwasser folgt, hält sich so nahe am äußeren Rand an seiner Steuerbordseite, wie es ohne Gefahr möglich ist (Regel 9 a). Ankern im engen Fahrwasser möglichst vermeiden (Regel 9 g).</p><p class="ref">KVR Regel 9 a</p>'});
+ }
+ const bb=-rnd(6,11),g={b:bb,H:180,phi:bb,v1:6};
+ const kk=pick(['power_big','power_big','cbd']);
+ return mkDec(night,kk,g,`${OWN.sail} Du folgst einem engen Fahrwasser (KVR-Gebiet), Tiefen siehe Karte. Entgegen kommt, noch weit entfernt, ein Fahrzeug.`,'noimp',
+  `Woran du es erkennst: ${kk=='cbd'?'drei rote Rundumlichter bzw. ein Zylinder – es zeigt selbst an, dass es tiefgangbehindert ist (Regel 28).':'zwei Topplichter (Pflicht erst ab 50 m, also meist ein großes Schiff) bzw. ein großes Schiff (am Tage), und laut Karte ist außerhalb des Fahrwassers nur 2–4 m Wasser.'} Ein eigenes Signal für „kann nur im engen Fahrwasser sicher fahren“ gibt es in den KVR nicht – du schließt es aus Größe und Tiefen. Ein Segelfahrzeug oder ein Fahrzeug unter 20 m darf seine Durchfahrt nicht behindern (Regel 9 b) – also früh an den Steuerbordrand (Regel 9 a) und Platz lassen. Regel 18 (Maschine weicht Segel) hilft dir hier nicht.`,'KVR Regel 9 a, b',{cat:'vtg',extra:{kind:'ves',channel:1,chart:'narrow'}});
+}
+
+/* ================= Nebel, Schall & Not ================= */
+const S34=[
+ {p:'K',m:'Ich ändere meinen Kurs nach Steuerbord',r:'Regel 34 a',w:'ein Maschinenfahrzeug in Sicht, das gerade manövriert'},
+ {p:'KK',m:'Ich ändere meinen Kurs nach Backbord',r:'Regel 34 a',w:'ein Maschinenfahrzeug in Sicht, das gerade manövriert'},
+ {p:'KKK',m:'Ich arbeite mit der Maschine rückwärts',r:'Regel 34 a',w:'ein Maschinenfahrzeug in Sicht, das gerade manövriert'},
+ {p:'KKKKK',m:'Zweifel: Ich verstehe deine Absicht nicht bzw. zweifle, dass du genug zum Ausweichen tust',r:'Regel 34 d',w:'jedes Fahrzeug, das sich einem anderen in Sicht nähert'},
+ {p:'LLK',m:'Ich will dich an deiner Steuerbordseite überholen',r:'Regel 34 c i',w:'ein Fahrzeug im engen Fahrwasser, das nur mit Mitwirkung des Vorausfahrenden überholen kann'},
+ {p:'LLKK',m:'Ich will dich an deiner Backbordseite überholen',r:'Regel 34 c i',w:'ein Fahrzeug im engen Fahrwasser, das nur mit Mitwirkung des Vorausfahrenden überholen kann'},
+ {p:'LKLK',m:'Einverstanden – ich lasse mich überholen',r:'Regel 34 c ii',w:'das Fahrzeug im engen Fahrwasser, das überholt werden soll'},
+ {p:'L',m:'Warnsignal vor einer Krümmung oder einem Sichthindernis',r:'Regel 34 e',w:'ein Fahrzeug, das sich einer Krümmung oder einem Sichthindernis nähert; wer es dahinter hört, antwortet mit einem langen Ton'}
+];
+const LKK=['Segelfahrzeug','Fischendes Fahrzeug','Manövrierunfähiges Fahrzeug','Manövrierbehindertes Fahrzeug','Tiefgangbehindertes Fahrzeug','Schleppendes oder schiebendes Fahrzeug'];
+const S35=[
+ {p:'L',m:['Maschinenfahrzeug mit Fahrt durchs Wasser'],r:'Regel 35 a',x:'Ein langer Ton mindestens alle 2 Minuten.'},
+ {p:'LL',m:['Maschinenfahrzeug in Fahrt ohne Fahrt durchs Wasser'],r:'Regel 35 b',x:'Zwei lange Töne (ca. 2 s Pause) mindestens alle 2 Minuten.'},
+ {p:'LKK',m:LKK,r:'Regel 35 c',x:'Lang–kurz–kurz mindestens alle 2 Minuten: manövrierunfähig, manövrierbehindert, tiefgangbehindert, Segler, Fischer, Schlepper bzw. Schubschiff.'},
+ {p:'LKKK',m:['Geschlepptes Fahrzeug (bemannt)'],r:'Regel 35 e',x:'Lang–kurz–kurz–kurz, möglichst direkt nach dem Signal des Schleppers.'},
+ {p:'B',m:['Fahrzeug vor Anker (unter 100 m)'],r:'Regel 35 g',x:'Glocke etwa 5 s rasch läuten, mindestens jede Minute.'},
+ {p:'BG',m:['Fahrzeug vor Anker, 100 m oder länger'],r:'Regel 35 g',x:'Glocke vorn, dann Gong achtern, je etwa 5 s, mindestens jede Minute.'},
+ {p:'SSSBSSS',m:['Fahrzeug auf Grund'],r:'Regel 35 h',x:'Drei Glockenschläge, Glocke läuten, drei Glockenschläge.'},
+ {p:'L|KKKK',m:['Lotsenfahrzeug im Lotsdienst'],r:'Regel 35 k',x:'Zusätzlich zum normalen Signal vier kurze Töne als Erkennungssignal.'},
+ {p:'KLK',m:['Ankerlieger, der ein sich näherndes Fahrzeug warnt'],r:'Regel 35 g',x:'Kurz–lang–kurz darf ein Ankerlieger zusätzlich geben.'}
+];
+const ALL35=[...new Set(S35.flatMap(s=>s.m))];
+const NOT_T=['Knallsignale in Abständen von etwa einer Minute','Anhaltendes Ertönen eines Nebelsignalgeräts','Rote Sternsignale, einzeln in kurzen Abständen','SOS (··· ——— ···) durch Licht oder Schall','„Mayday“ über Sprechfunk','Flaggensignal NC','Viereckige Flagge mit einem Ball darüber oder darunter','Flammensignal, z. B. brennende Teertonne','Rote Fallschirmrakete oder rote Handfackel','Orangefarbener Rauch','Langsames Heben und Senken der seitlich ausgestreckten Arme','DSC-Notalarm (UKW-Kanal 70)','Signal einer Seenotfunkbake (EPIRB)'];
+const NOT_F=['Fünf kurze Töne','Weiße Sternsignale','Ein langer Ton alle zwei Minuten','Blaues Funkellicht','Flagge „A“','Schwenken einer weißen Flagge','Lang–kurz–kurz alle zwei Minuten','Grünes Funkellicht'];
+const nota=p=>p.split('').map(c=>({K:'·',L:'—',B:'Glocke 5 s',G:'Gong 5 s',S:'Schlag',' ':' ','|':'  …  ',',':'  '}[c])).join(' ').replace(/Schlag Schlag Schlag/g,'3 Schläge');
+function genFog(night){
+ const c=pick(['s34','s35','s35','r19a','r19d','r19d','r19e','not','not']);
+ if(c=='s34'){const s=pick(S34),o=shuf([s,...shuf(S34.filter(x=>x!=s)).slice(0,3)]).map(x=>x.m);
+  return mkQ({cat:'fog',kind:'plain',chart:'none',night,sound:s.p,prompt:'Was bedeutet dieses Signal?',sit:'Klare Sicht. Du hörst dieses Pfeifensignal eines anderen Fahrzeugs.',opts:o,ans:s.m,
+   exp:`<p>${nota(s.p)} = <b>${s.m}</b>. Wer es gibt: ${s.w}. Kurzer Ton etwa 1 s, langer Ton 4–6 s (Regel 32). ${['K','KK','KKK'].includes(s.p)?'Darf durch ebenso viele Lichtblitze ergänzt werden (Regel 34 b).':s.p=='KKKKK'?'Darf durch mindestens fünf kurze, schnelle Lichtblitze ergänzt werden (Regel 34 d).':''}</p><p class="ref">KVR ${s.r}</p>`});}
+ if(c=='s35'){const s=pick(S35),EX={L:['Lotsenfahrzeug im Lotsdienst'],LL:['Lotsenfahrzeug im Lotsdienst'],B:['Lotsenfahrzeug im Lotsdienst','Ankerlieger, der ein sich näherndes Fahrzeug warnt'],BG:['Lotsenfahrzeug im Lotsdienst','Ankerlieger, der ein sich näherndes Fahrzeug warnt'],KLK:['Fahrzeug vor Anker (unter 100 m)','Fahrzeug vor Anker, 100 m oder länger']}[s.p]||[],POOL=ALL35.filter(x=>!EX.includes(x));let q;
+  if(s.m.length>1)q=Object.assign(multiQ(s.m,POOL.filter(x=>!s.m.includes(x)),pick([2,3,4]),6));
+  else q={opts:shuf([s.m[0],...shuf(POOL.filter(x=>x!=s.m[0])).slice(0,3)]),ans:s.m,multi:false};
+  return mkQ(Object.assign({cat:'fog',kind:'plain',fog:1,chart:'none',night,sound:s.p,prompt:s.m.length>1?'Wer kann dieses Signal geben?':'Wer gibt dieses Signal?',sit:'Dichter Nebel. Du hörst dieses Signal.',
+   exp:`<p>${nota(s.p)}: ${s.x}</p><p class="ref">KVR ${s.r}</p>`},q));}
+ if(c=='r19a'){const opts=['Beide müssen handeln – bei verminderter Sicht gibt es keinen Kurshalter','Ich bin Kurshalter, der andere weicht aus','Ich muss ausweichen, das andere hält Kurs','Niemand muss etwas tun, solange das Radar es zeigt'];
+  return mkQ({cat:'fog',kind:'plain',fog:1,chart:'radar',night,b:rnd(-60,60),prompt:'Wer muss handeln?',sit:`${OWN.sail} Dichter Nebel; ein Radarecho nähert sich, Peilung steht. Was für ein Fahrzeug es ist, weißt du nicht. Sichtkontakt besteht nicht.`,opts:shuf(opts),ans:opts[0],
+   exp:'<p>Die Ausweichregeln 11–18 (Kurshalter, Segel vor Maschine) gelten nur für Fahrzeuge in Sicht voneinander. Bei verminderter Sicht gilt Regel 19: Jedes Fahrzeug, das eine Nahbereichslage erkennt, muss rechtzeitig handeln.</p><p class="ref">KVR Regeln 11, 19 d</p>'});}
+ if(c=='r19d'){const b=pick([rnd(-75,-15),rnd(15,75),rnd(100,160),rnd(-160,-100)]),fwd=Math.abs(b)<90;
+  const opts=['Kursänderung nach Backbord vermeiden','Kursänderung nach Steuerbord vermeiden','Jede Kursänderung vermeiden, nur Fahrt ändern','Keine Einschränkung'];
+  const ans=fwd||b<0?opts[0]:opts[1];
+  return mkQ({cat:'fog',kind:'plain',fog:1,chart:'radar',night,b,prompt:'Welche Kursänderung sollst du möglichst vermeiden?',sit:`Dichter Nebel. Nur auf dem Radar: ein Fahrzeug ${fwd?'vorlicher als querab':'querab bzw. achterlicher als querab'} an ${b>0?'Steuerbord':'Backbord'}, es entwickelt sich eine Nahbereichslage. Du überholst nicht.`,opts,ans,
+   exp:`<p>${fwd?'Bei einem Fahrzeug vorlicher als querab ist eine Kursänderung nach <b>Backbord</b> zu vermeiden (Regel 19 d i) – auch wenn es an Steuerbord steht.':'Bei einem Fahrzeug querab oder achterlicher als querab ist eine Kursänderung <b>auf das Fahrzeug zu</b> zu vermeiden (Regel 19 d ii) – hier also nach '+(b>0?'Steuerbord':'Backbord')+'.'}</p><p class="ref">KVR Regel 19 d</p>`});}
+ if(c=='r19e'){const opts=['Fahrt auf das zum Steuern nötige Maß verringern, notfalls stoppen','Sofort hart nach Backbord drehen','Fahrt erhöhen, um schnell vorbei zu sein','Kurs und Geschwindigkeit beibehalten'];
+  return mkQ({cat:'fog',kind:'plain',fog:1,chart:'none',night,sound:'L',prompt:'Was tust du?',sit:'Dichter Nebel, du hast nicht festgestellt, dass keine Kollisionsgefahr besteht. Vorlicher als querab hörst du dieses Nebelsignal.',opts:shuf(opts),ans:opts[0],
+   exp:'<p>Wer ein Nebelsignal anscheinend vorlicher als querab hört, verringert die Fahrt auf das zum Steuern nötige Mindestmaß, stoppt nötigenfalls und manövriert äußerst vorsichtig, bis die Gefahr vorüber ist (Regel 19 e).</p><p class="ref">KVR Regel 19 e</p>'});}
+ const q=multiQ(NOT_T,NOT_F,pick([2,3,4]),6);
+ return mkQ(Object.assign({cat:'fog',kind:'plain',chart:'none',night,prompt:'Welche davon sind Notsignale?',sit:'Signale, die du auf See sehen oder hören kannst.',
+  exp:'<p>Notsignale nach Anlage IV u. a.: Knallsignale etwa jede Minute, anhaltendes Nebelsignal, rote Sterne, SOS, Mayday, NC, Flagge mit Ball, Flammen, rote Fallschirmrakete oder Handfackel, orange Rauch, Heben und Senken der Arme, DSC-Alarm, EPIRB. Fünf kurze Töne sind ein Zweifelsignal (Regel 34 d), Flagge „A“ heißt Taucher, Lang–kurz–kurz ist ein Nebelsignal.</p><p class="ref">KVR Anlage IV</p>'},q));
+}
+
+/* ================= SeeSchStrO ================= */
+const SIGNS={
+ A1:'Überholverbot',A2:'Begegnungsverbot',A3:'Höchstgeschwindigkeit 8 km/h',A4:'Sog und Wellenschlag vermeiden',A8:'Ankerverbot',A9:'Festmacheverbot',A10:'Liegeverbot',A12:'Schallsignal geben (wie auf der Zusatztafel angegeben)',A15:'Ende einer Gebots- oder Verbotsstrecke',B2:'Feste Brücke – empfohlene Durchfahrtsöffnung, in beiden Richtungen befahrbar',B6:'Außergewöhnliche Schifffahrtsbehinderung – besondere Vorsicht'
+};
+const BRIDGE={
+ rr:{m:'Durchfahren verboten (gesperrt)',l:[['R',-1,0],['R',1,0]]},
+ r:{m:'Durchfahren verboten – Freigabe wird vorbereitet',l:[['R',0,0]]},
+ rrw:{m:'Gesperrt – nur Fahrzeuge mit sicher ausreichender Durchfahrtshöhe dürfen durch, Vorfahrt des Gegenverkehrs beachten',l:[['R',-1,0],['R',1,0],['W',-1,-1]]},
+ gg:{m:'Durchfahren erlaubt, Gegenverkehr ist gesperrt',l:[['G',-1,0],['G',1,0]]},
+ ggw:{m:'Durchfahren erlaubt, mit Gegenverkehr rechnen (§ 25 Abs. 5)',l:[['G',-1,0],['G',1,0],['W',-1,-1]]},
+ rv:{m:'Anlage für die Schifffahrt gesperrt',l:[['R',0,-.5],['R',0,.5]]}
+};
+function genSss(night){
+ let c=pick(['fair','fair','sign','bridge','ves','snd']);if(night&&c=='sign'&&Math.random()<.7)c=pick(['fair','bridge','ves','snd']);
+ if(c=='ves'){const pool=vesPool(night).filter(k=>T[k].sss);if(pool.length)return genVesK(night,pool)}
+ if(c=='sign'){const keys=night?['B6']:Object.keys(SIGNS),k=pick(keys),o=shuf([SIGNS[k],...shuf(Object.keys(SIGNS).filter(x=>x!=k)).slice(0,3).map(x=>SIGNS[x])]);
+  return mkQ({cat:'sss',kind:'sign',chart:'none',night,sign:k,prompt:'Was bedeutet dieses Zeichen?',sit:night?'Nachts am Fahrwasserrand.':'Am Fahrwasserrand einer Seeschifffahrtsstraße.',opts:o,ans:SIGNS[k],
+   exp:`<p><b>${SIGNS[k]}</b>${k=='B6'?': nachts Rot über Rot über Grün, am Tage zwei schwarze Bälle über einem schwarzen Kegel (Spitze unten).':k=='B2'?'. Zwei Rauten nebeneinander: Öffnung nur in einer Richtung befahrbar, Gegenverkehr gesperrt.':k=='A12'?'. Quadratische weiße Tafel mit rotem Rand und schwarzem Punkt.':'.'}</p><p class="ref">SeeSchStrO Anlage I ${k.replace(/(\D)(\d)/,'$1.$2')}</p>`});}
+ if(c=='snd'){if(Math.random()<.5){const T2=['Allgemeines Gefahr- und Warnsignal (SeeSchStrO)','Bei verminderter Sicht: Lotsenfahrzeug in Fahrt mit Erkennungssignal (KVR)'],F2=['Bleib-weg-Signal','Ich will links ausweichen','Achtungssignal'];
+   return mkQ({cat:'sss',kind:'plain',chart:'none',night,sound:'LKKKK',prompt:'Was kann dieses Signal bedeuten?',sit:'Auf einer Seeschifffahrtsstraße hörst du dieses Signal.',opts:shuf([...T2,...F2]),ans:T2,multi:true,
+    exp:'<p>Ein langer und vier kurze Töne sind auf Seeschifffahrtsstraßen das allgemeine Gefahr- und Warnsignal: Es wird gegeben, wenn ein Fahrzeug ein anderes gefährdet oder selbst gefährdet wird. Bei verminderter Sicht kann dieselbe Folge auch ein Lotsenfahrzeug in Fahrt sein, das seinem Nebelsignal (ein langer Ton) die vier kurzen Töne als Erkennungssignal anhängt.</p><p class="ref">SeeSchStrO Anlage II Nr. 2.1; KVR Regel 35 a, k</p>'});}
+  const o=shuf(['Bleib weg – Gefahr durch frei werdende gefährliche Stoffe oder Explosionsgefahr','Allgemeines Gefahr- und Warnsignal','Ich will an deiner Steuerbordseite überholen','Schlepper wird angefordert']);
+  return mkQ({cat:'sss',kind:'plain',chart:'none',night,sound:'KLKLKL',prompt:'Was bedeutet dieses Signal?',sit:'Auf einer Seeschifffahrtsstraße hörst du von einem Tanker wiederholt dieses Signal.',opts:o,ans:'Bleib weg – Gefahr durch frei werdende gefährliche Stoffe oder Explosionsgefahr',
+   exp:'<p>Kurz–lang, mindestens fünfmal je Minute mit etwa 2 s Pause: das <b>Bleib-weg-Signal</b>. Es wird gegeben, wenn gefährliche Güter oder radioaktive Stoffe frei werden oder frei zu werden drohen oder Explosionsgefahr besteht; ist die Einrichtung an Bord, gleichzeitig ein weißes Rundumlicht. Abstand halten! Kurz–lang–kurz–lang hieße dagegen „Schlepper wird angefordert“.</p><p class="ref">SeeSchStrO Anlage II Nr. 2.2 und 7.1</p>'});}
+ if(c=='bridge'){const k=pick(Object.keys(BRIDGE)),o=shuf([BRIDGE[k].m,...shuf(Object.keys(BRIDGE).filter(x=>x!=k)).slice(0,3).map(x=>BRIDGE[x].m)]);
+  return mkQ({cat:'sss',kind:'bridge',chart:'none',night,br:k,prompt:'Was zeigen dir die Signale?',sit:'Vor einer beweglichen Brücke bzw. einem Sperrwerk.',opts:o,ans:BRIDGE[k].m,
+   exp:`<p><b>${BRIDGE[k].m}.</b> Zwei rote nebeneinander: gesperrt; ein rotes: Freigabe wird vorbereitet; zwei grüne: frei, Gegenverkehr gesperrt; Rot-Rot mit Weiß über dem linken: nur Fahrzeuge mit sicher ausreichender Durchfahrtshöhe, Vorfahrt des Gegenverkehrs nach § 25 Abs. 5 beachten; Grün-Grün mit Weiß über dem linken: frei, aber mit Gegenverkehr; zwei rote übereinander: Anlage für die Schifffahrt gesperrt.</p><p class="ref">SeeSchStrO Anlage I A.19</p>`});}
+ const motor=Math.random()<.4,own=motor?OWN.motor:OWN.sail,cc=pick(['cross','follow','join']);
+ if(cc=='follow'){const g=geom([35,80],()=>rnd(0,360),ph=>Math.abs(ph)<100);if(!g)return genSss(night);
+  return mkDec(night,'power_small',g,`${own} Du folgst dem Fahrwasser einer Seeschifffahrtsstraße. Das andere Fahrzeug hat gerade seinen Liegeplatz verlassen und will das Fahrwasser queren. Peilung steht, Abstand nimmt ab.`,'keep',
+   'Wer dem Fahrwasserverlauf folgt, hat Vorfahrt vor Fahrzeugen, die das Fahrwasser queren oder ihren Liegeplatz verlassen (§ 25 Abs. 2). Der Wartepflichtige muss rechtzeitig zeigen, dass er wartet (§ 25 Abs. 6); du hältst Kurs und Geschwindigkeit (Regel 17).','SeeSchStrO § 25 Abs. 2 und 6, KVR Regel 17',{cat:'sss',extra:{fair:'own'}});}
+ const join=cc=='join',g=geom([25,75],b=>join?(b>0?rnd(200,250):rnd(110,160)):(b>0?rnd(250,290):rnd(70,110)),ph=>Math.abs(ph)<100&&(join?ph>20:Math.abs(165*Math.sin(ph*R)+20)>55));if(!g)return genSss(night);
+ return mkDec(night,pick(['power_big','power_small']),g,`${own} ${join?'Du läufst aus einem einmündenden Nebenfahrwasser in das Hauptfahrwasser ein.':'Du willst das Fahrwasser einer Seeschifffahrtsstraße queren.'} Das andere Fahrzeug folgt dem Fahrwasser. Peilung steht, Abstand nimmt ab.`,'yield',
+  join?'Fahrzeuge im Fahrwasser haben Vorfahrt vor Fahrzeugen, die aus einem einmündenden Fahrwasser einlaufen (§ 25 Abs. 4). Das gilt auch für einen Segler gegenüber einem Maschinenfahrzeug: § 25 geht Regel 18 vor (§ 25 Abs. 1).':
+  'Fahrzeuge, die dem Fahrwasserverlauf folgen, haben Vorfahrt vor querenden Fahrzeugen (§ 25 Abs. 2 Nr. 2) – auch vor einem Segler, denn § 25 weicht ausdrücklich von Regel 18 ab (§ 25 Abs. 1). Als Wartepflichtiger zeigst du rechtzeitig, dass du wartest (Abs. 6).',
+  join?'SeeSchStrO § 25 Abs. 1 und 4':'SeeSchStrO § 25 Abs. 1, 2 und 6',{cat:'sss',extra:{fair:'other',join}});
+}
+function genVesK(night,pool){const k=pick(pool),t=T[k],mk=pick(Object.values(MK).filter(m=>night?!m.day:true)).n;
+ if(!night){const dp=vesPool(false),ks=[...new Set(dp.map(x=>T[x].dk))].filter(x=>x!=t.dk);
+  const o=shuf([t.dn,...shuf(ks).slice(0,2).map(d=>T[dp.find(x=>T[x].dk==d)].dn),mk]);
+  return mkQ({cat:'sss',kind:'ves',night,v:{k,phi:rnd(-60,60),var:0},prompt:'Was ist das?',sit:'Am Tage auf einer Seeschifffahrtsstraße in Sicht, etwa recht voraus.',opts:o,ans:t.dn,exp:`<p><b>${t.n}.</b> ${t.d}</p><p class="ref">${t.r}</p>`})}
+ const phi=rnd(-30,30),s0=sig(t.L(0),phi);
+ const others=shuf(vesPool(true).filter(x=>x!=k&&!T[x].vars&&sig(T[x].L(0),phi)!=s0)).slice(0,2).map(x=>T[x].n);
+ return mkQ({cat:'sss',kind:'ves',night,v:{k,phi,var:0},prompt:'Was ist das?',sit:'Nachts auf einer Seeschifffahrtsstraße, etwa recht voraus.',opts:shuf([t.n,...others,mk]),ans:t.n,exp:`<p><b>${t.n}.</b> ${t.d}</p><p class="ref">${t.r}</p>`});
+}
+
+/* ================= Nord-Ostsee-Kanal ================= */
+Object.assign(T,{
+ nok_ff:{n:'Freifahrer, Verkehrsgruppe 1, 2 oder 3',nok:1,night:1,hull:'big',L:()=>[...BIG(),RD('Y',25,19.5)],dk:'nok_ff',dn:'Freifahrer',r:'SeeSchStrO Anlage II Nr. 13',d:'Zusätzlich ein gelbes Rundumlicht mindestens 1,50 m senkrecht unter dem vorderen Topplicht. Am Tage Flagge „N“, ab Verkehrsgruppe 2 mit Zahlenwimpel darunter.'},
+ nok_ff1:{n:'Freifahrer, Verkehrsgruppe 1',nok:1,dayOnly:1,hull:'big',L:()=>BIG(),day:[{s:'flagN',l:25,h:20}],dk:'nok_ff1',dn:'Freifahrer, Verkehrsgruppe 1',r:'SeeSchStrO Anlage II Nr. 13',d:'Am Tage Flagge „N“ allein; nachts ein gelbes Rundumlicht unter dem vorderen Topplicht.'},
+ nok_ff2:{n:'Freifahrer, Verkehrsgruppe 2',nok:1,dayOnly:1,hull:'big',L:()=>BIG(),day:[{s:'flagN',l:25,h:20},{s:'pen2',l:25,h:16.6}],dk:'nok_ff2',dn:'Freifahrer, Verkehrsgruppe 2',r:'SeeSchStrO Anlage II Nr. 13',d:'Am Tage Flagge „N“ mit Zahlenwimpel „2“ darunter; nachts ein gelbes Rundumlicht unter dem vorderen Topplicht.'},
+ nok_ff3:{n:'Freifahrer, Verkehrsgruppe 3',nok:1,dayOnly:1,hull:'big',L:()=>BIG(),day:[{s:'flagN',l:25,h:20},{s:'pen3',l:25,h:16.6}],dk:'nok_ff3',dn:'Freifahrer, Verkehrsgruppe 3',r:'SeeSchStrO Anlage II Nr. 13',d:'Am Tage Flagge „N“ mit Zahlenwimpel „3“ darunter; nachts ein gelbes Rundumlicht unter dem vorderen Topplicht.'},
+ nok_ff4:{n:'Freifahrer, Verkehrsgruppe 4',nok:1,hull:'big',L:()=>[...BIG(),RD('Y',25,19.5),RD('G',25,17,6)],day:[{s:'flagN',l:25,h:20},{s:'pen4',l:25,h:16.6},{s:'cyl',l:25,h:18,t:6}],dk:'nok_ff4',dn:'Freifahrer, Verkehrsgruppe 4',r:'SeeSchStrO Anlage II Nr. 13',d:'Nachts das gelbe Rundumlicht unter dem vorderen Topplicht und zusätzlich ein grünes Rundumlicht; am Tage Flagge „N“ mit Zahlenwimpel „4“ und ein schwarzer Zylinder – an der Steuerbordrah oder gut sichtbar an Steuerbord.'},
+ nok_l12:{n:'Fahrzeug mit Seelotsen, Verkehrsgruppe 1 oder 2',nok:1,dayOnly:1,hull:'big',L:()=>BIG(),day:[{s:'flagH',l:25,h:20}],dk:'nok_l12',dn:'Fahrzeug mit Seelotsen, Verkehrsgruppe 1 oder 2',r:'SeeSchStrO Anlage II Nr. 12',d:'Am Tage Flagge „H“; nachts keine zusätzliche Kennzeichnung. Verkehrsgruppe 3 hat gar keine.'},
+ nok_l4:{n:'Fahrzeug mit Seelotsen, Verkehrsgruppe 4',nok:1,hull:'big',L:()=>[...BIG(),RD('G',25,18,6)],day:[{s:'cyl',l:25,h:18,t:6}],dk:'nok_l4',dn:'Fahrzeug mit Seelotsen, Verkehrsgruppe 4',r:'SeeSchStrO Anlage II Nr. 12',d:'Nachts ein grünes Rundumlicht, am Tage ein schwarzer Zylinder – an der Steuerbordrah oder gut sichtbar an Steuerbord.'},
+ nok_l56:{n:'Fahrzeug mit Seelotsen, Verkehrsgruppe 5 oder 6',nok:1,hull:'big',L:()=>[...BIG(),RD('G',25,19,6),RD('G',25,17,6)],day:[{s:'cyl',l:25,h:19.5,t:6},{s:'ball',l:25,h:16.5,t:6}],dk:'nok_l56',dn:'Fahrzeug mit Seelotsen, Verkehrsgruppe 5 oder 6',r:'SeeSchStrO Anlage II Nr. 12',d:'Nachts zwei grüne Rundumlichter übereinander, am Tage ein schwarzer Zylinder über einem schwarzen Ball – an der Steuerbordrah oder gut sichtbar an Steuerbord.'}
+});
+/* Signalmasten: [Farbe, Kennung U=unterbrochen I=Gleichtakt F=Funkel, dx, dy] */
+const NSIG={
+ A20:[
+  {m:'Einfahren verboten',a:'forb',l:[['R','U',1,1]]},
+  {m:'Einfahren verboten – Freigabe wird vorbereitet',a:'prep',l:[['W','U',1,-1],['R','U',1,1]]},
+  {m:'Einfahren frei für Fahrzeuge mit Seelotsen',a:'other',l:[['G','U',1,0]]},
+  {m:'Einfahren frei für Freifahrer',a:'other',l:[['W','U',1,-1],['G','U',1,0]]},
+  {m:'Einfahren frei für Sportfahrzeuge',a:'go',l:[['W','U',1,-1]]}],
+ A21:[
+  {m:'Einfahren verboten',a:'forb',l:[['R','U',1,1]]},
+  {m:'Einfahren verboten – Freigabe wird vorbereitet',a:'prep',l:[['W','U',1,-1],['R','U',1,1]]},
+  {m:'Einfahren frei für Fahrzeuge mit Seelotsen, Festmachen an der Mittelmauer',a:'other',l:[['G','U',1,0]]},
+  {m:'Einfahren frei für Fahrzeuge mit Seelotsen, Festmachen an der Seitenmauer',a:'other',l:[['W','U',2,0],['G','U',1,0]]},
+  {m:'Einfahren frei für Freifahrer, Festmachen an der Mittelmauer',a:'other',l:[['W','U',1,-1],['G','U',1,0]]},
+  {m:'Einfahren frei für Freifahrer, Festmachen an der Seitenmauer',a:'other',l:[['W','U',2,0],['W','U',1,-1],['G','U',1,0]]},
+  {m:'Einfahren frei für Sportfahrzeuge',a:'go',l:[['W','U',1,-1]]}],
+ A22i:[
+  {m:'Einfahren in das Weichengebiet verboten',l:[['R','F',0,0]]},
+  {m:'Einfahren – freie Durchfahrt zu erwarten',l:[['G','U',0,0]]},
+  {m:'Einfahren – mit Ausfahrverbot für eine oder mehrere Verkehrsgruppen rechnen',l:[['W','U',0,0]]}],
+ A22o:[
+  {m:'Ausfahrverbot für Verkehrsgruppen 1 und 2 unter 12 km/h',l:[['W','I',-1.7,-2],['W','I',-1.7,-1]]},
+  {m:'Ausfahrverbot ab Verkehrsgruppe 2',l:[['R','U',0,-2],['W','U',0,-1],['R','U',0,0]]},
+  {m:'Ausfahrverbot ab Verkehrsgruppe 3',l:[['R','U',0,-2]]},
+  {m:'Ausfahrverbot ab Verkehrsgruppe 4',l:[['R','U',0,-2],['R','U',0,-1]]},
+  {m:'Ausfahrverbot ab Verkehrsgruppe 5',l:[['R','U',0,-2],['R','U',0,-1],['W','U',0,0]]},
+  {m:'Ausfahrverbot ab Verkehrsgruppe 6',l:[['R','U',0,-2],['W','U',0,-1],['W','U',0,0]]},
+  {m:'Ausfahrverbot für Schleppverbände',l:[['R','U',0,-2],['W','U',0,-1]]},
+  {m:'Ausfahrverbot für alle Fahrzeuge',l:[['R','U',0,-2],['R','U',0,-1],['R','U',0,0]]},
+  {m:'Ausfahrt wird für eine oder mehrere Verkehrsgruppen bald freigegeben',l:[['W','I',-1.7,-2]]},
+  {m:'Ausfahrt frei für alle Fahrzeuge',l:[['G','U',0,0]]}]
+};
+const NSIG_DO=['Einfahren','Warten – Einfahren ist verboten','Warten – die Freigabe wird vorbereitet','Warten – das Signal gibt nur andere Fahrzeuge frei'];
+const NSIG_A={go:0,forb:1,prep:2,other:3};
+const NCH={U:[[2.4,1],[.6,0]],I:[[1,1],[1,0]],F:[[.25,1],[.25,0]]};
+const nOn=(k,tt)=>{const s=NCH[k],P=s.reduce((a,x)=>a+x[0],0);let m=((tt%P)+P)%P;for(const x of s){if(m<x[0])return x[1];m-=x[0]}return 0};
+const NOK_T=['Du darfst den Kanal nur zur Durchfahrt benutzen','Du darfst nur während der Tagfahrzeiten fahren','Bei verminderter Sicht darfst du nicht fahren','Du musst die Kanalfahrt so planen, dass du vor Ende der Tagfahrzeit eine Sportboot-Liegestelle erreichst','Du musst mit Maschine fahren; Segel darfst du zusätzlich setzen','Es darf höchstens ein Sportfahrzeug unter 15 m geschleppt werden; der Verband muss mindestens 9 km/h laufen'];
+const NOK_F=['Nachts darfst du fahren, wenn Lichterführung und Radarreflektor vorhanden sind','Bei achterlichem Wind darfst du auf den geraden Kanalstrecken segeln','Du musst dich vor jeder Weiche bei der Verkehrszentrale an- und abmelden','In den Weichengebieten darfst du nach Belieben ankern oder liegen','Die Geschwindigkeitstafeln gelten für die Fahrt durchs Wasser','Es dürfen zwei Sportboote gleichzeitig geschleppt werden, wenn beide kürzer als 15 m sind','Du darfst den Kanal als Übungsrevier für Hafenmanöver nutzen'];
+const NSAIL_T=['Borgstedter See außerhalb des Fahrwassers','Audorfer See außerhalb des Fahrwassers','Obereidersee außerhalb des Fahrwassers','Schleusenvorhafen Kiel-Holtenau vor den Alten Schleusen'];
+const NSAIL_F=['Fahrwasser des Audorfer Sees','In den Weichengebieten','Auf den geraden Kanalstrecken bei achterlichem Wind','Schleusenvorhafen Brunsbüttel','Zufahrt Brunsbüttel bei auflaufendem Wasser'];
+function genNok(night){
+ const c=pick(['a20','a21','a22i','a22o','ves','meet','meet','sport','sport','sail','fog','achtung','snd','sign','ground']);
+ const nokC=w=>Math.round((w?240:60)+rnd(-20,20)+360)%360,mkN=o=>mkQ(Object.assign({cat:'nok',chart:'nok',night,C:o.nok=='mouth'?Math.round(rnd(40,55)):o.nok=='lock'?Math.round(rnd(98,108)):nokC(Math.random()<.5)},o));
+ if(c=='a20'){const it=pick(NSIG.A20);
+  const sit='Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine. Du willst in die Zufahrt zur Schleuse Brunsbüttel einlaufen. Signal am Signalmast der Zufahrt:';
+  const ex=`<p><b>${it.m}.</b> Zufahrten: ein unterbrochenes rotes Licht – Einfahren verboten; unterbrochenes Weiß über unterbrochenem Rot – Freigabe wird vorbereitet; unterbrochenes Grün – frei für Fahrzeuge mit Seelotsen; Weiß über Grün – frei für Freifahrer; ein unterbrochenes weißes Licht – frei für Sportfahrzeuge. „Unterbrochen“ heißt: lange Scheine mit kurzen Pausen.</p><p class="ref">SeeSchStrO Anlage I A.20</p>`;
+  return mkN({kind:'nsig',nsig:it.l,nok:'mouth',vp:'bruApp',prompt:'Was tust du?',sit,opts:NSIG_DO,ans:NSIG_DO[NSIG_A[it.a]],exp:ex});}
+ if(c=='a21'){const mine=Math.random()<.5?-1:1,other=Math.random()<.3,it=pick(other?NSIG.A21.filter(x=>x.a!='go'):NSIG.A21),shown=other?-mine:mine,l=it.l.map(x=>[x[0],x[1],x[2]*shown,x[3]]);
+  const bru=Math.random()<.5,kn=s=>bru?(s<0?'linke Kammer':'rechte Kammer'):(s<0?'Nordkammer (links)':'Südkammer (rechts)'),OTH='Warten – das Signal gilt für die andere Kammer',o=[...NSIG_DO,OTH];
+  const sit=bru?`Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine. Du kommst von der Elbe und willst in Brunsbüttel in die ${kn(mine)} einlaufen. Vor dir die Schleuse; Signal am Signalmast auf der Mittelmauer:`:`Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine. Du kommst vom Kanal und willst in Kiel-Holtenau in die ${kn(mine)} einfahren. Vor dir die Schleusentore; Signal am Signalmast auf der Mittelmauer:`;
+  const ans=other?OTH:NSIG_DO[NSIG_A[it.a]];
+  const ex=`<p><b>${other?'Das Signal gilt für die '+kn(shown)+': '+it.m+'. Für deine Kammer zeigt es nichts – warten.':it.m+'.'}</b> Die Lichter stehen auf der Seite des Signalmastes, auf der die Kammer liegt, für die sie gelten; bei den Seitenmauer-Signalen steht das zusätzliche weiße Licht auf der Seite der Seitenmauer. Schleusen: ein unterbrochenes rotes Licht – Einfahren verboten; unterbrochenes Weiß über unterbrochenem Rot – Freigabe wird vorbereitet; unterbrochenes Grün – frei für Fahrzeuge mit Seelotsen (Mittelmauer; mit weißem Licht daneben: Seitenmauer); Weiß über Grün – frei für Freifahrer (Mittelmauer; mit zusätzlichem Weiß daneben: Seitenmauer); ein unterbrochenes weißes Licht – frei für Sportfahrzeuge. „Unterbrochen“ heißt: lange Scheine mit kurzen Pausen.</p><p class="ref">SeeSchStrO Anlage I A.21</p>`;
+  const gate={};gate[shown]=['go','other'].includes(it.a);
+  return mkN({kind:'nsig',nsig:l,nok:bru?'mouth':'lock',vp:bru?'bruLock':'holLock',gate,mine,two:1,prompt:'Was tust du?',sit,opts:o,ans,exp:ex});}
+ if(c=='a22i'){const it=pick(NSIG.A22i),o=shuf([...NSIG.A22i.map(x=>x.m),'Ausfahrt frei für alle Fahrzeuge']);
+  return mkN({kind:'nsig',nsig:it.l,nsigT:'vor',nok:'weiche',prompt:'Was zeigt das Signal an?',sit:'Du fährst im Kanal auf ein Weichengebiet zu. Signal am Einfahrtsignalmast:',opts:o,ans:it.m,
+   exp:`<p><b>${it.m}.</b> Einfahrt in ein Weichengebiet: rotes Funkellicht – verboten; unterbrochenes Grün – freie Durchfahrt zu erwarten; unterbrochenes Weiß – mit Ausfahrverbot für eine oder mehrere Verkehrsgruppen ist zu rechnen. Bei Ausfahrverbot gehen Fahrzeuge an die Dalben.</p><p class="ref">SeeSchStrO Anlage I A.22 a, § 49</p>`});}
+ if(c=='a22o'){const sp=NSIG.A22o.filter(x=>/alle Fahrzeuge|bald|Verkehrsgruppen 1 und 2/.test(x.m)),it=pick(sp),o=shuf([...sp.map(x=>x.m),'Ausfahrverbot nur für Schleppverbände']);
+  return mkN({kind:'nsig',nsig:it.l,nok:'weiche',prompt:'Was zeigt das Signal an?',sit:'Du liegst in einem Weichengebiet hinter den Dalben. Signal am Ausfahrtsignalmast:',opts:o,ans:it.m,
+   exp:`<p><b>${it.m}.</b> Ausfahrsignale: zwei weiße Gleichtaktlichter übereinander – Verbot für Gruppen 1 und 2 unter 12 km/h; Rot-Weiß-Rot – ab Gruppe 2; ein Rot – ab 3; Rot über Rot – ab 4; Rot-Rot-Weiß – ab 5; Rot-Weiß-Weiß – ab 6; Rot über Weiß – Schleppverbände; drei Rot – alle; ein weißes Gleichtaktlicht – Freigabe kommt bald; unterbrochenes Grün – frei für alle. Die Lichter sind unterbrochen, sofern nicht „Gleichtakt“ dasteht. Die gruppenbezogenen Signale setzen voraus, dass man seine Verkehrsgruppe kennt; Sportfahrzeuge gehören zur Verkehrsgruppe 1. Für dich zählen deshalb „alle verboten“, „bald frei“, „frei“ und auch die zwei weißen Gleichtaktlichter (Ausfahrverbot für Verkehrsgruppen 1 und 2 unter 12 km/h).</p><p class="ref">SeeSchStrO Anlage I A.22 b; „ab 6“ nach WSA-Flyer „Die Lichtsignale in den Weichen“ (10/2021); 12 km/h nach Allgemeinverfügung WSA NOK vom 25.05.2023; Bekanntmachung der GDWS zur SeeSchStrO, Nr. 5 (Verkehrsgruppen)</p>`});}
+ if(c=='ves'){const pool=Object.keys(T).filter(k=>(T[k].nok||k=='ferry_free')&&(night?!T[k].dayOnly:!T[k].night));const k=pick(pool),t=T[k],phi=rnd(-35,35);
+  let others;if(night){const s0=sig(t.L(0),phi);others=shuf([...pool.filter(x=>x!=k),'zoll','power_big','nuc','dg'].filter(x=>!T[x].dayOnly&&sig(T[x].L(0),phi)!=s0)).slice(0,3).map(x=>T[x].n)}
+  else others=shuf([...pool.filter(x=>x!=k),'dg','zoll','nuc','ram'].filter(x=>T[x].dn!=t.dn&&dayOf(T[x],0).length)).slice(0,3).map(x=>T[x].dn);
+  const ans=night?t.n:t.dn;
+  return mkN({kind:'ves',v:{k,phi,var:0},prompt:'Was ist das?',sit:night?'Nachts auf dem Nord-Ostsee-Kanal, etwa recht voraus.':'Am Tage auf dem Nord-Ostsee-Kanal, etwa recht voraus.',opts:shuf([ans,...others]),ans,
+   exp:`<p><b>${t.n}.</b> ${t.d}</p><p class="ref">${t.r}</p>`});}
+ if(c=='meet'){const pool=Object.keys(T).filter(k=>T[k].nok&&(night?!T[k].dayOnly:!T[k].night)),k=pick(pool),t=T[k],yes=['nok_ff4','nok_l4','nok_l56'].includes(k);
+  const o=['Ja – ich muss ihm ausweichen','Nein – keine besondere Ausweichpflicht nach § 24 Abs. 4'];
+  return mkN({kind:'ves',v:{k,phi:rnd(-12,12),var:0},prompt:'Musst du diesem Fahrzeug nach § 24 Abs. 4 ausweichen?',sit:`Du: Sportboot unter Maschine auf dem NOK, außerhalb eines Weichengebietes. ${night?'Nachts':'Am Tage'} kommt dir dieses Fahrzeug entgegen.`,opts:o,ans:o[yes?0:1],
+   exp:`<p><b>${t.n}.</b> ${t.d} Außerhalb der Weichengebiete ist einem Fahrzeug der Verkehrsgruppen 4 bis 6 auszuweichen. ${yes?'Hier trifft das zu.':'Dieses Fahrzeug gehört zu den Gruppen 1 bis 3 – es gelten die allgemeinen Regeln, also rechts halten.'}</p><p class="ref">SeeSchStrO § 24 Abs. 4, Anlage II Nr. 12 und 13</p>`});}
+ if(c=='sport'){const q=multiQ(NOK_T,NOK_F,pick([2,3,4]),6);
+  return mkN(Object.assign({kind:'plain',prompt:'Was gilt für dich als Sportfahrzeug auf dem NOK?',sit:'Du: Segelyacht 11 m. Du willst von Brunsbüttel nach Kiel durch den Nord-Ostsee-Kanal.',
+   exp:'<p>Sportfahrzeuge dürfen Zufahrten und Kanal nur zur Durchfahrt, nur während der Tagfahrzeiten und nicht bei verminderter Sicht benutzen; sie richten die Fahrt so ein, dass sie vor Ablauf der Tagfahrzeit eine Sportboot-Liegestelle erreichen. Segeln ist verboten, maschinengetriebene Sportfahrzeuge dürfen zusätzlich Segel setzen. Ein maschinengetriebenes Sportfahrzeug darf nur ein Sportfahrzeug unter 15 m schleppen, der Verband muss mindestens 9 km/h laufen. Sportfahrzeuge sind von der An- und Abmeldung ausgenommen; Liegen in den Weichen nur mit Genehmigung. Geschwindigkeitstafeln gelten auf dem NOK über Grund.</p><p class="ref">SeeSchStrO §§ 43, 49, 51, Anlage I A.3</p>'},q));}
+ if(c=='sail'){const q=multiQ(NSAIL_T,NSAIL_F,pick([1,2,3]),5);
+  return mkN(Object.assign({kind:'plain',prompt:'Wo darfst du im Bereich des NOK segeln?',sit:'Du: Segelyacht 11 m auf dem Nord-Ostsee-Kanal.',
+   exp:'<p>Segeln ist auf dem Nord-Ostsee-Kanal verboten. Ausnahmen: im Schleusenvorhafen Kiel-Holtenau vor den Alten Schleusen sowie außerhalb des Fahrwassers auf dem Borgstedter See, dem Audorfer See und dem Obereidersee.</p><p class="ref">SeeSchStrO § 51 Abs. 5</p>'},q));}
+ if(c=='fog'){const T2=['In einem Weichengebiet hinter den Dalben festmachen','An einer geeigneten Liegestelle festmachen'],F2=['Mit Nebelsignalen bis zur nächsten Schleuse weiterfahren','Im Fahrwasser ankern','Mit verminderter Fahrt in Kanalmitte weiterlaufen'];
+  return mkN({kind:'plain',fog:1,prompt:'Was darfst du tun?',sit:'Du: Sportboot unter Maschine auf dem NOK. Plötzlich zieht dichter Nebel auf.',opts:shuf([...T2,...F2]),ans:T2,multi:true,
+   exp:'<p>Bei plötzlich auftretender verminderter Sicht dürfen Sportfahrzeuge in den Weichengebieten hinter den Dalben oder an geeigneten Liegestellen festmachen – das gilt auch, wenn sie von einem Freifahrer der Verkehrsgruppe 1 geschleppt werden. Bei verminderter Sicht dürfen sie den Kanal nicht befahren.</p><p class="ref">SeeSchStrO § 51 Abs. 1 und 4</p>'});}
+ if(c=='achtung'){const west=Math.random()<.5,o=['Einen langen Ton','Zwei lange Töne','Einen kurzen Ton','Lang – kurz – kurz – kurz'];
+  return mkN({kind:'plain',C:nokC(west),prompt:'Welches Achtungssignal gibst du?',sit:`Du legst mit deinem Sportboot im NOK von einer Liegestelle ab und fährst ${west?'westwärts (Richtung Brunsbüttel)':'ostwärts (Richtung Kiel)'}.`,opts:o,ans:o[west?0:1],
+   exp:'<p>Auf dem NOK geben westwärts fahrende Fahrzeuge als Achtungssignal einen langen Ton, ostwärts fahrende zwei lange Töne – sonst auf Seeschifffahrtsstraßen nur einen langen Ton. Dasselbe Muster gilt für die Schallsignale bei verminderter Sicht an Stellen mit Tafel B.1.</p><p class="ref">SeeSchStrO Anlage II Nr. 1.2 und 3.1</p>'});}
+ if(c=='snd'){if(Math.random()<.5){const T2=['Ich vermindere meine Geschwindigkeit','Ich will anlegen'],F2=['Ich will links ausweichen','Achtungssignal eines ostwärts fahrenden Fahrzeugs','Ich will nach Steuerbord ausweichen'];
+   return mkN({kind:'plain',sound:'LKKK',prompt:'Was kann das bedeuten?',sit:'Auf dem NOK gibt ein Fahrzeug vor dir dieses Signal.',opts:shuf([...T2,...F2]),ans:T2,multi:true,
+    exp:'<p>Lang–kurz–kurz–kurz ist auf dem NOK das Warnsignal „Ich vermindere meine Geschwindigkeit“ und ebenso „Ich will anlegen“ – beides wenn sich ein anderes Fahrzeug nähert.</p><p class="ref">SeeSchStrO Anlage II Nr. 2.3 und 2.4</p>'});}
+  const o=['Mit demselben Signal antworten','Fünf kurze Töne geben','Einen langen Ton geben','Nichts – es geht nur die Verkehrszentrale an'];
+  return mkN({kind:'plain',sound:'L,KK,KK',prompt:'Was tust du?',sit:'Du: Sportboot auf dem NOK. Ein Gegenkommer gibt dieses Signal.',opts:o,ans:o[0],
+   exp:'<p>Lang – kurz-kurz – kurz-kurz heißt „Ich will links ausweichen“: ausnahmsweise Begegnung Steuerbord an Steuerbord. Auf dem NOK hat der Gegenkommer zur Bestätigung mit demselben Signal zu antworten.</p><p class="ref">SeeSchStrO § 24 Abs. 3, Anlage II Nr. 5.1</p>'});}
+ if(c=='sign'){if(night)return genNok(night);const k=pick(['B4','A3n']);
+  if(k=='B4'){const o=shuf(['Grenze eines Weichengebietes','Ende einer Gebots- oder Verbotsstrecke','Liegestelle für Sportfahrzeuge','Schallsignal geben']);
+   return mkN({kind:'sign',night:false,sign:'B4',prompt:'Was bedeutet dieses Zeichen?',sit:'Am Ufer des Nord-Ostsee-Kanals.',opts:o,ans:'Grenze eines Weichengebietes',exp:'<p><b>Grenze eines Weichengebietes.</b> Quadratische weiße Tafel mit schwarzem Rand.</p><p class="ref">SeeSchStrO Anlage I B.4</p>'});}
+  const o=shuf(['Höchstgeschwindigkeit 12 km/h über Grund','Höchstgeschwindigkeit 12 km/h durchs Wasser','Höchstgeschwindigkeit 12 kn über Grund','Mindestgeschwindigkeit 12 km/h']);
+  return mkN({kind:'sign',night:false,sign:'A3n',prompt:'Was gilt hier?',sit:'Diese Tafel steht am Ufer des Nord-Ostsee-Kanals.',opts:o,ans:'Höchstgeschwindigkeit 12 km/h über Grund',exp:'<p><b>Höchstgeschwindigkeit 12 km/h über Grund.</b> Die Tafel A.3 gibt die Höchstgeschwindigkeit in km/h an – sonst durchs Wasser, auf dem Nord-Ostsee-Kanal aber über Grund. Seit dem 1. Juli 2023 gelten auf dem NOK einheitlich 12 km/h (6,5 kn) über Grund für alle Fahrzeuge und Verbände, wegen Schäden an den Unterwasserböschungen.</p><p class="ref">SeeSchStrO Anlage I A.3; Allgemeinverfügung WSA Nord-Ostsee-Kanal vom 25.05.2023 (BfS 19/23)</p>'});}
+ if(c=='ground'){const o=shuf(['Ein weißes Rundumlicht an dem Teil, der am weitesten ins Fahrwasser ragt','Ein gelbes Rundumlicht unter dem vorderen Topplicht','Ein grünes Rundumlicht an Steuerbord','Zwei grüne Rundumlichter übereinander']);
+  return mkN({kind:'plain',prompt:'Wie kennzeichnet sich nachts ein am Ufer festgekommenes Fahrzeug auf dem NOK?',sit:'Auf dem Nord-Ostsee-Kanal. Ein Fahrzeug ist am Ufer festgekommen.',opts:o,ans:'Ein weißes Rundumlicht an dem Teil, der am weitesten ins Fahrwasser ragt',
+   exp:'<p>Am Ufer festgekommene Fahrzeuge zeigen nachts ein weißes Rundumlicht an dem Teil, der am weitesten ins Fahrwasser ragt. Gelb unter dem Topplicht: Freifahrer; ein Grün: Lotsenfahrzeug Gruppe 4 (oder Freifahrer 4 mit Gelb); zwei Grün übereinander: Lotsenfahrzeug Gruppe 5 oder 6.</p><p class="ref">SeeSchStrO Anlage II Nr. 14</p>'});}
+ return genNok(night);
+}
+const NB=()=>{const hy=HY();return {hy,Lx:W*.4,Rx:W*.537,LyE:H*.6,RyE:H*.86}};
+const rbank=f=>{const b=NB();return [b.Rx+(W-b.Rx)*f,b.hy+1+(b.RyE-b.hy-1)*f]};
+function drawBanks(night){
+ const b=NB(),hy=b.hy,land=night?'#04080c':'#7d9356',em=night?'#06090d':'#a8a291',tr=night?'#020406':'#4f6a3e',sc=W/600;
+ ctx.fillStyle=land;ctx.beginPath();ctx.moveTo(0,hy-H*.024);ctx.lineTo(b.Lx,hy-H*.006);ctx.lineTo(b.Lx,hy+1);ctx.lineTo(0,b.LyE);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(W,hy-H*.042);ctx.lineTo(b.Rx,hy-H*.009);ctx.lineTo(b.Rx,hy+1);ctx.lineTo(W,b.RyE);ctx.closePath();ctx.fill();
+ ctx.fillStyle=em;ctx.beginPath();ctx.moveTo(0,b.LyE);ctx.lineTo(b.Lx,hy+1);ctx.lineTo(b.Lx+5*sc,hy+2);ctx.lineTo(0,b.LyE+H*.053);ctx.fill();ctx.beginPath();ctx.moveTo(W,b.RyE);ctx.lineTo(b.Rx,hy+1);ctx.lineTo(b.Rx-3*sc,hy+2);ctx.lineTo(W,b.RyE+H*.09);ctx.fill();
+ ctx.fillStyle=tr;for(let i=1;i<18;i++){const f=1-i/18,xx=b.Lx-(b.Lx+40*sc)*f*f,yy=hy-H*.006-H*.018*f*f,sz=(2+12*f*f)*sc;ctx.beginPath();ctx.ellipse(xx,yy-sz*.9,sz*.6,sz,0,0,7);ctx.fill()}
+ for(let i=1;i<18;i++){const f=1-i/18,xx=b.Rx+(W-b.Rx+60*sc)*f*f,yy=hy-H*.009-H*.035*f*f,sz=(2+24*f*f)*sc;ctx.fillStyle=tr;ctx.beginPath();ctx.ellipse(xx,yy-sz*.9,sz*.6,sz,0,0,7);ctx.fill();if(!night){ctx.fillStyle='#4a3a2a';ctx.fillRect(xx-sz*.06,yy-sz*.2,sz*.12,sz*.3)}}
+ if(Q.nok=='weiche'){for(let i=0;i<6;i++){const f=.12+i*.11,[xx,yy]=rbank(f*.92);ctx.fillStyle=night?'#04080c':'#3e3a34';ctx.fillRect(xx-8*f*sc,yy-18*f*sc,(7*f+1)*sc,(20*f+2)*sc)}}
+ if(night)HZL();
+}
+function lockSkyline(night,base,kind){
+ const sc=W/600,dk=night?'#070a0e':null;
+ const win=(x,y,w,h,r,c)=>{for(let i=0;i<r;i++)for(let k=0;k<c;k++){if(night&&((i*3+k+Math.round(x))%4==0))continue;ctx.fillStyle=night?'rgba(255,200,120,.6)':'rgba(30,40,50,.4)';ctx.fillRect(x+w*(.1+k*.8/c),y+h*(.12+i*.8/r),w*.5/c,h*.35/r)}};
+ const bld=(x,w,h,c,r,cc)=>{ctx.fillStyle=dk||c;ctx.fillRect(x,base-h,w,h);ctx.fillStyle=dk||'rgba(0,0,0,.25)';ctx.fillRect(x-1,base-h-2*sc,w+2,2*sc);win(x,base-h,w,h,r,cc)};
+ const tower=(x,w,h)=>{ctx.fillStyle=dk||'#e6e3dc';ctx.fillRect(x,base-h,w,h);ctx.fillStyle=dk||'#d9d5cc';ctx.fillRect(x-w*.15,base-h,w*1.3,h*.22);ctx.fillStyle=night?'rgba(255,210,140,.7)':'#3a4a58';ctx.fillRect(x-w*.1,base-h+h*.05,w*1.2,h*.1);win(x,base-h*.75,w,h*.7,4,2)};
+ const crane=(x,h,d)=>{ctx.strokeStyle=night?'#0b0f13':'#c0392b';ctx.lineWidth=Math.max(1.5,2*sc);ctx.beginPath();ctx.moveTo(x,base);ctx.lineTo(x,base-h);ctx.lineTo(x+d*h*.7,base-h*.92);ctx.moveTo(x,base-h);ctx.lineTo(x-d*h*.2,base-h*.95);ctx.stroke();ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+d*h*.55,base-h*.93);ctx.lineTo(x+d*h*.55,base-h*.6);ctx.stroke()};
+ const chim=(x,h)=>{ctx.fillStyle=dk||'#9a9a96';ctx.fillRect(x,base-h,4*sc,h);if(!night){ctx.fillStyle='rgba(235,238,240,.7)';ctx.beginPath();ctx.ellipse(x+12*sc,base-h-6*sc,14*sc,5*sc,-.2,0,7);ctx.fill()}else glow(x+2*sc,base-h,'#ff3b30',1.5*sc,.8)};
+ const silo=(x,n,h)=>{for(let i=0;i<n;i++){ctx.fillStyle=dk||(i%2?'#cfd2d4':'#bfc3c6');ctx.fillRect(x+i*10*sc,base-h,9*sc,h);ctx.fillStyle=dk||'#a8adb1';ctx.beginPath();ctx.ellipse(x+i*10*sc+4.5*sc,base-h,4.5*sc,1.5*sc,0,0,7);ctx.fill()}};
+ const lth=(x,h)=>{ctx.fillStyle=dk||'#f0ede6';ctx.beginPath();ctx.moveTo(x-5*sc,base);ctx.lineTo(x-3.5*sc,base-h);ctx.lineTo(x+3.5*sc,base-h);ctx.lineTo(x+5*sc,base);ctx.fill();ctx.fillStyle=dk||'#8a3b2e';ctx.fillRect(x-4.5*sc,base-h-6*sc,9*sc,6*sc);if(night)glow(x,base-h-3*sc,'#fffbe6',2*sc,.8)};
+ if(kind=='bru'){chim(W*.9,H*.13);chim(W*.94,H*.1);bld(W*.03,W*.1,H*.05,'#9c4a3a',2,4);bld(W*.14,W*.06,H*.035,'#b9b1a4',1,3);crane(W*.7,H*.1,-1);crane(W*.76,H*.09,1);bld(W*.82,W*.07,H*.04,'#a9574a',2,3)}
+ else{silo(W*.02,5,H*.06);lth(W*.9,H*.09);bld(W*.12,W*.08,H*.045,'#b9b1a4',2,4);bld(W*.78,W*.08,H*.04,'#9c4a3a',2,3);crane(W*.7,H*.08,1)}
+ tower(W*.585,W*.028,H*.13);
+}
+function drawApproachView(night){
+ const hy=HY(),sc=W/600;
+ // ferne Schleusenanlage am Horizont
+ ctx.fillStyle=night?'#04070b':'#7d9356';ctx.fillRect(0,hy-H*.03,W,H*.03);
+ ctx.fillStyle=night?'#03050a':'#4f6a3e';for(let i=0;i<30;i++){const x=(i*W/29)+((i*29)%9)*sc,sz=(3+(i*7)%4)*sc;ctx.beginPath();ctx.ellipse(x,hy-H*.03-sz*.5,sz*.6,sz*.8,0,0,7);ctx.fill()}
+ lockSkyline(night,hy-H*.02,'bru');
+ ctx.fillStyle=night?'#080b0f':'#7a756d';ctx.fillRect(W*.28,hy-H*.028,W*.44,H*.028);
+ ctx.fillStyle=night?'#05080b':'#3d4349';ctx.fillRect(W*.32,hy-H*.036,W*.14,H*.018);ctx.fillRect(W*.54,hy-H*.036,W*.14,H*.018);
+ for(const x of [.32,.46,.54,.68]){ctx.fillStyle=night?'#0b0f13':'#cfcac0';ctx.fillRect(W*x-4*sc,hy-H*.05,8*sc,H*.016)}
+ // Molen laufen von der Schleuse (hinten) auf dich zu; Molenköpfe vorn mit Molenfeuern (OSM: Mole 4 F.R links, Mole 3 F.G / Mole 2 F.R auf der Mittelmole, Mole 1 F.G rechts)
+ const mole=(x0,y0,x1,y1,w0,w1)=>{ctx.fillStyle=night?'#0d1216':'#8a857d';ctx.beginPath();ctx.moveTo(x0-w0/2,y0);ctx.lineTo(x0+w0/2,y0);ctx.lineTo(x1+w1/2,y1);ctx.lineTo(x1-w1/2,y1);ctx.closePath();ctx.fill();ctx.fillStyle=night?'#090d11':'#6e6a63';ctx.fillRect(x1-w1/2,y1,w1,H*.012)};
+ const lamp=(x,y,col)=>{const h=H*.05,w=4*sc;ctx.fillStyle=night?'#0d1216':'#e9e7e1';ctx.fillRect(x-w/2,y-h,w,h);ctx.fillStyle=night?'#0d1216':(col=='R'?'#c8332b':'#2f8a4c');ctx.fillRect(x-w/2,y-h,w,h*.35);ctx.fillStyle=night?'#0d1216':'#333';ctx.fillRect(x-w*.8,y-h-w*.9,w*1.6,w*.9);if(night)glow(x,y-h-w*.45,COL[col],Math.max(2,2.4*sc))};
+ const yH=hy+H*.05;
+ mole(W*.3,hy-H*.004,W*.16,yH,W*.008,W*.05);lamp(W*.16,yH,'R');
+ mole(W*.7,hy-H*.004,W*.84,yH,W*.008,W*.05);lamp(W*.84,yH,'G');
+ mole(W*.5,hy-H*.006,W*.5,hy+H*.075,W*.01,W*.06);
+ ctx.fillStyle=night?'#06090c':'#4a3c30';for(let k=0;k<6;k++){const f=k/5,y=hy+H*.012+H*.055*f,dx=W*.004+W*.026*f;ctx.fillRect(W*.5-dx-(2+2*f)*sc,y,(2+2*f)*sc,(4+8*f)*sc);ctx.fillRect(W*.5+dx,y,(2+2*f)*sc,(4+8*f)*sc)}
+ lamp(W*.475,hy+H*.075,'G');lamp(W*.525,hy+H*.075,'R');
+ if(night){for(const x of [.35,.45,.55,.65])glow(W*x,hy-H*.02,'#ffb347',Math.max(1.5,1.8*sc),.6);HZL()}
+}
+function drawLockView(night){
+ const hy=HY(),sc=W/600,g0=hy-H*.012;
+ // Hintergrund: Land, Bäume, Gebäude, Schiffe in der Schleuse
+ ctx.fillStyle=night?'#04070b':'#7d9356';ctx.fillRect(0,hy-H*.05,W,H*.05);
+ ctx.fillStyle=night?'#03050a':'#4f6a3e';for(let i=0;i<28;i++){const x=(i*W/27)+((i*37)%11)*sc,sz=(4+(i*13)%6)*sc;ctx.beginPath();ctx.ellipse(x,hy-H*.05-sz*.6,sz*.7,sz,0,0,7);ctx.fill()}
+ const bld=(x,w,h,c)=>{const y0=hy-H*.03-h;ctx.fillStyle=night?'#070a0e':c;ctx.fillRect(x,y0,w,h);for(let r=0;r<3;r++)for(let k=0;k<3;k++){if(night&&!((r+k+Math.round(x))%3))continue;ctx.fillStyle=night?'rgba(255,200,120,.6)':'rgba(30,40,50,.35)';ctx.fillRect(x+w*(.12+k*.3),y0+h*(.15+r*.28),w*.14,h*.12)}};
+ lockSkyline(night,hy-H*.05,Q.nok=='mouth'?'bru':'kiel');
+ // Schiffe hinten in den Kammern
+ const ship=(x,w,c)=>{ctx.fillStyle=night?'#06090c':c;ctx.fillRect(x,hy-H*.05,w,H*.035);ctx.fillStyle=night?'#080b0f':'#e8e6e0';ctx.fillRect(x+w*.7,hy-H*.075,w*.22,H*.03);if(night)glow(x+w*.8,hy-H*.07,'#fffbe6',1.5*sc,.6)};
+ ship(W*.3,W*.1,'#8a2a22');ship(W*.6,W*.09,'#2f5f8a');
+ // Schleusentore quer über beide Kammern
+ for(const [a,b] of [[W*.2,W*.485],[W*.515,W*.8]]){ctx.fillStyle=night?'#090d11':'#3d4349';ctx.fillRect(a,g0-H*.045,b-a,H*.053);ctx.fillStyle=night?'#0d1216':'#5a6168';ctx.fillRect(a,g0-H*.05,b-a,H*.007);for(const x of [a+(b-a)*.08,b-(b-a)*.08]){ctx.fillStyle=night?'#0b0f13':'#cfcac0';ctx.fillRect(x-5*sc,g0-H*.07,10*sc,H*.022);ctx.fillStyle=night?'rgba(255,200,120,.5)':'#3a4a58';ctx.fillRect(x-3*sc,g0-H*.064,6*sc,H*.006)}}
+ // Außenhäupter/Leitwerke links und rechts (laufen auf dich zu)
+ const quay=(xa,xb,ya,yb,dir)=>{ctx.fillStyle=night?'#0c1014':'#7a756d';ctx.beginPath();ctx.moveTo(xa,g0);ctx.lineTo(xa+dir*W*.02,g0);ctx.lineTo(xb+dir*W*.06,yb);ctx.lineTo(xb,yb);ctx.closePath();ctx.fill()};
+ ctx.fillStyle=night?'#0c1014':'#7a756d';ctx.fillRect(0,hy-H*.05,W*.2,H*.05+1);ctx.fillRect(W*.8,hy-H*.05,W*.2,H*.05+1);
+ quay(W*.2,W*.05,0,hy+H*.08,-1);quay(W*.8,W*.95,0,hy+H*.08,1);
+ // Dalbenreihen an den Leitwerken
+ ctx.fillStyle=night?'#06090c':'#4a3c30';for(let k=0;k<7;k++){const f=k/6;ctx.fillRect(W*(.2-.15*f)-2*sc,g0+(H*.08)*f*f-(2+6*f)*sc,(2+3*f)*sc,(4+12*f)*sc);ctx.fillRect(W*(.8+.15*f),g0+(H*.08)*f*f-(2+6*f)*sc,(2+3*f)*sc,(4+12*f)*sc)}
+ // Mittelmauer als langes Leitwerk auf dich zu, Signalmast vorn
+ ctx.fillStyle=night?'#0f1418':'#8a857d';ctx.beginPath();ctx.moveTo(W*.485,g0-H*.045);ctx.lineTo(W*.515,g0-H*.045);ctx.lineTo(W*.53,hy+H*.05);ctx.lineTo(W*.47,hy+H*.05);ctx.closePath();ctx.fill();
+ ctx.fillStyle=night?'#06090c':'#4a3c30';for(let k=0;k<5;k++)ctx.fillRect(W*(.473+k*.013),hy+H*.045,2.5*sc,H*.02);
+ if(night){for(const [x,y] of [[.1,-.035],[.2,-.03],[.49,-.02],[.5,.04],[.8,-.03],[.9,-.035],[.12,.04],[.88,.04]])glow(W*x,hy+H*y,'#ffb347',Math.max(1.5,2*sc),.7);HZL()}
+}
+/* ================= Echte Ansichten (OpenSeaMap/OSM-Daten, Meter, x Ost, y Nord) ================= */
+const VPD={
+ bru:{
+  coast:[[-10187,387],[-9179,428],[-7993,740],[-7700,666],[-7656,852],[-7475,1093],[-7199,1227],[-6575,1200],[-5610,1053],[-3991,577],[-3255,230],[-2656,142],[-1973,107],[-1667,233],[-1267,118],[-980,225],[-855,325],[-726,76],[-782,1],[-753,-3],[-643,39],[7,419],[301,615],[350,563],[425,493],[267,267],[155,145],[94,45],[26,-4],[-13,0],[42,-3],[346,204],[600,442],[427,141],[362,54],[1919,199],[2055,65],[2903,9],[2726,128],[3591,248]],
+  bw:[
+   [[259,138],[227,113],[222,107],[167,72],[149,61],[133,52],[104,37],[70,22],[51,14],[54,4],[45,1],[26,-4],[2,-6],[-3,1],[-10,3],[-13,0],[-8,-7],[3,-9],[21,-8],[42,-3],[64,6],[145,47],[179,68],[222,96],[267,129]],
+   [[427,141],[416,128],[342,41],[346,36],[351,36],[355,45],[362,54],[419,123],[432,138]],
+   [[-674,29],[-707,23],[-752,7],[-782,1],[-784,-3],[-781,-8],[-774,-8],[-761,-4],[-753,0],[-720,7],[-672,15]]],
+  concrete:[[[300,640],[560,860],[690,750],[420,520]],[[570,490],[680,630],[770,560],[650,400]]],
+  walls:[[[308,606],[221,541]],[[382,527],[263,416]],[[340,574],[235,471]],[[672,786],[778,868]],[[801,787],[786,741],[757,696]]],
+  locks:[ // Kammern: Außentor-Mitte, Binnentor-Mitte, Breite, Seite (-1 links / 1 rechts vom Leitwerk aus gesehen)
+   {a:[341,609],b:[596,830],w:42,side:-1},{a:[384,560],b:[638,788],w:42,side:1},
+   {a:[599,462],b:[699,587],w:22,side:0},{a:[625,437],b:[729,563],w:22,side:0}],
+  blds:[[339,248,8,8,36,'#d9d6cf'],[373,291,3,3,45,'#9aa0a6'],[-700,760,60,20,12,'#9c4a3a'],[-620,820,30,15,9,'#b9b1a4'],[160,520,40,20,10,'#a9574a'],[470,640,18,18,22,'#e6e3dc'],[760,520,30,20,12,'#b9b1a4'],[900,700,60,30,14,'#a9574a'],[1600,700,80,40,18,'#cfd2d4'],[1900,800,60,40,16,'#bfc3c6']],
+  chim:[[2300,900,70],[2450,1000,85],[2600,950,60]],
+  cranes:[[1300,500,45],[1450,560,40]],
+  lights:[[-6,0,9,'R'],[352,42,9,'G'],[-773,0,9,'R'],[-119,2,9,'G'],[237,135,18,'W','iso3'],[733,36,6,'Y','fl5']],
+  buoys:[[573,-25,'S'],[731,-25,'S'],[-152,28,'S'],[-200,-4,'S'],[1104,-444,'R','fl4'],[-1447,-536,'R','oc2']]
+ },
+ hol:{
+  water:[[[46,319],[46,291],[47,230],[-71,216],[-91,194],[-61,188],[7,170],[-1,143],[-11,133],[4,128],[4,106],[-22,88],[-26,72],[-10,70],[-10,45],[-36,29],[-34,18],[-38,-6],[-172,21],[-217,23],[-313,185],[-220,354],[-165,344],[-28,344],[45,325]],[[-3000,620],[-1048,407],[-298,264],[-250,200],[-328,106],[-1078,249],[-3000,460]]],
+  bw:[[[-22,88],[-141,117],[-155,113],[-144,104],[-26,74]]],
+  walls:[[[-36,29],[-139,43]],[[-11,133],[-27,138],[-61,149],[-111,165]]],
+  locks:[{a:[-9.5,46.5],b:[318,-24],w:42,side:1},{a:[4.5,107.5],b:[333,36],w:42,side:-1}],
+  concrete:[[[-20,-60],[345,-70],[360,150],[-10,170]]],
+  blds:[[155,223,8,8,26,'#9c4a3a'],[195,-77,24,25,10,'#a9574a'],[-306,-230,47,31,15,'#cfd2d4'],[-276,-350,130,67,13,'#b9b1a4'],[-372,-194,27,44,19,'#5b6670'],[-63,-576,11,10,34,'#9c4a3a'],[-141,-185,48,71,12,'#b0362c'],[360,140,10,10,22,'#e6e3dc'],[260,150,40,20,10,'#b9b1a4'],[120,-120,60,30,12,'#a9a39a'],[-150,380,20,12,8,'#a9574a'],[-60,420,18,12,8,'#9c4a3a'],[40,430,22,12,9,'#b9b1a4'],[140,470,20,12,8,'#a9574a'],[240,450,25,14,9,'#9c4a3a'],[-250,450,20,12,8,'#b9b1a4']],
+  chim:[],cranes:[[220,-110,35]],
+  lights:[],buoys:[]
+ }
+};
+const VPV={ // Standpunkte: Gebiet, Ort, Kurs, Signalmasten [x,y,Seiten]
+ bruApp:{d:'bru',o:[200,-500],h:357,masts:[[40,30,[1]]]},
+ bruLock:{d:'bru',lane:150,masts:[[357,590,[-1]],[367,580,[1]]]},
+ holLock:{d:'hol',lane:150,masts:[[-3,77,[-1,1]]]}
+};
+function vpProj(v){const h=v.h*R,fx=Math.sin(h),fy=Math.cos(h),rx=Math.cos(h),ry=-Math.sin(h),F=(W/2)/Math.tan(25*R),eye=3,hy=HY();
+ return {F,hy,fw:p=>(p[0]-v.o[0])*fx+(p[1]-v.o[1])*fy,
+  P:(p,z=0)=>{const dx=p[0]-v.o[0],dy=p[1]-v.o[1],f=dx*fx+dy*fy,l=dx*rx+dy*ry;return [W/2+F*l/f,hy+F*(eye-z)/f,f]}};}
+function vpClip(poly,pr,near=8){const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],fa=pr.fw(a),fb=pr.fw(b);
+  if(fa>=near)out.push(a);if((fa>=near)!=(fb>=near)){const t=(near-fa)/(fb-fa);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return out}
+function vpPoly(poly,pr,z,col,closed=true){const c=closed?vpClip(poly,pr):poly.filter(p=>pr.fw(p)>8);if(c.length<2)return;ctx.fillStyle=col;ctx.beginPath();c.forEach((p,i)=>{const s=pr.P(p,z);i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1])});ctx.closePath();ctx.fill()}
+function vpWall(a,b,z0,z1,col,pr){if(pr.fw(a)<8&&pr.fw(b)<8)return;let A=a,B=b;const fa=pr.fw(a),fb=pr.fw(b);if(fa<8){const t=(8-fa)/(fb-fa);A=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}if(fb<8){const t=(8-fb)/(fa-fb);B=[b[0]+(a[0]-b[0])*t,b[1]+(a[1]-b[1])*t]}
+ const p=[pr.P(A,z0),pr.P(B,z0),pr.P(B,z1),pr.P(A,z1)];ctx.fillStyle=col;ctx.beginPath();p.forEach((s,i)=>i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]));ctx.closePath();ctx.fill()}
+function vpFlash(k,tt){if(tt==null)return 1;if(k=='iso3')return (tt%3)<1.5;if(k=='fl4')return (tt%4)<.5;if(k=='oc2'){const m=tt%9;return !(m<1||(m>1.6&&m<2.6))}if(k=='fl5'){const m=tt%20;return m<9&&(m%1.8)<.6}if(k=='S'){const m=tt%10;return m<6?(m%1)<.5:m<8}return 1}
+function drawVP(night,tt){
+ let v=VPV[Q.vp];const D=VPD[v.d];
+ if(v.lane){const k=D.locks.find(k=>k.side==(Q.mine||1)),dx=k.b[0]-k.a[0],dy=k.b[1]-k.a[1],L=Math.hypot(dx,dy);const ln=Q.laneD||v.lane;v=Object.assign({},v,{o:[k.a[0]-dx/L*ln,k.a[1]-dy/L*ln],h:Math.atan2(dx,dy)/R})}
+ const pr=vpProj(v),hy=pr.hy,sc=W/600;
+ const land=night?'#04070b':'#7d9356',conc=night?'#0c1014':'#8a857d',concD=night?'#090d11':'#6e6a63',wat=night?'#060a0f':'#336f91';
+ // Land
+ if(D.coast){const far=[[D.coast[D.coast.length-1][0],30000],[D.coast[0][0],30000]];vpPoly([...D.coast,...far],pr,0,land)}
+ else{ctx.fillStyle=land;ctx.fillRect(0,hy,W,H-hy+1);for(const w of D.water)vpPoly(w,pr,0,wat)}
+ // Bäume/Horizontkante
+ ctx.fillStyle=night?'#03050a':'#4f6a3e';for(let i=0;i<34;i++){const x=(i*W/33)+((i*31)%7)*sc,s=(2+(i*11)%4)*sc;ctx.beginPath();ctx.ellipse(x,hy-s*.6,s*.8,s,0,0,7);ctx.fill()}
+ // Schleusenanlage: Betonflächen
+ const lockPoly=k=>{const a=k.a,b=k.b,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,w=k.w/2;return [[a[0]+nx*w,a[1]+ny*w],[b[0]+nx*w,b[1]+ny*w],[b[0]-nx*w,b[1]-ny*w],[a[0]-nx*w,a[1]-ny*w]]};
+ // Hintergrund: Gebäude, Schornsteine, Kräne (fern zuerst)
+ const items=[];
+ for(const b of D.blds)items.push({f:pr.fw(b),draw:()=>{const s=pr.P([b[0],b[1]],0);if(s[2]<10)return;const w=Math.max(2,pr.F*Math.max(b[2],b[3])/s[2]),h=pr.F*b[4]/s[2],x=s[0]-w/2,y=s[1]-h;ctx.fillStyle=night?'#070a0e':b[5];ctx.fillRect(x,y,w,h);ctx.fillStyle=night?'#05080b':'rgba(0,0,0,.25)';ctx.fillRect(x,y,w,Math.max(1,h*.06));
+  const r=Math.max(1,Math.round(b[4]/4)),c=Math.max(1,Math.round(Math.max(b[2],b[3])/6));if(w>6&&h>6)for(let i=0;i<r;i++)for(let k=0;k<c;k++){if(night&&((i*3+k+b[0])%4==0))continue;ctx.fillStyle=night?'rgba(255,200,120,.6)':'rgba(30,40,50,.35)';ctx.fillRect(x+w*(.08+k*.86/c),y+h*(.12+i*.82/r),w*.45/c,h*.35/r)}}});
+ for(const c of D.chim)items.push({f:pr.fw(c),draw:()=>{const s=pr.P(c,0);if(s[2]<10)return;const w=Math.max(2,pr.F*4/s[2]),h=pr.F*c[2]/s[2];ctx.fillStyle=night?'#070a0e':'#9a9a96';ctx.fillRect(s[0]-w/2,s[1]-h,w,h);if(night)glow(s[0],s[1]-h,'#ff3b30',1.5*sc,.8);else{ctx.fillStyle='rgba(235,238,240,.7)';ctx.beginPath();ctx.ellipse(s[0]+w*3,s[1]-h-w*1.5,w*3.5,w*1.2,-.2,0,7);ctx.fill()}}});
+ for(const c of D.cranes)items.push({f:pr.fw(c),draw:()=>{const s=pr.P(c,0);if(s[2]<10)return;const h=pr.F*c[2]/s[2];ctx.strokeStyle=night?'#0b0f13':'#c0392b';ctx.lineWidth=Math.max(1.2,1.8*sc);ctx.beginPath();ctx.moveTo(s[0],s[1]);ctx.lineTo(s[0],s[1]-h);ctx.lineTo(s[0]+h*.7,s[1]-h*.92);ctx.moveTo(s[0],s[1]-h);ctx.lineTo(s[0]-h*.2,s[1]-h*.95);ctx.stroke()}});
+ items.sort((a,b)=>b.f-a.f).forEach(i=>i.draw());
+ // Kammern: Mauerkrone 4 m über Wasser. Tor auf → Kammer sichtbar: Wasser, Innenwände, Reibhölzer (Schwimmstege) längs der Wände, Binnentor zu.
+ const WH=4,steel=night?'#0b0f13':'#3d4349',rail=night?'#10161b':'#cfcac0',face=night?'#0c1014':'#7d786f',faceD=night?'#090d11':'#6a655d',wood=night?'#1a140e':'#5e4329';
+ const ks=D.locks.map(k=>({k,f:pr.fw(k.a)})).sort((a,b)=>b.f-a.f);
+ for(const {k} of ks){const p=lockPoly(k),open=k.side&&Q.gate&&Q.gate[k.side],a=k.a,b=k.b,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,w=k.w/2;
+  if(open){vpPoly(p,pr,0,wat);vpWall(p[1],p[2],0,WH,steel,pr);vpWall(p[1],p[2],WH-.25,WH,rail,pr);
+   for(const sd of [1,-1]){const e0=[a[0]+nx*w*sd,a[1]+ny*w*sd],e1=[b[0]+nx*w*sd,b[1]+ny*w*sd];vpWall(e0,e1,0,WH,faceD,pr);
+    for(let t=4;t<L-6;t+=34){const t1=Math.min(L-6,t+31),q0=[a[0]+ux*t+nx*(w-.8)*sd,a[1]+uy*t+ny*(w-.8)*sd],q1=[a[0]+ux*t1+nx*(w-.8)*sd,a[1]+uy*t1+ny*(w-.8)*sd];vpWall(q0,q1,.15,.95,wood,pr)}}}
+  else{vpWall(p[3],p[0],0,WH,steel,pr);vpWall(p[3],p[0],WH-.25,WH,rail,pr)}
+  // Stirnseiten der Schleusenhäupter neben dem Tor
+  vpWall(p[0],[p[0][0]+nx*16,p[0][1]+ny*16],0,WH,face,pr);vpWall([p[3][0]-nx*16,p[3][1]-ny*16],p[3],0,WH,face,pr)}
+ // Wellenbrecher/Molen und Leitwerke
+ for(const b of D.bw){vpPoly(b,pr,0,concD);vpPoly(b,pr,4,conc)}
+ for(const w of D.walls)for(let i=0;i<w.length-1;i++)vpWall(w[i],w[i+1],0,3,concD,pr);
+ // Feuer und Tonnen
+ for(const l of D.lights){const s=pr.P([l[0],l[1]],0),t=pr.P([l[0],l[1]],l[2]);if(s[2]<10)continue;const w=Math.max(2,pr.F*1.5/s[2]);
+  if(!night){ctx.fillStyle=l[3]=='W'?'#f0ede6':l[3]=='Y'?'#f2c200':'#e9e7e1';ctx.fillRect(s[0]-w/2,t[1],w,s[1]-t[1]);ctx.fillStyle=l[3]=='R'?'#c8332b':l[3]=='G'?'#2f8a4c':l[3]=='Y'?'#f2c200':'#c8332b';ctx.fillRect(s[0]-w/2,t[1],w,(s[1]-t[1])*.35);ctx.fillStyle='#333';ctx.fillRect(s[0]-w*.7,t[1]-w,w*1.4,w)}
+  else if(vpFlash(l[4],tt))glow(s[0],t[1],COL[l[3]],Math.max(1.6,2.2*sc*Math.min(1,600/s[2])))}
+ for(const bu of D.buoys){const s=pr.P([bu[0],bu[1]],0);if(s[2]<10)continue;const h=Math.max(4,pr.F*4/s[2]),w=Math.max(2,h*.4);
+  if(!night){if(bu[2]=='S'){ctx.fillStyle='#f2c200';ctx.fillRect(s[0]-w/2,s[1]-h,w,h/2);ctx.fillStyle='#111';ctx.fillRect(s[0]-w/2,s[1]-h/2,w,h/2);shape('coneD',s[0],s[1]-h-w*.9,w*.5);shape('coneD',s[0],s[1]-h-w*2,w*.5)}else{ctx.fillStyle='#d42a20';ctx.fillRect(s[0]-w/2,s[1]-h,w,h)}}
+  else{const on=bu[2]=='S'?vpFlash('S',tt):vpFlash(bu[3],tt);if(on)glow(s[0],s[1]-h,bu[2]=='S'?COL.W:COL.R,Math.max(1.5,2*sc))}}
+ if(night)HZL();
+ return v.masts.map(m=>{const s=pr.P([m[0],m[1]],5);return {x:s[0],y:s[1],sides:m[2]}});
+}
+
+function drawNsig(night,tt){
+ if(Q.vp){for(const m of drawVP(night,tt))drawMast(night,tt,m.x,m.y,m.sides);return}
+ let mx,my;if(Q.lockv){drawLockView(night);mx=W*.5;my=HY()+H*.045}else if(Q.apprv){drawApproachView(night);mx=W*.5;my=HY()+H*.075}else{const [fx,fy]=rbank(.5);mx=fx+W*.01;my=fy-H*.01}
+ drawMast(night,tt,mx,my,null);
+}
+function drawMast(night,tt,mx,my,sides){
+ const z=Math.max(8,H*(Q.vp?.029:.034));
+ let B,n;
+ if(Q.two){B=[];for(const s of [-1,1])B.push([s,-1],[s,0],[2*s,0],[s,1]);n=2}
+ else if(Q.nok=='mouth'){B=[[1,-1],[1,0],[1,1]];n=2}
+ else if(Q.nsigT=='vor'){B=[[0,0]];n=4}
+ else{B=[[0,-2],[0,-1],[0,0],[-1.7,-2],[-1.7,-1]];n=0}
+ if(sides)B=B.filter(b=>sides.includes(Math.sign(b[0]))||(Q.nok=='mouth'&&!Q.two));
+ const VPm=!!Q.vp||Q.lockv||Q.apprv;
+ const gx=z*2.7,gy=z*2.1,dyMin=Math.min(...B.map(b=>b[1])),dyMax=Math.max(...B.map(b=>b[1])),top=HY()-H*.36,cy=top+z*1.4-dyMin*gy;
+ const mtop=cy+dyMin*gy-z*1.6;
+ const mc=night?(VPm?'#2a3138':'#04080c'):'#5d6268';ctx.strokeStyle=mc;ctx.lineWidth=Math.max(2,z*.35);ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(mx,mtop);ctx.stroke();
+ ctx.lineWidth=1;for(let y=my;y>mtop+z;y-=z*1.2){ctx.beginPath();ctx.moveTo(mx-z*.5,y);ctx.lineTo(mx+z*.5,y-z*1.2);ctx.moveTo(mx+z*.5,y);ctx.lineTo(mx-z*.5,y-z*1.2);ctx.stroke()}
+ const lit=(bx,by)=>Q.nsig.find(l=>Math.abs(l[2]-bx)<.01&&Math.abs(l[3]-by)<.01);
+ for(const [bx,by] of B){const nn=n||(Math.abs(bx)>1?2:4),sp=z*.95,bw=nn*sp+z*.4,bh=z*1.25,x=mx+bx*gx,y=cy+by*gy;
+  if(bx){ctx.strokeStyle=mc;ctx.lineWidth=Math.max(1.5,z*.18);ctx.beginPath();ctx.moveTo(mx,y+bh*.5);ctx.lineTo(x,y+bh*.5);ctx.stroke()}
+  ctx.fillStyle=night?(VPm?'#262d34':'#04080c'):'#2c3238';ctx.fillRect(x-bw/2,y-bh/2,bw,bh);
+  const L=lit(bx,by),on=L&&nOn(L[1],tt);
+  for(let k=0;k<nn;k++){const lx=x-bw/2+z*.2+sp*(k+.5);
+   if(on){if(night)glow(lx,y,COL[L[0]],Math.max(2.5,z*.3));else{glow(lx,y,COL[L[0]],z*.25,.8);ctx.fillStyle=COL[L[0]];ctx.beginPath();ctx.arc(lx,y,z*.36,0,7);ctx.fill()}}
+   else if(!night||VPm){ctx.fillStyle=night?'#0b0e11':'#161b20';ctx.beginPath();ctx.arc(lx,y,z*.36,0,7);ctx.fill()}}}
+}
+
+/* ================= Ablauf ================= */
+const GEN={ves:genVes,mark:genMark,pass:genPass,dec:genDec,vtg:genVtg,fog:genFog,sss:genSss,nok:genNok};
+function next(){
+ const c=[...cats];if(!c.length)c.push('ves');
+ const night=isNight();Q=GEN[pick(c)](night);
+ Q.t0=performance.now();Q.seed=1+Math.floor(Math.random()*2e9);answered=false;sel=new Set();if(Q.C==null)Q.C=Math.floor(rnd(0,360));drawTop(false);
+ document.getElementById('sit').textContent=Q.sit;
+ document.getElementById('qq').innerHTML=esc(Q.prompt)+(Q.multi?'<small>Alle zutreffenden Antworten ankreuzen</small>':'');
+ const o=document.getElementById('opts');
+ o.innerHTML=Q.opts.map((s,i)=>`<button data-i="${i}" ${Q.multi?'role="checkbox" aria-checked="false"':''}><kbd>${i+1}</kbd>${Q.multi?'<span class="box"></span>':''}<span class="t"></span></button>`).join('');
+ o.querySelectorAll('button').forEach((b,i)=>{b.querySelector('.t').textContent=Q.opts[i];b.onclick=()=>choose(i)});
+ document.getElementById('sub').classList.toggle('on',Q.multi);
+ document.getElementById('fb').classList.remove('on');
+ const sd=document.getElementById('snd');sd.classList.toggle('on',!!Q.sound);document.getElementById('nota').textContent='';
+ if(Q.sound&&AC&&AC.state=='running')setTimeout(()=>{if(Q&&Q.sound)playSeq(Q.sound)},400);
+ stars=null;
+}
+function choose(i){if(answered)return;
+ if(!Q.multi){sel=new Set([i]);submit();return}
+ sel.has(i)?sel.delete(i):sel.add(i);
+ document.querySelectorAll('#opts button').forEach((b,j)=>b.setAttribute('aria-checked',sel.has(j)));
+}
+function submit(){
+ if(answered||(Q.multi&&!sel.size))return;answered=true;
+ const want=new Set(Q.opts.map((o,i)=>Q.ans.includes(o)?i:-1).filter(i=>i>=0));
+ const ok=want.size==sel.size&&[...sel].every(i=>want.has(i));
+ S.n++;if(ok){S.ok++;S.st++;S.best=Math.max(S.best,S.st)}else S.st=0;save();score();
+ document.querySelectorAll('#opts button').forEach((b,j)=>{b.disabled=true;if(want.has(j))b.classList.add(sel.has(j)?'ok':'miss');else if(sel.has(j))b.classList.add('no')});
+ document.getElementById('sub').classList.remove('on');
+ const fh=document.getElementById('fh');fh.textContent=ok?'Richtig':Q.multi?'Nicht ganz – richtig sind die grün markierten':'Falsch – richtig ist: '+Q.ans[0];fh.className=ok?'ok':'no';
+ let ex=Q.exp;{const mn=MKN(),isM=o=>mn.has(o),ansM=Q.ans.some(isM);if(['ves','mark','sss'].includes(Q.cat)&&Q.prompt.startsWith('Was')&&[...sel].some(i=>isM(Q.opts[i])!=ansM))ex+=HINT_MV}
+ ex+=mmText();document.getElementById('ft').innerHTML=ex;
+ if(Q.sound)document.getElementById('nota').textContent=nota(Q.sound);
+ document.getElementById('fb').classList.add('on');drawTop(true);
+ document.getElementById('nx').focus({preventScroll:true});
+}
+function score(){document.getElementById('sc').firstChild.textContent=`${S.ok} / ${S.n}`;document.getElementById('st').firstChild.textContent=S.st;document.getElementById('be').firstChild.textContent=S.best}
+
+/* ================= Ton ================= */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state=='suspended')AC.resume();return AC}
+function horn(a,t0,d){const g=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=900;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.22,t0+.06);g.gain.setValueAtTime(.22,t0+d-.08);g.gain.linearRampToValueAtTime(0,t0+d);
+ for(const fr of [146,147.5,220]){const o=a.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.connect(f);o.start(t0);o.stop(t0+d+.05)}f.connect(g);g.connect(a.destination)}
+function strike(a,t0,base,dec,vol){for(const [m,v] of [[1,1],[2.76,.5],[5.4,.3],[8.9,.15]]){const o=a.createOscillator(),g=a.createGain();o.frequency.value=base*m;g.gain.setValueAtTime(vol*v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dec/m**.3);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+dec+.1)}}
+function playSeq(p){const a=ac();if(!a)return;let t=a.currentTime+.1;
+ for(const c of p){
+  if(c=='K'){horn(a,t,1);t+=1.45}else if(c=='L'){horn(a,t,4.5);t+=6.5}
+  else if(c=='B'){for(let i=0;i<34;i++)strike(a,t+i*.15,880,.6,.12);t+=5.8}
+  else if(c=='G'){for(let i=0;i<10;i++)strike(a,t+i*.5,150,2.2,.25);t+=6}
+  else if(c=='S'){strike(a,t,880,1.2,.2);t+=1}
+  else if(c=='|'){t+=2}else if(c==','){t+=.6}
+ }}
+document.getElementById('play').onclick=()=>{if(Q&&Q.sound)playSeq(Q.sound)};
+document.getElementById('txt').onclick=()=>{if(Q&&Q.sound)document.getElementById('nota').textContent=nota(Q.sound)};
+
+/* ================= Zeichnen: Ansicht ================= */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let W=0,H=0,stars=null;
+const COL={W:'#fffbe6',R:'#ff3b30',G:'#3dff8a',Y:'#ffd23f',B:'#4a86ff'};
+let sized=0;function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(sized&&Math.abs(r.width-W)<1&&cv.width==Math.round(W*d))return;sized=1;W=r.width;H=Math.round(Math.min(560,Math.max(260,W*.52)));cv.style.height=H+'px';cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+let rq=0;const ro=new ResizeObserver(()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;size()})});ro.observe(cv);
+function glow(x,y,c,r,a=1){const g=ctx.createRadialGradient(x,y,0,x,y,r*5);g.addColorStop(0,c);g.addColorStop(.18,c);g.addColorStop(.4,c+'55');g.addColorStop(1,c+'00');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*5,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,r*.55,0,7);ctx.fill();ctx.globalAlpha=1}
+function refl(x,y0,c,len,a){const g=ctx.createLinearGradient(0,y0,0,y0+len);g.addColorStop(0,c+'66');g.addColorStop(1,c+'00');ctx.globalAlpha=a;ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y0+len/2,3.5,len/2,0,0,7);ctx.fill();ctx.globalAlpha=1}
+const HY=()=>H*.46;
+function HZL(){const hy=HY();ctx.strokeStyle='rgba(120,150,180,.12)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,hy);ctx.lineTo(W,hy);ctx.stroke()}
+function NSF(){const hy=HY()/H,g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#02040a');g.addColorStop(hy,'#0c1628');g.addColorStop(Math.min(1,hy+.0005),'#08101a');g.addColorStop(1,'#020407');return g}
+function scene(night,fog){
+ const hy=HY();
+ if(fog){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,night?'#1d2326':'#a9b1b4');g.addColorStop(1,night?'#0e1214':'#6f7a7f');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);return}
+ if(night){let g=ctx.createLinearGradient(0,0,0,hy);g.addColorStop(0,'#02040a');g.addColorStop(1,'#0c1628');ctx.fillStyle=g;ctx.fillRect(0,0,W,hy);
+  if(!stars){stars=Array.from({length:90},()=>[Math.random(),Math.random()*.9,Math.random()])}
+  for(const s of stars){ctx.fillStyle=`rgba(255,255,255,${.2+s[2]*.5})`;ctx.fillRect(s[0]*W,s[1]*hy,1.2,1.2)}
+  g=ctx.createLinearGradient(0,hy,0,H);g.addColorStop(0,'#08101a');g.addColorStop(1,'#020407');ctx.fillStyle=g;ctx.fillRect(0,hy,W,H-hy);
+  ctx.strokeStyle='rgba(120,150,180,.12)';ctx.beginPath();ctx.moveTo(0,hy);ctx.lineTo(W,hy);ctx.stroke();
+ }else{let g=ctx.createLinearGradient(0,0,0,hy);g.addColorStop(0,'#7fb3d8');g.addColorStop(1,'#d9e8ef');ctx.fillStyle=g;ctx.fillRect(0,0,W,hy);
+  g=ctx.createLinearGradient(0,hy,0,H);g.addColorStop(0,'#3d7391');g.addColorStop(1,'#163d55');ctx.fillStyle=g;ctx.fillRect(0,hy,W,H-hy);
+  ctx.fillStyle='rgba(255,255,255,.72)';for(const [fx,fy,sc] of [[.14,.14,1],[.7,.1,1.4],[.88,.24,.8]]){const s2=sc*W/600;for(let i=0;i<5;i++){ctx.beginPath();ctx.ellipse(W*fx+i*14*s2,hy*fy*2.2+Math.sin(i*2)*4*s2,22*s2,9*s2,0,0,7);ctx.fill()}}
+  ctx.lineWidth=1;for(let i=0;i<80;i++){const fy=((i*37)%100)/100,y=hy+Math.pow(fy,1.6)*(H-hy),w=4+(y-hy)*.25,x=(i*211)%W;ctx.strokeStyle=`rgba(255,255,255,${.07+.2*(y-hy)/(H-hy)})`;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+w/2,y-2,x+w,y);ctx.stroke()}
+  ctx.strokeStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.moveTo(0,hy);ctx.lineTo(W,hy);ctx.stroke()}
+}
+function bow(night,b,fog){
+ const fov=50,x=W/2-b*W/fov;if(x<-W*.3||x>W*1.3)return;
+ const dark=night;const y=H*.84;ctx.fillStyle=dark?'#05080c':'#e9e7e1';ctx.strokeStyle=dark?'#1a2633':'#8a8f96';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+W*.32,H+2);ctx.lineTo(x-W*.32,H+2);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.strokeStyle=dark?'#25323f':'#9aa2aa';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-W*.2,H);ctx.lineTo(x-W*.05,y-H*.06);ctx.lineTo(x+W*.05,y-H*.06);ctx.lineTo(x+W*.2,H);ctx.stroke();
+ ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+W*.02,-10);ctx.stroke();
+}
+function hud(){
+ if(Q.kind=='ves'&&Q.b&&Math.abs(Q.b)>=1){const cx=52,cy=H-52,r=34,lt=Q.fog&&!Q.night?'rgba(20,30,35,.85)':'rgba(232,238,240,.85)';ctx.save();ctx.fillStyle='rgba(10,16,22,.45)';ctx.beginPath();ctx.arc(cx,cy,r+6,0,7);ctx.fill();ctx.strokeStyle=lt;ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
+  ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.moveTo(cx,cy-11);ctx.lineTo(cx+5,cy+7);ctx.lineTo(cx-5,cy+7);ctx.closePath();ctx.fill();
+  const a=Q.b*R;ctx.setLineDash([3,3]);ctx.strokeStyle=lt;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.sin(a)*r,cy-Math.cos(a)*r);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=lt;ctx.beginPath();ctx.arc(cx+Math.sin(a)*r,cy-Math.cos(a)*r,4,0,7);ctx.fill();
+  const bx=W/2-Q.b*W/50;if(bx<0||bx>W){ctx.font='600 13px Barlow';ctx.fillStyle=lt;ctx.textAlign=bx<0?'left':'right';ctx.fillText(bx<0?'◀ Bug':'Bug ▶',bx<0?10:W-10,H*.6);ctx.textAlign='left'}
+  ctx.restore()}
+ ctx.font='600 14px Barlow';ctx.fillStyle=Q.fog&&!Q.night?'rgba(20,30,35,.85)':'rgba(232,238,240,.85)';
+ if(Q.cat=='dec'||Q.H!=null&&Q.kind=='ves')ctx.fillText(`Peilung ${deg(Q.b)} rel. · ${Q.b>2?'an Steuerbord':Q.b<-2?'an Backbord':'recht voraus'}`,12,22);
+ if(Q.fog)ctx.fillText(Q.chart=='radar'?'Nebel · Radarkontakt siehe Karte':'Nebel – keine Sicht',12,22);
+ if(Q.W!=null){const cx=W-48,cy=48,r=32;ctx.strokeStyle='rgba(232,238,240,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
+  ctx.fillStyle='rgba(232,238,240,.9)';ctx.beginPath();ctx.moveTo(cx,cy-12);ctx.lineTo(cx+6,cy+10);ctx.lineTo(cx-6,cy+10);ctx.fill();
+  const a=Q.W*R,x0=cx+Math.sin(a)*r,y0=cy-Math.cos(a)*r,x1=cx+Math.sin(a)*14,y1=cy-Math.cos(a)*14;
+  ctx.strokeStyle=COL.Y;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+  ctx.fillStyle=COL.Y;ctx.beginPath();const ang=Math.atan2(y1-y0,x1-x0);ctx.moveTo(x1,y1);ctx.lineTo(x1-9*Math.cos(ang-.5),y1-9*Math.sin(ang-.5));ctx.lineTo(x1-9*Math.cos(ang+.5),y1-9*Math.sin(ang+.5));ctx.fill();
+  ctx.fillStyle='rgba(232,238,240,.85)';ctx.fillText('Wind',cx-14,cy+r+18)}
+}
+function shape(s,x,y,z,c='#111'){if(s=='none')return;
+ if(c=='#111'&&(s=='ball'||s=='cyl')){ctx.save();if(s=='ball'){const g=ctx.createRadialGradient(x-z*.35,y-z*.35,z*.1,x,y,z);g.addColorStop(0,'#5a5f66');g.addColorStop(.5,'#1c1f23');g.addColorStop(1,'#08090a');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,z,0,7);ctx.fill()}else{const g=ctx.createLinearGradient(x-z*.8,0,x+z*.8,0);g.addColorStop(0,'#08090a');g.addColorStop(.35,'#4a4f56');g.addColorStop(1,'#0b0c0d');ctx.fillStyle=g;ctx.fillRect(x-z*.8,y-z*1.4,z*1.6,z*2.8);ctx.fillStyle='#2e3238';ctx.beginPath();ctx.ellipse(x,y-z*1.4,z*.8,z*.2,0,0,7);ctx.fill()}ctx.restore();return}
+ ctx.fillStyle=c;ctx.beginPath();
+ if(s=='ball')ctx.arc(x,y,z,0,7);
+ else if(s=='dia'){ctx.moveTo(x,y-z*1.3);ctx.lineTo(x+z,y);ctx.lineTo(x,y+z*1.3);ctx.lineTo(x-z,y)}
+ else if(s=='cyl')ctx.rect(x-z*.7,y-z*1.3,z*1.4,z*2.6);
+ else if(s=='hour'){ctx.moveTo(x-z,y-z*1.2);ctx.lineTo(x+z,y-z*1.2);ctx.lineTo(x,y);ctx.lineTo(x+z,y+z*1.2);ctx.lineTo(x-z,y+z*1.2);ctx.lineTo(x,y)}
+ else if(s=='coneD'){ctx.moveTo(x-z,y-z);ctx.lineTo(x+z,y-z);ctx.lineTo(x,y+z)}
+ else if(s=='coneU'){ctx.moveTo(x-z,y+z);ctx.lineTo(x+z,y+z);ctx.lineTo(x,y-z)}
+ else if(s=='flagB'){ctx.fillStyle='#d62a1e';ctx.moveTo(x,y-z);ctx.lineTo(x+z*2.6,y-z);ctx.lineTo(x+z*1.8,y);ctx.lineTo(x+z*2.6,y+z);ctx.lineTo(x,y+z)}
+ else if(s=='flagN'){ctx.closePath();const w=z*2.4,h=z*1.8;for(let i=0;i<4;i++)for(let j=0;j<4;j++){ctx.fillStyle=(i+j)%2?'#fff':'#1f3fa8';ctx.fillRect(x+i*w/4,y-z+j*h/4,w/4+.5,h/4+.5)}ctx.strokeStyle='#999';ctx.lineWidth=1;ctx.strokeRect(x,y-z,w,h);ctx.beginPath()}
+ else if(s=='flagH'){ctx.closePath();ctx.fillStyle='#fff';ctx.fillRect(x,y-z,z*1.2,z*1.8);ctx.fillStyle='#d62a1e';ctx.fillRect(x+z*1.2,y-z,z*1.2,z*1.8);ctx.strokeStyle='#999';ctx.lineWidth=1;ctx.strokeRect(x,y-z,z*2.4,z*1.8);ctx.beginPath()}
+ else if(s.startsWith('pen')){ctx.closePath();const L=z*2.6,h=z*1.4,pth=()=>{ctx.beginPath();ctx.moveTo(x,y-h/2);ctx.lineTo(x+L,y-h*.15);ctx.lineTo(x+L,y+h*.15);ctx.lineTo(x,y+h/2);ctx.closePath()};ctx.save();pth();ctx.clip();
+  if(s=='pen2'){ctx.fillStyle='#1f3fa8';ctx.fillRect(x,y-h,L,2*h);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+L*.33,y,h*.26,0,7);ctx.fill()}
+  else if(s=='pen3'){for(const [c,a] of [['#d62a1e',0],['#fff',1],['#1f3fa8',2]]){ctx.fillStyle=c;ctx.fillRect(x+a*L/3,y-h,L/3+.5,2*h)}}
+  else{ctx.fillStyle='#d62a1e';ctx.fillRect(x,y-h,L,2*h);ctx.fillStyle='#fff';ctx.fillRect(x+L*.28,y-h,L*.12,2*h);ctx.fillRect(x,y-h*.08,L,h*.16)}
+  ctx.restore();ctx.strokeStyle='#999';ctx.lineWidth=1;pth();ctx.stroke();ctx.beginPath()}
+ else if(s=='flagG'){ctx.fillStyle='#1d8a3a';ctx.rect(x,y-z,z*2.4,z*1.8)}
+ else if(s=='flagA'){ctx.closePath();ctx.fillStyle='#fff';ctx.fillRect(x,y-z*1.4,z*1.3,z*2.8);ctx.strokeStyle='#999';ctx.strokeRect(x,y-z*1.4,z*1.3,z*2.8);ctx.fillStyle='#1f3fa8';ctx.beginPath();ctx.moveTo(x+z*1.3,y-z*1.4);ctx.lineTo(x+z*2.8,y-z*1.4);ctx.lineTo(x+z*2,y);ctx.lineTo(x+z*2.8,y+z*1.4);ctx.lineTo(x+z*1.3,y+z*1.4)}
+ ctx.closePath();ctx.fill();
+}
+function drawPlane(X,Y,k,ns){const c1=ns||'#e8e8e4',c2=ns||'#c23b2e',c3=ns||'#3a4046',ln=(a,b,w,c)=>{ctx.strokeStyle=c;ctx.lineWidth=Math.max(1,w);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()},P=(l,t,h)=>[X(l,t),Y(h)];
+ for(const t of [-2.6,2.6]){ln(P(-5,t,.4),P(6,t,.5),k*.7,c3);ln(P(-1.5,t,.5),P(-1,t*.4,2),k*.25,c3);ln(P(2,t,.5),P(1.5,t*.4,2),k*.25,c3)}
+ ln(P(-6.5,0,2.9),P(5.5,0,2.3),k*1.4,c1);ln(P(-6.2,0,3),P(-6.6,0,5),k*.9,c2);ln(P(-6.3,-2.2,3.1),P(-6.3,2.2,3.1),k*.4,c1);
+ ln(P(0,-7.5,3.4),P(0,7.5,3.4),k*.6,c1);if(!ns){ln(P(1.2,0,3.2),P(3.5,0,3.0),k*.7,'#7fa8c4');ln(P(5.7,-1.2,2.3),P(5.7,1.2,2.3),k*.2,'#555')}}
+function drawVessel(night,tt){
+ const v=Q.v,t=T[v.k],L=t.L(v.var),hulls=HULL[t.hull],phi=v.phi*R,day=dayOf(t,v.var);
+ const lmin=Math.min(...hulls.map(h=>h.l0)),lmax=Math.max(...hulls.map(h=>h.l1));
+ const span=lmax-lmin,hmax=Math.max(t.hull=='plane'?9:18,...L.map(x=>x.h),...day.map(x=>x.h+3));
+ const k=Math.min(W*.55/span,H*.36/hmax),cx=W/2-(lmin+lmax)/2*Math.sin(phi)*k,base=HY()+H*.07;
+ const X=(l,tt2)=>cx+k*(-tt2*Math.cos(phi)+l*Math.sin(phi)),Y=h=>base-k*h;
+ const NS=NSF();
+ const heel=!night&&t.hull=='sail'&&v.boom!==0;
+ {
+  const isS=t.hull=='sail'||t.hull=='tiny';
+  if(t.hull=='plane')drawPlane(X,Y,k,night?NS:null);
+  else for(const h of hulls){const o=h.t||0,ln=h.l1-h.l0,xs=X(h.l0,o),xb=X(h.l1,o),wb=Math.abs(h.b/2*Math.cos(phi))*k,dir=Math.sign(xb-xs)||1,fbB=h.fb*(h.sup.length||isS?1.3:1.12);
+   const hp=()=>{ctx.beginPath();if(Math.abs(xb-xs)>wb*1.2){const sx=xs-dir*wb,bx=xb+dir*wb*.6;ctx.moveTo(sx,base);ctx.lineTo(sx,Y(h.fb));ctx.quadraticCurveTo((sx+bx)/2,Y(h.fb*.93),bx+dir*k*ln*.035,Y(fbB));ctx.lineTo(bx-dir*k*ln*.05,base);ctx.closePath()}
+    else{const c=(xs+xb)/2,hw=Math.max(wb,Math.abs(xb-xs)/2+wb*.3);ctx.moveTo(c-hw*.72,base);ctx.lineTo(c-hw,Y(h.fb*1.15));ctx.quadraticCurveTo(c,Y(h.fb*1.05),c+hw,Y(h.fb*1.15));ctx.lineTo(c+hw*.72,base);ctx.closePath()}};
+   const ex=[xs-wb-k*ln*.05,xb+wb+k*ln*.05,xs+wb+k*ln*.05,xb-wb-k*ln*.05],a=Math.min(...ex),z=Math.max(...ex);
+   if(!night){const way=!['anchor','anchor_small','aground','fish_still','nuc_still','dredge','divers'].includes(v.k),sp=isS?.6:1,sf=Math.sin(phi),cf=Math.cos(phi);
+    if(way&&(h.sup.length||isS)){const L2=k*ln*.7*sp,ex=xs-sf*L2,ey=base+2-cf*k*ln*.06,wd=Math.max(2,k*(h.b*.35+ln*.05)*(.3+.7*Math.abs(cf)));
+     const g=ctx.createLinearGradient(xs,base,ex,ey);g.addColorStop(0,'rgba(255,255,255,.3)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;
+     ctx.beginPath();ctx.moveTo(xs-wb*cf*.0,base-1);ctx.quadraticCurveTo((xs+ex)/2,base+wd*.1-cf*k*ln*.05,ex,ey-wd*.35);ctx.lineTo(ex,ey+wd*.35);ctx.quadraticCurveTo((xs+ex)/2,base+wd*.5,xs,base+Math.max(2,k*.8));ctx.closePath();ctx.fill();
+     for(let i=1;i<12;i++){const f=i/12,px=xs+(ex-xs)*f+Math.sin(i*7.3)*wd*.15,py=base+1+(ey-base-1)*f+Math.cos(i*3.1)*wd*.2*f;ctx.fillStyle=`rgba(255,255,255,${.3*(1-f)})`;ctx.beginPath();ctx.ellipse(px,py,Math.max(1.5,k*ln*.02),Math.max(.8,k*.25),0,0,7);ctx.fill()}
+     ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;for(const sgn of [-1,1]){ctx.beginPath();ctx.moveTo(xs,base+1);ctx.quadraticCurveTo((xs+ex)/2,base+sgn*wd*.6,ex,ey+sgn*wd*.9);ctx.stroke()}}
+   }
+   ctx.fillStyle=night?NS:v.dark||t.hull=='sub'?'#2b3035':isS?'#f1f1ee':'#33393f';hp();ctx.fill();
+   if(!night&&t.hull!='sub'){ctx.save();hp();ctx.clip();if(isS){ctx.fillStyle=v.dark?'#20262b':'#1f4f8a';ctx.fillRect(a,Y(h.fb*.42),z-a,k*h.fb*.14)}else{ctx.fillStyle='#8b2b22';ctx.fillRect(a,Y(h.fb*.25),z-a,k*h.fb*.25+1);ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(a,Y(h.fb*1.4),z-a,k*h.fb*.12)}ctx.restore()}
+   if(v.k=='power_big'&&h.l1-h.l0>80){const cc=['#b5473a','#2f6c8f','#d09a2c','#5c7f4a','#8a8f96'];let ci=0;for(let l=-30;l<46;l+=6.4){const q=[X(l,h.b*.42+o),X(l,-h.b*.42+o),X(l+6,h.b*.42+o),X(l+6,-h.b*.42+o)],a3=Math.min(...q),z3=Math.max(...q);for(let r=0;r<2;r++){ctx.fillStyle=night?NS:cc[(ci*7+r*3)%5];ctx.fillRect(a3,Y(h.fb+(r+1)*2.6),z3-a3-(night?0:.6),k*2.5)}ci++}}
+   for(const s of h.sup){const q=[X(s[0],h.b*.4+o),X(s[0],-h.b*.4+o),X(s[1],h.b*.4+o),X(s[1],-h.b*.4+o)];const a2=Math.min(...q),z2=Math.max(...q),sh=s[2]-h.fb;ctx.fillStyle=night?NS:t.hull=='sub'?'#3a4046':'#ecebe6';ctx.fillRect(a2,Y(s[2]),z2-a2,k*sh);
+    if(!night&&!isS&&sh>3&&t.hull!='sub'){ctx.fillStyle='#1c252e';ctx.fillRect(a2-k*.6,Y(s[2]),z2-a2+k*1.2,Math.max(1,k*.7));ctx.fillStyle='#2b3540';const rows=sh>8?3:1,st=Math.max(4,k*2.2);for(let r=0;r<rows;r++)for(let xx=a2+st*.4;xx<z2-st*.4;xx+=st)ctx.fillRect(xx,Y(s[2]-1.6-r*3),Math.max(1.5,k*1.1),Math.max(1.2,k*.9));
+     if(t.hull=='big'||t.hull=='small'){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25,fq=[X(fl,fw2+o),X(fl,-fw2+o),X(fl+fw2*2,fw2+o),X(fl+fw2*2,-fw2+o)],fa=Math.min(...fq),fz=Math.max(...fq);ctx.fillStyle='#4a5056';ctx.fillRect(fa,Y(s[2]+fh),fz-fa,k*fh+1);ctx.fillStyle='#b5473a';ctx.fillRect(fa,Y(s[2]+fh),fz-fa,k*fh*.3)}}
+    if(night&&(t.hull=='big'||t.hull=='small')){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25,fq=[X(fl,fw2+o),X(fl,-fw2+o),X(fl+fw2*2,fw2+o),X(fl+fw2*2,-fw2+o)],fa=Math.min(...fq),fz=Math.max(...fq);ctx.fillStyle=NS;ctx.fillRect(fa,Y(s[2]+fh),fz-fa,k*fh)}}
+   if(!night){const way=!['anchor','anchor_small','aground','fish_still','nuc_still','dredge','divers'].includes(v.k),sp=isS?.6:1,sf=Math.sin(phi),cf=Math.cos(phi);
+    ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.ellipse((xs+xb)/2,base+1,Math.abs(xb-xs)/2+wb,Math.max(1.5,k*.5),0,0,7);ctx.fill();
+    if(way){const bxw=xb+Math.sign(xb-xs||1)*(wb*.6+k*ln*.03),bw=Math.max(2.5,k*ln*.04*sp+wb*.5),bh=Math.max(1.2,k*h.fb*.14*sp);
+     ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.ellipse(bxw,base,bw,bh,0,Math.PI,2*Math.PI);ctx.fill();
+     ctx.fillStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.ellipse(bxw,base+bh*.3,bw*1.5,bh*.4,0,0,7);ctx.fill()}}}
+  ctx.strokeStyle=night?NS:'#222';ctx.lineWidth=1.5;
+  if(!night&&(t.hull=='tow'||t.hull=='towlong')){const e2=t.hull=='tow'?-48:-220;ctx.beginPath();ctx.moveTo(X(-12,0),Y(2.5));ctx.quadraticCurveTo(X((e2-12)/2,0),Y(-.5),X(e2,0),Y(3));ctx.stroke()}
+  if(!night&&['trawl','trawl_big'].includes(v.k)){const l0=v.k=='trawl'?-14:-55;ctx.beginPath();ctx.moveTo(X(l0,0),Y(2));ctx.lineTo(X(l0-40,0),Y(-1));ctx.stroke()}
+  if(!night&&['fish_gear','fish','fish_still'].includes(v.k)){const L2=v.k=='fish_gear'?45:18;ctx.beginPath();ctx.moveTo(X(2,3),Y(1));ctx.lineTo(X(2,L2),Y(-.3));ctx.stroke();for(let i=1;i<=4;i++){ctx.fillStyle='#f2c200';ctx.beginPath();ctx.arc(X(2,3+(L2-3)*i/4),Y(-.1),Math.max(2,k*.6),0,7);ctx.fill()}}
+  if(heel){const sd=v.boom??1,dx=X(-4.6,sd*2.4)-X(-4.6,0),ang=Math.sign(dx||1)*(v.dark?4:6)*Math.abs(Math.cos(phi))*R,px=X(0,0),py=Y(1);ctx.save();ctx.translate(px,py);ctx.rotate(ang);ctx.translate(-px,-py)}
+  if(t.hull=='sail'){const sd=v.boom??1,P=(l,tq,h)=>[X(l,tq),Y(h)];
+   ctx.strokeStyle=night?NS:'#444';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(...P(.5,0,1.2));ctx.lineTo(...P(.5,0,16));ctx.stroke();
+   {ctx.fillStyle=night?NS:v.dark?'#3a4148':'#fbfaf5';ctx.strokeStyle=night?NS:v.dark?'#2b3035':'#9aa';ctx.lineWidth=1;
+    [[P(.5,0,15.6),P(.5,0,2.2),P(-4.6,sd*2.4,2.3)],[P(.5,0,13.5),P(5.4,0,1.4),P(1.4,sd*1.3,1.7)]].forEach(([A,B,Cc],si)=>{const m=[(A[0]+Cc[0])/2,(A[1]+Cc[1])/2],cp=[m[0]+(m[0]-B[0])*.22,m[1]+(m[1]-B[1])*.08],fm=[(B[0]+Cc[0])/2,(B[1]+Cc[1])/2+Math.abs(Cc[0]-B[0])*.05];
+     ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.quadraticCurveTo(...fm,...Cc);ctx.quadraticCurveTo(...cp,...A);ctx.closePath();ctx.fill();ctx.stroke();
+     if(!night&&!v.dark&&si==0){ctx.strokeStyle='rgba(0,0,0,.14)';for(let i=1;i<4;i++){const f=i/4,p1=[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f],u=1-f,p2=[u*u*A[0]+2*u*f*cp[0]+f*f*Cc[0],u*u*A[1]+2*u*f*cp[1]+f*f*Cc[1]];ctx.beginPath();ctx.moveTo(...p1);ctx.lineTo(...p2);ctx.stroke()}ctx.strokeStyle='#666';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(...B);ctx.lineTo(...Cc);ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle=v.dark?'#2b3035':'#9aa'}})}
+  }
+ }
+ const ms={};for(const x of [...L,...day]){if(t.hull=='sail'||t.hull=='plane'||x.k=='deck')continue;const key=Math.round(x.l);ms[key]=Math.max(ms[key]||0,x.h+1)}
+ const r=Math.max(2.4,Math.min(6,W*.0045));
+ let lp=[];if(night){lp=visible(L,v.phi,tt).map(x=>({x,px:X(x.l,x.t),py:Y(x.h)}));
+  lp.sort((a,b)=>b.py-a.py);const gap=r*4;
+  for(let i=0;i<lp.length;i++)for(let j=0;j<i;j++){const a=lp[i],b=lp[j];if(a.x.k=='deck'||b.x.k=='deck')continue;if(Math.abs(a.px-b.px)<r*1.3&&a.py<=b.py&&b.py-a.py<gap)a.py=b.py-gap}}
+ ctx.strokeStyle=night?NS:'#2a2f35';ctx.lineWidth=Math.max(1.5,k*.5);
+ for(const l in ms){const h0=hulls.find(h=>l>=h.l0&&l<=h.l1);let yt=Y(ms[l]);const xm=X(+l,0);for(const p of lp)if(Math.abs(p.px-xm)<r*1.3)yt=Math.min(yt,p.py-r);ctx.beginPath();ctx.moveTo(xm,Y(h0?h0.fb:2));ctx.lineTo(xm,yt);ctx.stroke()}
+ if(!night){const z=Math.max(9,Math.min(22,k*(['sail','fish','small','tiny'].includes(t.hull)?1.4:2)));
+  for(const s of day){if(Math.abs(s.t||0)>1){ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(s.l,0),Y(s.h+1.6));ctx.lineTo(X(s.l,s.t),Y(s.h+1.6));ctx.stroke()}shape(s.s,X(s.l,s.t||0),Y(s.h),z)}if(heel)ctx.restore();return}
+ HZL();for(const p of lp){if(p.x.k=='deck'){glow(p.px,p.py,'#e8dcb0',r*.4);continue}glow(p.px,p.py,COL[p.x.c],r);refl(p.px,base+4,COL[p.x.c],H*.3,.5)}
+}
+const BC={R:'#d42a20',G:'#138a3e',B:'#151515',Y:'#f2c200',W:'#f4f4f0',U:'#1f4fbf'};
+function lightAt(ch,tt){const P=ch.s.reduce((a,s)=>a+s[0],0);let tm=((tt%P)+P)%P;for(const s of ch.s){if(tm<s[0])return s[1];tm-=s[0]}return null}
+function drawMark(night,tt,x=W/2,base=HY()+H*.12,hb=H*.32,mk=Q.m){
+ const k=mk.k,w=hb*.36,top=base-hb;
+ if(night){const c=mk.ch?lightAt(mk.ch,tt):null;ctx.fillStyle=NSF();ctx.beginPath();ctx.moveTo(x-w*.5,base);ctx.lineTo(x-w*.4,top+hb*.32);ctx.lineTo(x+w*.4,top+hb*.32);ctx.lineTo(x+w*.5,base);ctx.fill();ctx.fillRect(x-Math.max(1,w*.06),top,Math.max(2,w*.12),hb*.34);HZL();
+    if(c){glow(x,top,COL[c],Math.max(2.5,hb*.02));refl(x,base,COL[c],H*.35,.6)}return}
+ ctx.fillStyle='rgba(10,35,50,.35)';ctx.beginPath();ctx.ellipse(x,base+w*.05,w*.95,w*.2,0,0,7);ctx.fill();
+ const shade=()=>{const g=ctx.createLinearGradient(x-w/2,0,x+w/2,0);g.addColorStop(0,'rgba(0,0,0,.12)');g.addColorStop(.3,'rgba(255,255,255,.28)');g.addColorStop(.45,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.35)');ctx.fillStyle=g;ctx.fillRect(x-w/2,top+hb*.3,w,hb*.7)};
+ const foam=()=>{ctx.fillStyle='rgba(255,255,255,.6)';ctx.beginPath();ctx.ellipse(x,base,w*.7,Math.max(1.5,w*.09),0,0,7);ctx.fill()};
+ const bands=(arr)=>{const bt=top+hb*.32,bh=hb*.68;let y=bt;const tot=arr.reduce((a,b)=>a+b[1],0);for(const [c,f] of arr){const hh=bh*f/tot;ctx.fillStyle=BC[c];ctx.fillRect(x-w/2,y,w,hh+.5);y+=hh}};
+ const stripes=(c1,c2)=>{const bt=top+hb*.32,bh=hb*.68;for(let i=0;i<4;i++){ctx.fillStyle=BC[i%2?c2:c1];ctx.fillRect(x-w/2+i*w/4,bt,w/4+.5,bh)}};
+ const mast=()=>{ctx.strokeStyle='#222';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,top+hb*.32);ctx.lineTo(x,top+hb*.08);ctx.stroke()};
+ const z=w*.22,t1=top+hb*.02,t2=top+hb*.17;
+ if(k=='prickP'||k=='prickS'){ctx.strokeStyle='#5b4632';ctx.lineWidth=Math.max(2,w*.08);ctx.beginPath();ctx.moveTo(x,base);ctx.lineTo(x,top+hb*.15);ctx.stroke();
+  ctx.lineWidth=1.5;ctx.strokeStyle='#3b2d1f';const y0=top+hb*.15;for(let i=-5;i<=5;i++){ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x+i*w*.06,k=='prickP'?y0-hb*.16:y0+hb*.16);ctx.stroke()}return}
+ if(k=='port'||k=='prefP'){ctx.fillStyle=BC.R;ctx.fillRect(x-w/2,top+hb*.35,w,hb*.65);if(k=='prefP'){ctx.fillStyle=BC.G;ctx.fillRect(x-w/2,top+hb*.55,w,hb*.18)}shade();foam();mast();ctx.fillStyle=BC.R;ctx.fillRect(x-z*.8,t1,z*1.6,z*2.2)}
+ else if(k=='stb'||k=='prefS'){ctx.fillStyle=BC.G;ctx.beginPath();ctx.moveTo(x-w/2,base);ctx.lineTo(x+w/2,base);ctx.lineTo(x,top+hb*.3);ctx.fill();ctx.save();ctx.clip();if(k=='prefS'){ctx.fillStyle=BC.R;ctx.fillRect(x-w/2,top+hb*.6,w,hb*.16)}shade();ctx.restore();foam();mast();shape('coneU',x,t1+z,z,BC.G)}
+ else{
+  if(k=='N')bands([['B',1],['Y',1]]);if(k=='S')bands([['Y',1],['B',1]]);if(k=='E')bands([['B',1],['Y',1],['B',1]]);if(k=='W')bands([['Y',1],['B',1],['Y',1]]);
+  if(k=='iso')bands([['B',1],['R',1],['B',1]]);if(k=='safe')stripes('R','W');if(k=='spec')bands([['Y',1]]);if(k=='wreck')stripes('U','Y');
+  shade();foam();mast();
+  if(k=='N'){shape('coneU',x,t1+z*.2,z);shape('coneU',x,t2+z*.2,z)}
+  if(k=='S'){shape('coneD',x,t1+z*.2,z);shape('coneD',x,t2+z*.2,z)}
+  if(k=='E'){shape('coneU',x,t1,z);shape('coneD',x,t1+z*2.1,z)}
+  if(k=='W'){shape('coneD',x,t1,z);shape('coneU',x,t1+z*2.1,z)}
+  if(k=='iso'){shape('ball',x,t1+z*.2,z*.9);shape('ball',x,t2+z*.3,z*.9)}
+  if(k=='safe')shape('ball',x,t2,z,BC.R);
+  if(k=='spec'){ctx.strokeStyle=BC.Y;ctx.lineWidth=z*.5;ctx.beginPath();ctx.moveTo(x-z,t1);ctx.lineTo(x+z,t1+z*2);ctx.moveTo(x+z,t1);ctx.lineTo(x-z,t1+z*2);ctx.stroke()}
+  if(k=='wreck'){ctx.strokeStyle=BC.Y;ctx.lineWidth=z*.5;ctx.beginPath();ctx.moveTo(x,t1-z*.2);ctx.lineTo(x,t1+z*2.2);ctx.moveTo(x-z,t1+z);ctx.lineTo(x+z,t1+z);ctx.stroke()}
+ }
+}
+function drawChannel(night,tt){
+ const hy=HY();harbor(night);if(night)HZL();const marks=[[.06,.32,'port'],[.94,.32,'stb'],[.3,.12,'port'],[.7,.12,'stb'],[.42,.04,'port'],[.58,.04,'stb']];
+ marks.forEach(([fx,fy,k],i)=>{const hb=H*(.06+fy*.6);drawMark(night,tt+i*.7,W*fx,hy+H*fy,hb,{k,ch:k=='port'?CH.Fl('R',4):CH.Fl('G',4)})});
+}
+function coast(night,x0,x1,hs,seed){const hy=HY(),n=hs.length-1,pts=hs.map((h,i)=>[x0+(x1-x0)*i/n,hy-h*H]);
+ if(!night){ctx.fillStyle='#d9c58f';ctx.beginPath();ctx.moveTo(x0-8,hy+2);for(const p of pts)ctx.lineTo(p[0],Math.min(hy,p[1]+H*.006));ctx.lineTo(x1+8,hy+2);ctx.fill()}
+ ctx.fillStyle=night?'#04080c':'#7f925a';ctx.beginPath();ctx.moveTo(x0+(x1-x0)*.05,hy+1);for(const p of pts)ctx.lineTo(p[0],p[1]);ctx.lineTo(x1-(x1-x0)*.05,hy+1);ctx.fill();
+ let r=seed||7;const rn=()=>(r=(r*16807)%2147483647)/2147483647;ctx.fillStyle=night?'#04080c':'#5d7346';
+ for(let i=1;i<n;i++){if(rn()<.45)continue;const p=pts[i];for(let j=0;j<3;j++){const sz=H*(.008+rn()*.008);ctx.beginPath();ctx.ellipse(p[0]+(rn()-.5)*(x1-x0)/n,p[1]+sz*.2,sz*.8,sz,0,0,7);ctx.fill()}}
+ if(!night){ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x0-4,hy+2);ctx.lineTo(x1+4,hy+2);ctx.stroke()}}
+function tower(x,yb,yt,night,bands){const w0=Math.max(5,(yb-yt)*.16),w1=w0*.62,n=bands||5;
+ const tw=f=>[x-(w0+(w1-w0)*f)/2,x+(w0+(w1-w0)*f)/2];
+ if(night){ctx.fillStyle='#04080c';ctx.beginPath();ctx.moveTo(x-w0/2,yb);ctx.lineTo(x-w1/2,yt);ctx.lineTo(x+w1/2,yt);ctx.lineTo(x+w0/2,yb);ctx.fill();ctx.fillRect(x-w1*.45,yt-w1*.9,w1*.9,w1*.9);return yt-w1*.45}
+ for(let i=0;i<n;i++){const f0=i/n,f1=(i+1)/n,[a0,b0]=tw(f0),[a1,b1]=tw(f1);ctx.fillStyle=i%2?'#f2f0ea':'#c8372d';ctx.beginPath();ctx.moveTo(a0,yb-(yb-yt)*f0);ctx.lineTo(a1,yb-(yb-yt)*f1);ctx.lineTo(b1,yb-(yb-yt)*f1);ctx.lineTo(b0,yb-(yb-yt)*f0);ctx.fill()}
+ const g=ctx.createLinearGradient(x-w0/2,0,x+w0/2,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.25)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-w0/2,yb);ctx.lineTo(x-w1/2,yt);ctx.lineTo(x+w1/2,yt);ctx.lineTo(x+w0/2,yb);ctx.fill();
+ ctx.fillStyle='#2b3035';ctx.fillRect(x-w1*.7,yt-1,w1*1.4,Math.max(1.5,w1*.12));ctx.fillStyle='#9fc3d6';ctx.fillRect(x-w1*.38,yt-w1*.85,w1*.76,w1*.85);
+ ctx.fillStyle='#2b3035';ctx.beginPath();ctx.moveTo(x-w1*.45,yt-w1*.85);ctx.lineTo(x,yt-w1*1.3);ctx.lineTo(x+w1*.45,yt-w1*.85);ctx.fill();return yt-w1*.45}
+function drawLead(night,tt){
+ const x=W/2,hy=HY();
+ coast(night,W*.22,W*.8,[0,.012,.022,.03,.034,.03,.026,.016,.008,0],11);
+ const ly=tower(x,hy-H*.028,hy-H*.19,night);if(!night){ctx.fillStyle='#f2f0ea';ctx.fillRect(x+W*.012,hy-H*.04,W*.03,H*.016);ctx.fillStyle='#8b2b22';ctx.beginPath();ctx.moveTo(x+W*.009,hy-H*.04);ctx.lineTo(x+W*.027,hy-H*.052);ctx.lineTo(x+W*.045,hy-H*.04);ctx.fill()}
+ if(night)HZL();
+ const ch={s:seqOf(Q.sec,[4.5,1.5])},c=lightAt(ch,tt);if(c){if(night){const g=ctx.createRadialGradient(x,ly,0,x,ly,W*.12);g.addColorStop(0,COL[c]+'30');g.addColorStop(1,COL[c]+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,ly,W*.12,0,7);ctx.fill()}glow(x,ly,COL[c],4);refl(x,hy+2,COL[c],H*.4,.6)}
+}
+function drawRange(night,tt){
+ const hy=HY(),o=Q.off||0,xf=W/2-o*40,xr=W/2-o*18;
+ coast(night,-10,W+10,[.008,.014,.01,.018,.022,.016,.012,.02,.014,.01,.012],5);
+ const yr=tower(xr,hy-H*.02,hy-H*.19,night,6),yf=tower(xf,hy+H*.004,hy-H*.042,night,3);
+ if(night)HZL();
+ glow(xf,yf,COL.W,3.5);glow(xr,yr,COL.W,3.5);refl(xf,hy+2,COL.W,H*.35,.5);refl(xr,hy+2,COL.W,H*.35,.35);
+}
+function harbor(night){const hy=HY();coast(night,W*.2,W*.8,[0,.006,.008,.008,.009,.008,.007,0],3);
+ let r=11;const rn=()=>(r=(r*16807)%2147483647)/2147483647;
+ for(let x=W*.3;x<W*.7;x+=W*(.02+rn()*.017)){const h=H*(.014+rn()*.028),w=W*(.016+rn()*.016);ctx.fillStyle=night?'#04080c':['#c9b9a0','#b5473a','#e3ddd0','#9aa3aa'][Math.floor(rn()*4)];ctx.fillRect(x,hy-h,w,h+1);
+  if(!night){ctx.fillStyle='#7a3b30';ctx.beginPath();ctx.moveTo(x-1,hy-h);ctx.lineTo(x+w/2,hy-h-H*.012);ctx.lineTo(x+w+1,hy-h);ctx.fill()}else if(rn()<.5){ctx.fillStyle='rgba(255,220,150,.55)';ctx.fillRect(x+w*.3,hy-h*.6,1.5,1.5)}}
+ const cx=W*.62;ctx.fillStyle=night?'#04080c':'#6e7a86';ctx.fillRect(cx,hy-H*.08,W*.006,H*.08);ctx.beginPath();ctx.moveTo(cx-1,hy-H*.08);ctx.lineTo(cx+W*.003,hy-H*.12);ctx.lineTo(cx+W*.007,hy-H*.08);ctx.fill();
+ for(const [mx,side,col] of [[W*.38,-1,'#c8372d'],[W*.62,1,'#1d8a4a']]){ctx.fillStyle=night?'#04080c':'#7b7f84';ctx.beginPath();if(side<0){ctx.moveTo(W*.2,hy+1);ctx.lineTo(W*.2,hy-H*.006);ctx.lineTo(mx,hy-H*.005);ctx.lineTo(mx,hy+1)}else{ctx.moveTo(W*.8,hy+1);ctx.lineTo(W*.8,hy-H*.006);ctx.lineTo(mx,hy-H*.005);ctx.lineTo(mx,hy+1)}ctx.fill();
+  const tx=mx-side*W*.008;ctx.fillStyle=night?'#04080c':col;ctx.fillRect(tx-W*.003,hy-H*.03,W*.006,H*.026)}}
+function drawBridge(night){
+ const y0=H*.2,y1=H*.29;ctx.fillStyle=night?'#0b1118':'#59626a';ctx.fillRect(0,y0,W,y1-y0);
+ for(const fx of [.12,.32,.68,.88])ctx.fillRect(W*fx-8,y1,16,HY()+H*.05-y1);
+ const z=Math.max(10,W*.018),cx=W/2,cy=y1+z*2.4;
+ ctx.fillStyle=night?'#111':'#333';ctx.fillRect(cx-z*2.2,y1,z*4.4,z*4);
+ for(const [c,dx,dy] of BRIDGE[Q.br].l){const x=cx+dx*z*1.1,y=cy+dy*z*1.6;if(night)glow(x,y,COL[c],Math.max(3,z*.35));else{ctx.fillStyle=COL[c];ctx.beginPath();ctx.arc(x,y,z*.45,0,7);ctx.fill()}}
+}
+function drawSign(night){
+ const x=W*.62,base=HY()+H*.1,z=H*.1,cy=HY()-H*.16;
+ coast(night,-10,W+10,[.004,.01,.012,.008,.014,.01,.006,.012,.009,.005],9);
+ ctx.strokeStyle=night?'#1a2633':'#555';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,base);ctx.lineTo(x,cy-z*1.2);ctx.stroke();
+ const k=Q.sign;
+ if(k=='B6'){if(night){glow(x,cy-z,COL.R,4);glow(x,cy,COL.R,4);glow(x,cy+z,COL.G,4)}else{shape('ball',x,cy-z*1.1,z*.35);shape('ball',x,cy-z*.3,z*.35);shape('coneD',x,cy+z*.6,z*.4)}return}
+ if(night)return;
+ const rect=(bg,border)=>{ctx.fillStyle=bg;ctx.fillRect(x-z,cy-z,2*z,2*z);if(border){ctx.strokeStyle=border;ctx.lineWidth=z*.16;ctx.strokeRect(x-z+z*.08,cy-z+z*.08,2*z-z*.16,2*z-z*.16)}};
+ const slash=()=>{ctx.strokeStyle='#d42a20';ctx.lineWidth=z*.16;ctx.beginPath();ctx.moveTo(x-z*.85,cy-z*.85);ctx.lineTo(x+z*.85,cy+z*.85);ctx.stroke()};
+ const arrow=(ax,up)=>{ctx.fillStyle='#111';ctx.fillRect(ax-z*.06,cy-z*.5,z*.12,z);ctx.beginPath();const ty=up?cy-z*.65:cy+z*.65,d=up?1:-1;ctx.moveTo(ax,ty);ctx.lineTo(ax-z*.18,ty+d*z*.3);ctx.lineTo(ax+z*.18,ty+d*z*.3);ctx.fill()};
+ ctx.font=`700 ${z*1.1}px Barlow`;ctx.textAlign='center';ctx.textBaseline='middle';
+ if(k=='A1'){rect('#fff','#d42a20');arrow(x-z*.35,1);arrow(x+z*.35,1);slash()}
+ if(k=='A2'){rect('#fff','#d42a20');arrow(x-z*.35,1);arrow(x+z*.35,0);slash()}
+ if(k=='A3'){rect('#fff','#d42a20');ctx.fillStyle='#111';ctx.fillText('8',x,cy+z*.05)}
+ if(k=='A3n'){rect('#fff','#d42a20');ctx.fillStyle='#111';ctx.font=`700 ${z*.95}px Barlow`;ctx.fillText('12',x,cy+z*.05)}
+ if(k=='B4'){rect('#fff','#111')}
+ if(k=='A4'){rect('#fff','#d42a20');ctx.strokeStyle='#111';ctx.lineWidth=z*.1;for(const dy of [-.25,.25]){ctx.beginPath();for(let i=0;i<=20;i++){const px=x-z*.7+i*z*.07,py=cy+dy*z+Math.sin(i/20*Math.PI*4)*z*.1;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke()}slash()}
+ if(k=='A8'){rect('#fff','#d42a20');ctx.strokeStyle='#111';ctx.lineWidth=z*.1;ctx.beginPath();ctx.moveTo(x,cy+z*.6);ctx.lineTo(x,cy-z*.5);ctx.moveTo(x-z*.25,cy+z*.35);ctx.lineTo(x+z*.25,cy+z*.35);ctx.moveTo(x-z*.45,cy-z*.2);ctx.quadraticCurveTo(x,cy-z*.85,x+z*.45,cy-z*.2);ctx.stroke();slash()}
+ if(k=='A9'){rect('#fff','#d42a20');ctx.fillStyle='#111';ctx.fillRect(x-z*.18,cy-z*.2,z*.36,z*.6);ctx.fillRect(x-z*.3,cy-z*.3,z*.6,z*.12);ctx.strokeStyle='#111';ctx.lineWidth=z*.07;ctx.beginPath();ctx.moveTo(x,cy-z*.1);ctx.lineTo(x-z*.7,cy+z*.5);ctx.stroke();slash()}
+ if(k=='A10'){rect('#fff','#d42a20');ctx.fillStyle='#111';ctx.fillText('P',x,cy+z*.05);slash()}
+ if(k=='A12'){rect('#fff','#d42a20');shape('ball',x,cy,z*.3)}
+ if(k=='A15'){rect('#1f4fbf');ctx.strokeStyle='#fff';ctx.lineWidth=z*.25;ctx.beginPath();ctx.moveTo(x-z*.85,cy-z*.85);ctx.lineTo(x+z*.85,cy+z*.85);ctx.stroke()}
+ if(k=='B2'){ctx.fillStyle='#f2c200';ctx.beginPath();ctx.moveTo(x,cy-z);ctx.lineTo(x+z,cy);ctx.lineTo(x,cy+z);ctx.lineTo(x-z,cy);ctx.fill()}
+ ctx.textAlign='left';ctx.textBaseline='alphabetic';
+}
+function frame(now){
+ if(W&&Q){const tt=(now-Q.t0)/1000;ctx.clearRect(0,0,W,H);scene(Q.night,Q.fog);
+  if(Q.cat=='nok'&&!Q.fog&&Q.kind!='sign'&&!Q.lockv&&!Q.apprv&&!Q.vp)drawBanks(Q.night);
+  if(Q.channel)drawChannel(Q.night,tt);
+  if(Q.kind=='channel')drawChannel(Q.night,tt);
+  else if(Q.kind=='ves'){if(Q.cat=='nok'){ctx.save();ctx.translate(W*.41,HY());ctx.scale(.5,.5);ctx.translate(-W/2,-HY())}drawVessel(Q.night,tt);if(Q.cat=='nok')ctx.restore()}
+  else if(Q.kind=='mark')drawMark(Q.night,tt);
+  else if(Q.kind=='lead')drawLead(Q.night,tt);
+  else if(Q.kind=='range')drawRange(Q.night,tt);
+  else if(Q.kind=='bridge')drawBridge(Q.night);
+  else if(Q.kind=='sign')drawSign(Q.night);
+  else if(Q.kind=='nsig')drawNsig(Q.night,tt);
+  if(Q.kind!='bridge')bow(Q.night,Q.b,Q.fog);hud()}
+ requestAnimationFrame(frame);
+}
+
+/* ================= Seekarte ================= */
+function drawTop(rev){
+ const c=document.getElementById('top'),g=c.getContext('2d'),S2=440,C=Q.C;
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,S2,S2);g.lineCap='round';
+ g.fillStyle='#ffffff';g.fillRect(0,0,S2,S2);
+ let sd=Q.seed||7;const r2=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+ const soundOK=['pos','radar','none'].includes(Q.chart)&&!Q.fair||Q.chart=='mark'&&!['port','stb','prefP','prefS','prickP','prickS'].includes(Q.m.k);
+ if(soundOK){const mp=Q.chart=='mark'?[S2/2+Math.sin((Q.C+(Q.b||0))*R)*105,S2/2-Math.cos((Q.C+(Q.b||0))*R)*105]:null;g.font='italic 500 12px Barlow';g.fillStyle='#3b4a55';g.textAlign='center';
+  const pts=[],bb=(Q.C+(Q.b||0))*R,ex=S2/2+Math.sin(bb)*200,ey=S2/2-Math.cos(bb)*200;const dseg=(x,y)=>{const vx=ex-S2/2,vy=ey-S2/2,t=Math.max(0,Math.min(1,((x-S2/2)*vx+(y-S2/2)*vy)/(vx*vx+vy*vy)));return Math.hypot(x-S2/2-t*vx,y-S2/2-t*vy)};
+  for(let i=0;i<90&&pts.length<26;i++){const x=28+r2()*(S2-56),y=28+r2()*(S2-56),v=Math.floor(9+r2()*16);if(Math.hypot(x-S2/2,y-S2/2)<40||dseg(x,y)<34)continue;if(Math.hypot(x-(S2-44),y-48)<34)continue;if(mp&&Math.hypot(x-mp[0],y-mp[1])<140)continue;if(pts.some(p=>Math.hypot(p[0]-x,p[1]-y)<38))continue;pts.push([x,y]);g.fillText(v,x,y)}g.textAlign='left'}
+ const ox=S2/2,oy=S2/2,fw=h=>[Math.sin(h*R),-Math.cos(h*R)],rt=h=>[Math.cos(h*R),Math.sin(h*R)];
+ const P=(x,y,h,d)=>{const f=fw(h);return [x+f[0]*d,y+f[1]*d]};
+ const line=(a,b,col,w=1.5,dash=[])=>{g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();g.setLineDash([])};
+ const boat=(x,y,hd,col,len=22)=>{g.save();g.translate(x,y);g.rotate(hd*R);g.fillStyle=col;g.strokeStyle='#1b2a33';g.lineWidth=1.2;g.beginPath();g.moveTo(0,-len);g.lineTo(len*.38,len*.6);g.lineTo(-len*.38,len*.6);g.closePath();g.fill();g.stroke();g.restore()};
+ const dot=(x,y,col,r=6)=>{g.fillStyle=col;g.strokeStyle='#1b2a33';g.lineWidth=1;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.stroke()};
+ const txt=(s,x,y,col='#1b2a33',al='left',f='600 15px Barlow')=>{g.font=f;g.fillStyle=col;g.textAlign=al;g.fillText(s,x,y);g.textAlign='left'};
+ const qm=(x,y)=>{dot(x,y,'#fff',13);txt('?',x,y+6,'#1b2a33','center','700 18px Barlow')};
+ const shoal=(x,y,r,depth,lb='Untiefe',away=null)=>{
+  const blob=(rr,ph)=>{g.beginPath();for(let i=0;i<=36;i++){const a=i/36*2*Math.PI,q=rr*(.84+.12*Math.sin(a*3+ph)+.06*Math.sin(a*5+ph*2));const px=x+Math.cos(a)*q,py=y+Math.sin(a)*q;i?g.lineTo(px,py):g.moveTo(px,py)}g.closePath()};
+  const ph=r2()*6;blob(r+15,ph);g.fillStyle='#d4ebf7';g.fill();g.strokeStyle='#2d6d93';g.lineWidth=1;g.setLineDash([2,3]);g.stroke();g.setLineDash([]);
+  blob(r,ph+1);g.fillStyle='#9ccde9';g.fill();g.strokeStyle='#2d6d93';g.lineWidth=.8;g.stroke();
+  blob(r*.45,ph+2);g.fillStyle='#bcd39a';g.fill();g.strokeStyle='#4a6a33';g.lineWidth=1;g.stroke();
+  for(const [dx,dy] of [[0,0],[.55,-.35],[-.55,.3]])txt('+',x+dx*r,y+dy*r+5,'#1b2a33','center','700 15px Barlow');
+  txt(depth,x+r*.35,y+r*.75,'#1d5a80','center','italic 600 13px Barlow');txt('5',x-r*.8,y-r*.7,'#1d5a80','center','italic 500 12px Barlow');
+  const lp=away==null?[x,y+r+28]:P(x,y,away,r+26);txt(lb,lp[0],lp[1]+4,'#1b2a33','center','italic 600 13px Barlow')};
+ let blued=false;const blue=()=>{if(blued)return;blued=true;g.fillStyle='#bfe0f2';g.fillRect(0,0,S2,S2)};
+ const chan=(x,y,h,wd,len=700)=>{blue();band(x,y,h,wd,'#ffffff',len);g.save();g.translate(x,y);g.rotate(h*R);g.strokeStyle='#2d6d93';g.lineWidth=1;g.setLineDash([2,4]);for(const p of [-wd/2,wd/2]){g.beginPath();g.moveTo(p,-len);g.lineTo(p,len);g.stroke()}g.setLineDash([]);g.restore()};
+ const band=(x,y,h,wd,col,len=700)=>{g.save();g.translate(x,y);g.rotate(h*R);g.fillStyle=col;g.fillRect(-wd/2,-len,wd,2*len);g.restore()};
+ const lateral=(x,y,h,wd,from,step,skip)=>{const r=rt(h);for(let d=from;d<700;d+=step)for(const s of [-1,1]){for(const pp of [P(x,y,h,d),P(x,y,h,-d)]){const px=pp[0]+r[0]*s*wd/2,py=pp[1]+r[1]*s*wd/2;if(skip&&Math.hypot(px-skip[0],py-skip[1])<70)continue;dot(px,py,s<0?'#d42a20':'#138a3e',5)}}};
+ const segBand=(x,y,h,wd,col,a,b2)=>{g.save();g.translate(x,y);g.rotate(h*R);g.fillStyle=col;g.fillRect(-wd/2,-b2,wd,b2-a);g.restore()};
+ const prefMk=(x,y,cols)=>{const hh=16,w=8;cols.forEach((cc,i)=>{g.fillStyle=cc;g.fillRect(x-w/2,y-hh/2+i*hh/cols.length,w,hh/cols.length+.5)});g.strokeStyle='#1b2a33';g.lineWidth=1;g.strokeRect(x-w/2,y-hh/2,w,hh)};
+ const arrowM=(x,y,h,len)=>{const a=P(x,y,h,-len/2),b=P(x,y,h,len/2);line(a,b,'#8a3d8f',2.5);const f=fw(h),rr=rt(h);g.fillStyle='#8a3d8f';g.beginPath();g.moveTo(b[0]+f[0]*10,b[1]+f[1]*10);g.lineTo(b[0]+rr[0]*6,b[1]+rr[1]*6);g.lineTo(b[0]-rr[0]*6,b[1]-rr[1]*6);g.fill()};
+ g.strokeStyle='#8a3d8f';g.lineWidth=1.2;g.beginPath();g.arc(S2-44,48,22,0,7);g.stroke();g.fillStyle='#8a3d8f';g.beginPath();g.moveTo(S2-44,28);g.lineTo(S2-38,48);g.lineTo(S2-50,48);g.fill();txt('N',S2-44,24,'#8a3d8f','center','700 13px Barlow');
+ const b=Q.b||0;let showOwn=true,cap='';
+ if(Q.chart=='tss'){
+  const t=Q.tss,Dl=t.Dl,r=rt(Dl);let cx0=ox-r[0]*20,cy0=oy-r[1]*20;if(t.own=='dec'){const T0=P(ox,oy,C+b,165);cx0=T0[0]-r[0]*60;cy0=T0[1]-r[1]*60}else if(t.own=='keep'){cx0=ox-r[0]*40;cy0=oy-r[1]*40}
+  const off=(p)=>[cx0+r[0]*p,cy0+r[1]*p];
+  g.save();g.translate(cx0,cy0);g.rotate(Dl*R);
+  g.fillStyle='#bfe0f2';g.fillRect(140,-700,40,1400);g.fillStyle='#f3e2a0';g.fillRect(170,-700,300,1400);g.strokeStyle='#3b3b3b';g.lineWidth=1.2;g.beginPath();g.moveTo(170,-700);g.lineTo(170,700);g.stroke();
+  const yE=t.own=='enter'?70:700;g.fillStyle='rgba(200,40,170,.22)';g.fillRect(-14,-700,28,700+yE);
+  g.strokeStyle='#c828aa';g.setLineDash([10,6]);g.lineWidth=1.5;for(const p of [-104,104]){g.beginPath();g.moveTo(p,-700);g.lineTo(p,yE);g.stroke()}if(yE<700){g.beginPath();g.moveTo(-104,yE);g.lineTo(104,yE);g.stroke()}g.setLineDash([]);g.restore();
+  txt('Trennzone',...off(0),'#8a3d8f','center');
+  txt('Küstenverkehrszone',...off(128),'#2d6d93','center','600 13px Barlow');txt('Land',...off(190),'#7a6a3a','center');
+  const [ax,ay]=off(60),[bx,by]=off(-60);
+  if(rev||Q.tss.own=='coast'||Q.tss.own=='none'||Q.tss.own=='dec'||Q.tss.own=='keep'){arrowM(ax,ay,Dl,60);arrowM(bx,by,Dl+180,60)}
+  txt('A',ax+14,ay,'#1b2a33','center');txt('B',bx+14,by,'#1b2a33','center');
+  if(t.own=='cross'){const [sx,sy]=off(-140);if(rev)boat(sx,sy,Dl+90,'#ffd23f');else{dot(sx,sy,'#ffd23f',9);txt('Du',sx+14,sy+20)};line([sx,sy],P(sx,sy,Dl+90,260),'#b58900',2,[8,6]);if(rev)txt('rechtwinklig queren',sx,sy+34,'#b58900','center');showOwn=false}
+  else if(t.own=='enter'){const p=P(...off(0),Dl+180,170);boat(p[0],p[1],Dl,'#ffd23f');if(rev)line(p,P(...off(60),Dl,160),'#b58900',2,[8,6]);showOwn=false}
+  else if(t.own=='dec'||t.own=='keep'){showOwn=true}
+  else showOwn=false;
+  if(t.own!='dec'&&t.own!='keep')cap='Seekarte, genordet · Verkehrstrennungsgebiet';
+ }
+ if(Q.chart=='narrow'){const r9=rt(C),nx=ox-r9[0]*12,ny=oy-r9[1]*12;chan(nx,ny,C,70);lateral(nx,ny,C,70,40,90);{const r=rt(C);for(const d of [-120,60,170]){const p=P(ox,oy,C,d);txt(d==60?'14':'12',p[0]+r[0]*14,p[1]+r[1]*14,'#1b2a33','center','italic 600 14px Barlow');for(const s2 of [-1,1])txt(['3','2','4'][(d+200)%3],p[0]+r[0]*s2*75,p[1]+r[1]*s2*75,'#1d5a80','center','italic 600 14px Barlow')}}g.fillStyle='#f3e2a0';
+  const r=rt(C);for(const s of [-1,1]){const d=35+80+130;g.save();g.translate(ox+r[0]*s*d,oy+r[1]*s*d);g.rotate(C*R);g.fillStyle='#f3e2a0';g.fillRect(-130,-700,260,1400);g.strokeStyle='#3b3b3b';g.lineWidth=1.2;g.beginPath();g.moveTo(-s*130,-700);g.lineTo(-s*130,700);g.stroke();g.restore()}
+  if(rev)line(P(ox,oy,C,-150),P(ox+r[0]*24,oy+r[1]*24,C,150),'#b58900',2,[8,6]);}
+ if(Q.kind=='ves'||Q.chart=='pos'||(Q.chart=='narrow'&&Q.v)||(Q.chart=='tss'&&Q.v)){
+  if(Q.v){
+   const Hrel=Q.H!=null?Q.H:n180(b+180-Q.v.phi),Ht=C+Hrel,D=['tow','towlong','push'].includes(T[Q.v.k].hull)?105:Q.H!=null?165:150,[tx,ty]=P(ox,oy,C+b,D);
+   let joined=false;
+   if(Q.fair&&Q.join){let mx=tx,my=ty;
+    const h=Ht,wd=96,wb=60,fm=fw(h),rm=rt(h),fc=fw(C),rc=rt(C);
+    const side=Math.sign((ox-mx)*rm[0]+(oy-my)*rm[1])||1;
+    {const dsh=Math.abs((ox-mx)*rm[0]+(oy-my)*rm[1]),sh=Math.min(38,Math.max(16,wd/2+40-dsh));mx-=rm[0]*sh;my-=rm[1]*sh}
+    const isect=(p,d,q,e)=>{const den=d[0]*e[1]-d[1]*e[0];if(Math.abs(den)<.15)return null;return ((q[0]-p[0])*e[1]-(q[1]-p[1])*e[0])/den};
+    const edge=[mx+rm[0]*side*wd/2,my+rm[1]*side*wd/2],sJ=isect([ox,oy],fc,edge,fm);
+    if(sJ!=null&&sJ>15&&sJ<300){joined=true;
+     blue();
+     band(mx,my,h,wd,'#ffffff');
+     g.save();g.translate(mx,my);g.rotate(h*R);g.strokeStyle='#2d6d93';g.lineWidth=1;g.setLineDash([2,4]);for(const p of [-wd/2,wd/2]){g.beginPath();g.moveTo(p,-700);g.lineTo(p,700);g.stroke()}g.restore();
+     segBand(ox,oy,C,wb,'#ffffff',-450,sJ+wd);
+     g.save();g.translate(ox,oy);g.rotate(C*R);g.strokeStyle='#2d6d93';g.lineWidth=1;g.setLineDash([2,4]);for(const p of [-wb/2,wb/2]){g.beginPath();g.moveTo(p,450);g.lineTo(p,-sJ);g.stroke()}g.restore();g.setLineDash([]);
+     const corner=e=>{const p0=[ox+rc[0]*e*wb/2,oy+rc[1]*e*wb/2],t=isect(p0,fc,edge,fm);return t==null?null:[p0[0]+fc[0]*t,p0[1]+fc[1]*t]};
+     const cP=corner(1),cS=corner(-1),mouth=[ox+fc[0]*sJ,oy+fc[1]*sJ];
+     lateral(mx,my,h,wd,60,120,mouth);
+     for(let d=sJ-70;d>-450;d-=110){for(const e of [1,-1]){const p=[ox+fc[0]*d+rc[0]*e*wb/2,oy+fc[1]*d+rc[1]*e*wb/2];dot(p[0],p[1],e>0?'#d42a20':'#138a3e',4.5)}}
+     const R_='#d42a20',G_='#138a3e';
+     if(side>0){if(cP)prefMk(...cP,[G_,R_,G_]);if(cS)dot(...cS,G_,5)}else{if(cS)prefMk(...cS,[R_,G_,R_]);if(cP)dot(...cP,R_,5)}
+     if(rev){const pm=side>0?cP:cS;if(pm)txt('Fl(2+1) '+(side>0?'G':'R'),pm[0]+10,pm[1]-10,'#8a3d8f')}
+     const lp=P(mx,my,h,-150),lb=P(ox,oy,C,-90);txt('Hauptfahrwasser',lp[0]-rm[0]*side*70,lp[1]-rm[1]*side*70,'#2d6d93','center');txt('Nebenfahrwasser',lb[0]+rc[0]*58,lb[1]+rc[1]*58,'#2d6d93','center')}
+   }
+   if(Q.fair&&!joined){const own=Q.fair=='own',h=own?C:Ht,r0=rt(h),[fx,fy]=(own?[ox,oy]:[tx,ty]).map((v,i)=>v-r0[i]*20);chan(fx,fy,h,96);lateral(fx,fy,h,96,60,120);const r=rt(h),lp=P(fx,fy,h,-140);txt('Fahrwasser',lp[0]+r[0]*58,lp[1]+r[1]*58,'#2d6d93')}
+   line([ox,oy],P(ox,oy,C,130),'#b58900',2,[8,6]);
+   line([ox,oy],[tx,ty],'rgba(27,42,51,.45)',1,[2,5]);
+   if(!rev)qm(tx,ty);
+   else{
+    if(T[Q.v.k].side!==0&&!['motorsail'].includes(Q.v.k)){g.save();g.translate(tx,ty);g.rotate(Ht*R);
+     const sec=(a0,a1,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,0);g.arc(0,0,64,(a0-90)*R,(a1-90)*R);g.closePath();g.fill()};
+     sec(0,112.5,'rgba(19,160,80,.28)');sec(-112.5,0,'rgba(212,42,32,.28)');sec(112.5,247.5,'rgba(120,120,120,.18)');g.restore()}
+    if(Q.H!=null)line([tx,ty],P(tx,ty,Ht,120),'#1b2a33',2,[8,6]);
+    const vk=Q.v.k,hl=T[vk].hull,f=fw(Ht),rr=rt(Ht);
+    const hullR=(cx,cy,len,wid)=>{g.save();g.translate(cx,cy);g.rotate(Ht*R);g.fillStyle='#dfe4e7';g.strokeStyle='#1b2a33';g.lineWidth=1.2;g.fillRect(-wid/2,-len/2,wid,len);g.strokeRect(-wid/2,-len/2,wid,len);g.restore()};
+    if(hl=='tow'||hl=='towlong'){const s0=P(tx,ty,Ht,-14),b0=P(tx,ty,Ht,-62);line(s0,b0,'#1b2a33',1.5,[5,4]);hullR(...P(tx,ty,Ht,-82),40,14);txt(vk=='tow_long'?'Schlepp > 200 m':'Schleppleine',b0[0]+rr[0]*18,b0[1]+rr[1]*18,'#1b2a33','left','600 12px Barlow')}
+    if(hl=='push')hullR(...P(tx,ty,Ht,34),46,16);
+    if(hl=='along')hullR(tx-rr[0]*15,ty-rr[1]*15,36,12);
+    if(vk=='trawl'||vk=='trawl_big'){const st=P(tx,ty,Ht,-12),e1=P(tx,ty,Ht,-75);for(const s of [-1,1])line(st,[e1[0]+rr[0]*s*16,e1[1]+rr[1]*s*16],'#1b2a33',1.2,[4,3]);g.strokeStyle='#1b2a33';g.beginPath();g.moveTo(e1[0]+rr[0]*16,e1[1]+rr[1]*16);g.lineTo(e1[0]-rr[0]*16,e1[1]-rr[1]*16);g.stroke();txt('Schleppnetz',e1[0]+rr[0]*22,e1[1]+rr[1]*22,'#1b2a33','left','600 12px Barlow')}
+    if(vk=='fish_gear'||vk=='fish'||vk=='fish_still'){const L2=vk=='fish_gear'?95:40,a=[tx+rr[0]*8,ty+rr[1]*8],e=[tx+rr[0]*L2,ty+rr[1]*L2];line(a,e,'#1b2a33',1.2,[3,3]);for(let i=1;i<=4;i++)dot(a[0]+(e[0]-a[0])*i/4,a[1]+(e[1]-a[1])*i/4,'#f2c200',3);txt(vk=='fish_gear'?'Fanggerät > 150 m':'Fanggerät',e[0],e[1]-8,'#1b2a33','center','600 12px Barlow')}
+    boat(tx,ty,Ht,'#e8eef0',['big','tow','towlong','push'].includes(hl)?30:20);
+    if(Q.v.k=='dredge'){const s=Q.v.var?1:-1,r=rt(Ht);dot(tx+r[0]*s*26,ty+r[1]*s*26,'#138a3e',6);dot(tx-r[0]*s*26,ty-r[1]*s*26,'#d42a20',6);txt('frei',tx+r[0]*s*48,ty+r[1]*s*48+5,'#138a3e','center')}
+   }
+   if(Q.W!=null){const wt=C+Q.W,a=P(60,S2-60,wt,38);line(a,[60,S2-60],'#2d6d93',3);{const f=fw(wt+180),rr=rt(wt+180),e=[60+f[0]*4,S2-60+f[1]*4];g.fillStyle='#2d6d93';g.beginPath();g.moveTo(e[0]+f[0]*8,e[1]+f[1]*8);g.lineTo(e[0]+rr[0]*6,e[1]+rr[1]*6);g.lineTo(e[0]-rr[0]*6,e[1]-rr[1]*6);g.fill()}txt('Wind',38,S2-12,'#2d6d93')}
+  }
+ }
+ if(Q.chart=='mark'){
+  const k=Q.m.k,[tx,ty]=P(ox,oy,C+b,105);
+  line([ox,oy],P(ox,oy,C,130),'#b58900',2,[8,6]);
+  if(rev){
+   const card={N:0,E:90,S:180,W:270}[k];
+   if(card!=null){const [sx,sy]=P(tx,ty,card+180,72);shoal(sx,sy,26,'0₈','Untiefe',card+180);const [fx,fy]=P(tx,ty,card,52);txt('fahrbar',fx,fy+5,'#0f6b2f','center','700 15px Barlow')}
+   if(k=='iso')shoal(tx,ty+2,14,'1₂','Fels',180);
+   const latK=['port','stb','prefP','prefS','prickP','prickS'];
+   if(latK.includes(k)){const inb=Q.inb!=null?Q.inb:true,bd=inb?C:C+180,r=rt(bd),s=['port','prefP','prickP'].includes(k)?1:-1,cx2=tx+r[0]*s*48,cy2=ty+r[1]*s*48;const isPref=k.startsWith('pref'),hb=bd-s*40,rh=rt(hb),B0=[tx-rh[0]*s*30,ty-rh[1]*s*30];
+    let mc=0;if(isPref){blue();segBand(B0[0],B0[1],hb,60,'#ffffff',-60,300);band(cx2,cy2,bd,96,'#ffffff');
+     const fm=fw(bd),fh=fw(hb),isx=(p,d,q,e)=>{const den=d[0]*e[1]-d[1]*e[0];return Math.abs(den)<1e-6?0:((q[0]-p[0])*e[1]-(q[1]-p[1])*e[0])/den};
+     const dash=(a,b2)=>{g.strokeStyle='#2d6d93';g.lineWidth=1;g.setLineDash([2,4]);g.beginPath();g.moveTo(...a);g.lineTo(...b2);g.stroke();g.setLineDash([])};
+     const ts=[-30,30].map(p=>{const p0=[B0[0]+rh[0]*p,B0[1]+rh[1]*p],t=isx(p0,fh,[tx,ty],fm);dash([p0[0]+fh[0]*t,p0[1]+fh[1]*t],[p0[0]+fh[0]*300,p0[1]+fh[1]*300]);const q=[p0[0]+fh[0]*t,p0[1]+fh[1]*t];return (q[0]-tx)*fm[0]+(q[1]-ty)*fm[1]});
+     const lo=Math.min(...ts),hi=Math.max(...ts),eo=[cx2-r[0]*s*48,cy2-r[1]*s*48],ef=[cx2+r[0]*s*48,cy2+r[1]*s*48];
+     dash([eo[0]-fm[0]*700,eo[1]-fm[1]*700],[eo[0]+fm[0]*lo,eo[1]+fm[1]*lo]);dash([eo[0]+fm[0]*hi,eo[1]+fm[1]*hi],[eo[0]+fm[0]*700,eo[1]+fm[1]*700]);dash([ef[0]-fm[0]*700,ef[1]-fm[1]*700],[ef[0]+fm[0]*700,ef[1]+fm[1]*700]);
+     mc=Math.abs(lo)>Math.abs(hi)?lo:hi;}
+    else chan(cx2,cy2,bd,96);
+    if(isPref){const sc=P(tx,ty,bd,mc);dot(sc[0],sc[1],s>0?'#d42a20':'#138a3e',4.5);for(const d of [80,180]){const q=P(B0[0],B0[1],hb,d);dot(q[0]-rh[0]*30,q[1]-rh[1]*30,'#d42a20',4.5);dot(q[0]+rh[0]*30,q[1]+rh[1]*30,'#138a3e',4.5)}const lq=P(B0[0],B0[1],hb,140);txt('Nebenfahrwasser',lq[0]-rh[0]*s*52,lq[1]-rh[1]*s*52,'#2d6d93','center','600 12px Barlow')}
+    const [qx,qy]=[tx+r[0]*s*96,ty+r[1]*s*96];dot(qx,qy,s>0?'#138a3e':'#d42a20',5);
+    const a0=P(cx2,cy2,bd,-60);arrowM(...P(cx2,cy2,bd,-25),bd,70);const rr=rt(bd);txt('Betonnung',Math.max(70,Math.min(a0[0]+rr[0]*s*34,S2-80)),a0[1]+rr[1]*s*34,'#8a3d8f','center')}
+   if(k=='spec'){g.strokeStyle='#8a3d8f';g.setLineDash([10,5]);g.lineWidth=2;g.beginPath();g.arc(tx,ty,58,0,7);g.stroke();g.setLineDash([]);txt('Sondergebiet',tx,ty-66,'#8a3d8f','center')}
+   if(k=='wreck'){g.strokeStyle='#1b2a33';g.lineWidth=2;g.beginPath();g.ellipse(tx+20,ty+18,14,5,.3,0,7);g.moveTo(tx+8,ty+18);g.lineTo(tx+32,ty+18);g.stroke();txt('Wrack, neu',tx+38,ty+24,'#1b2a33')}
+   const col={port:['#d42a20'],stb:['#138a3e'],prefP:['#d42a20','#138a3e','#d42a20'],prefS:['#138a3e','#d42a20','#138a3e'],N:['#151515','#f2c200'],S:['#f2c200','#151515'],E:['#151515','#f2c200','#151515'],W:['#f2c200','#151515','#f2c200'],iso:['#151515','#d42a20','#151515'],safe:['#d42a20','#f4f4f0','#d42a20','#f4f4f0'],spec:['#f2c200'],wreck:['#1f4fbf','#f2c200','#1f4fbf','#f2c200']}[k];
+   const hh=18,bw=12,tw=6,yb=ty,yt=ty-hh;
+   g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(tx,yb+1,9,2.5,0,0,7);g.fill();
+   if(k.startsWith('prick')){g.strokeStyle='#4a3826';g.lineWidth=2;g.beginPath();g.moveTo(tx,yb);g.lineTo(tx,yt-4);g.stroke();g.lineWidth=1.2;for(let i=-3;i<=3;i++){g.beginPath();g.moveTo(tx,yt-4);g.lineTo(tx+i*2,k=='prickP'?yt-12:yt+4);g.stroke()}}
+   else{g.save();g.beginPath();g.moveTo(tx-bw/2,yb);g.lineTo(tx+bw/2,yb);g.lineTo(tx+tw/2,yt);g.lineTo(tx-tw/2,yt);g.closePath();g.clip();
+    const vert=k=='safe'||k=='wreck';col.forEach((cc,i)=>{g.fillStyle=cc;if(vert)g.fillRect(tx-bw/2+i*bw/col.length,yt,bw/col.length+.5,hh);else g.fillRect(tx-bw/2,yt+i*hh/col.length,bw,hh/col.length+.5)});g.restore();
+    g.strokeStyle='#1b2a33';g.lineWidth=1;g.beginPath();g.moveTo(tx-bw/2,yb);g.lineTo(tx+bw/2,yb);g.lineTo(tx+tw/2,yt);g.lineTo(tx-tw/2,yt);g.closePath();g.stroke();
+    g.beginPath();g.moveTo(tx,yt);g.lineTo(tx,yt-3);g.stroke();
+    const cone=(y,up)=>{g.fillStyle='#151515';g.beginPath();if(up){g.moveTo(tx-3.5,y);g.lineTo(tx+3.5,y);g.lineTo(tx,y-5)}else{g.moveTo(tx-3.5,y-5);g.lineTo(tx+3.5,y-5);g.lineTo(tx,y)}g.fill()};
+    const ball=(y,c)=>{g.fillStyle=c;g.beginPath();g.arc(tx,y,2.8,0,7);g.fill()};
+    const t0=yt-3;
+    if(k=='N'){cone(t0,1);cone(t0-6,1)}if(k=='S'){cone(t0,0);cone(t0-6,0)}if(k=='E'){cone(t0,0);cone(t0-6,1)}if(k=='W'){cone(t0,1);cone(t0-6,0)}
+    if(k=='iso'){ball(t0-3,'#151515');ball(t0-9,'#151515')}if(k=='safe')ball(t0-3,'#d42a20');
+    if(k=='port'||k=='prefP'){g.fillStyle='#d42a20';g.fillRect(tx-3,t0-7,6,7)}
+    if(k=='stb'||k=='prefS'){g.fillStyle='#138a3e';g.beginPath();g.moveTo(tx-3.5,t0);g.lineTo(tx+3.5,t0);g.lineTo(tx,t0-7);g.fill()}
+    if(k=='spec'||k=='wreck'){g.strokeStyle='#d8a800';g.lineWidth=1.8;g.beginPath();if(k=='spec'){g.moveTo(tx-3,t0-7);g.lineTo(tx+3,t0-1);g.moveTo(tx+3,t0-7);g.lineTo(tx-3,t0-1)}else{g.moveTo(tx,t0-8);g.lineTo(tx,t0);g.moveTo(tx-3,t0-4);g.lineTo(tx+3,t0-4)}g.stroke()}
+   }
+   const top=yt-14;
+   let kp,al;if(card!=null){kp=P(tx,ty-8,card+90,16);al=Math.sin((card+90)*R)>=0?'left':'right'}else{const rgt=tx>S2-150;kp=[rgt?tx-10:tx+12,top-4];al=rgt?'right':'left'}
+   if(Q.m.ch){g.fillStyle='rgba(200,40,170,.6)';g.beginPath();g.moveTo(tx,top+6);g.quadraticCurveTo(tx+10,top-2,tx+14,top-10);g.quadraticCurveTo(tx+4,top-4,tx,top+6);g.fill();txt(Q.m.ch.lb,kp[0],kp[1],'#8a3d8f',al,'italic 600 13px Barlow')}
+   else txt(MK[k].n,kp[0],kp[1],'#4a3826',al,'600 13px Barlow');
+  }else qm(tx,ty);
+ }
+ if(Q.chart=='lead'){
+  const lx=ox,ly=70,sea=C+180;g.save();g.translate(lx,ly);
+  const fan=(a0,a1,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,0);g.arc(0,0,360,(sea+a0-90)*R,(sea+a1-90)*R);g.closePath();g.fill()};
+  fan(4,30,'rgba(212,42,32,.25)');fan(-30,-4,'rgba(19,160,80,.25)');fan(-4,4,'rgba(255,220,120,.35)');g.restore();
+  dot(lx,ly,'#c828aa',7);txt('Oc WRG 6s',lx+12,ly-8,'#8a3d8f');
+  const lbl=(a,s,col)=>{const p=P(lx,ly,sea+a,250);txt(s,p[0],p[1],col,'center','700 16px Barlow')};lbl(17,'R','#b0261c');lbl(-17,'G','#0f7a35');lbl(0,'W','#8a6d00');
+  showOwn=false;
+  if(rev){const p=P(lx,ly,sea+Q.alpha,230);boat(p[0],p[1],C,'#ffd23f');txt('Du',p[0]+16,p[1]+20)}else txt('Deine Position ergibt sich aus der Farbe',S2/2,S2-16,'#1b2a33','center','600 14px Barlow');
+ }
+ if(Q.chart=='range'){
+  const fx=ox,fy=90,rx=ox,ry=40;line(P(fx,fy,C,-60),P(fx,fy,C+180,400),'#8a3d8f',1.5,[10,6]);
+  const ff=P(ox,120,C+180,0);g.save();g.translate(ox,oy);g.restore();
+  dot(ox,110,'#c828aa',6);dot(ox,60,'#c828aa',6);txt('Unterfeuer',ox+12,114,'#8a3d8f');txt('Oberfeuer',ox+12,64,'#8a3d8f');
+  showOwn=false;
+  if(rev){const x=ox+(Q.off||0)*60,y=330;boat(x,y,0,'#ffd23f');txt('Du',x+16,y+20)}else txt('Deine Position ergibt sich aus den Feuern',S2/2,S2-16,'#1b2a33','center','600 14px Barlow');
+  cap='Richtfeuerlinie (Karte hier nach der Linie ausgerichtet)';
+ }
+ if(Q.chart=='radar'){
+  g.strokeStyle='rgba(40,80,110,.35)';for(const r of [60,120,180]){g.beginPath();g.arc(ox,oy,r,0,7);g.stroke()}
+  const [tx,ty]=P(ox,oy,C+b,150);g.fillStyle='rgba(200,40,170,.6)';g.beginPath();g.arc(tx,ty,9,0,7);g.fill();txt('Radarecho',tx+12,ty-10,'#8a3d8f');
+  line([ox,oy],P(ox,oy,C,180),'#b58900',2,[8,6]);line(P(ox,oy,C-90,180),P(ox,oy,C+90,180),'rgba(27,42,51,.35)',1,[3,5]);txt('querab',...P(ox,oy,C+90,150),'#1b2a33','center','600 12px Barlow');
+ }
+
+ if(Q.chart=='nok'){
+  g.fillStyle='#f3e2a0';g.fillRect(0,0,S2,S2);const md=Q.nok||'canal';
+  const rl=(lat,a,b,wd,col,edge)=>{g.save();g.translate(ox,oy);g.rotate(C*R);g.fillStyle=col;g.fillRect(lat-wd/2,-b,wd,b-a);if(edge){g.strokeStyle='#3b3b3b';g.lineWidth=1.2;g.strokeRect(lat-wd/2,-b,wd,b-a)}g.restore()};
+  const cnl=(a,b)=>{rl(-14,a,b,64,'#bfe0f2',1);rl(-14,a,b,40,'#ffffff')};
+  if(md=='mouth'){rl(0,-700,40,900,'#bfe0f2');rl(0,-700,10,560,'#ffffff');cnl(40,700);rl(0,40,46,140,'#3b3b3b');rl(0,40,46,62,'#bfe0f2');rl(0,180,230,110,'#8a8f96',1);rl(-22,170,240,30,'#ffffff');rl(22,170,240,30,'#ffffff');
+   txt('Elbe',...P(ox,oy,C,-120),'#1d5a80','center','italic 600 15px Barlow');txt('Schleuse',...(()=>{const p=P(ox,oy,C,150),r=rt(C);return [p[0]-r[0]*85,p[1]-r[1]*85]})(),'#1b2a33','center','600 13px Barlow')}
+  else if(md=='lock'){cnl(-700,60);rl(-14,60,130,120,'#8a8f96',1);rl(-39,52,138,32,'#ffffff');rl(11,52,138,32,'#ffffff');rl(0,130,700,900,'#bfe0f2');rl(0,170,700,600,'#ffffff');
+   txt('Schleuse',...(()=>{const p=P(ox,oy,C,95),r=rt(C);return [p[0]+r[0]*90,p[1]+r[1]*90]})(),'#1b2a33','center','600 13px Barlow')}
+  else if(md=='weiche'){cnl(-700,700);rl(12,-120,220,110,'#bfe0f2',1);rl(12,-110,210,80,'#ffffff');for(let d=-90;d<=190;d+=40){const p=P(ox,oy,C,d),r=rt(C);dot(p[0]+r[0]*44,p[1]+r[1]*44,'#3b3b3b',3)}
+   txt('Weiche',...(()=>{const p=P(ox,oy,C,60),r=rt(C);return [p[0]+r[0]*120,p[1]+r[1]*120]})(),'#1b2a33','center','italic 600 14px Barlow')}
+  else cnl(-700,700);
+  if(md!='mouth')txt('Nord-Ostsee-Kanal',...(()=>{const p=P(ox,oy,C,-110),r=rt(C);return [p[0]+r[0]*-95,p[1]+r[1]*-95]})(),'#1b2a33','center','italic 600 13px Barlow');
+  cap='Seekarte, genordet · Nord-Ostsee-Kanal (schematisch)';
+ }
+ if(Q.chart=='none'){showOwn=true}
+ if(showOwn){boat(ox,oy,C,'#ffd23f');txt('Du',ox+18,oy+22)}
+ g.fillStyle='#fff';g.fillRect(0,0,S2,8);g.fillRect(0,S2-8,S2,8);g.fillRect(0,0,8,S2);g.fillRect(S2-8,0,8,S2);
+ for(let i=0;i<S2;i+=22){if((i/22)%2)continue;g.fillStyle='#1b2a33';g.fillRect(i,0,22,4);g.fillRect(i,S2-4,22,4);g.fillRect(0,i,4,22);g.fillRect(S2-4,i,4,22)}
+ g.strokeStyle='#1b2a33';g.lineWidth=1;g.strokeRect(.5,.5,S2-1,S2-1);g.strokeRect(8.5,8.5,S2-17,S2-17);
+ document.getElementById('cap').textContent=cap||`Seekarte, genordet · dein Kurs ${deg(C)}`+(rev?'':' · Auflösung nach der Antwort');
+}
+
+/* ================= Bedienung ================= */
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x==b));next()});
+document.querySelectorAll('#cats input').forEach(i=>i.onchange=()=>{i.checked?cats.add(i.value):cats.delete(i.value);if(!cats.size){i.checked=true;cats.add(i.value);document.getElementById('sit').textContent='Mindestens eine Kategorie muss gewählt bleiben.';return}next()});
+document.getElementById('nx').onclick=next;
+document.getElementById('sub').onclick=submit;
+addEventListener('pointerdown',()=>ac(),{once:true});
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.target.type!='checkbox')return;if(e.target.type=='checkbox'&&e.key==' '&&!answered)return;
+ if(/^[1-9]$/.test(e.key)&&!answered&&+e.key<=Q.opts.length)choose(+e.key-1);
+ else if(e.key=='Enter'||e.key==' '){if(answered){e.preventDefault();next()}else if(Q.multi&&e.key=='Enter'){e.preventDefault();submit()}}});
+score();next();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
