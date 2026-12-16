@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.7.8
+KVR-Trainer 1.7.9
 
 MIT License
 
@@ -71,7 +71,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
 <div class="wrap ctl">
  <div style="display:flex;align-items:center;gap:12px"><div class="seg" role="group" aria-label="Tageszeit">
   <button data-m="day" aria-pressed="false">Tag</button><button data-m="night" aria-pressed="true">Nacht</button><button data-m="mix" aria-pressed="false">Gemischt</button>
- </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.7.8</span></div>
+ </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.7.9</span></div>
  <div class="chips" id="cats">
   <label><input type="checkbox" value="ves" checked><span>Fahrzeuge erkennen</span></label>
   <label><input type="checkbox" value="mark" checked><span>Seezeichen erkennen</span></label>
@@ -139,7 +139,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.7.8 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.</div></footer>
+<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.7.9 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.</div></footer>
 
 <script>
 {
@@ -1064,7 +1064,12 @@ function drawVessel(night,tt){
  ctx.strokeStyle=night?NS:'#2a2f35';ctx.lineWidth=Math.max(1.5,k*.5);
  for(const l in ms){const h0=hulls.find(h=>l>=h.l0&&l<=h.l1);let yt=Y(ms[l]);const xm=X(+l,0);for(const p of lp)if(Math.abs(p.px-xm)<r*1.3)yt=Math.min(yt,p.py-r);ctx.beginPath();ctx.moveTo(xm,Y(h0?h0.fb:2));ctx.lineTo(xm,yt);ctx.stroke()}
  if(!night){const z=Math.max(9,Math.min(22,k*(['sail','fish','small','tiny'].includes(t.hull)?1.4:2)));
-  for(const s of day){if(Math.abs(s.t||0)>1){ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(s.l,0),Y(s.h+1.6));ctx.lineTo(X(s.l,s.t),Y(s.h+1.6));ctx.stroke()}shape(s.s,X(s.l,s.t||0),Y(s.h),z)}if(heel)ctx.restore();return}
+  // Signalkörper übereinander: auf dem Schirm deutlicher Abstand (KVR: mind. 1,5 m), sonst verschmelzen Ball und Zylinder
+  const EXT={ball:1,cyl:1.4,dia:1.3,coneU:1,coneD:1,hour:1.2},ds2=day.map(s=>({s,x:X(s.l,s.t||0),y:Y(s.h)})).sort((a,b)=>b.y-a.y);
+  for(let i=1;i<ds2.length;i++){const a=ds2[i];for(let j=0;j<i;j++){const b=ds2[j];if(Math.abs(a.x-b.x)<z*1.5){const need=((EXT[a.s.s]||1)+(EXT[b.s.s]||1)+.45)*z;if(b.y-a.y<need)a.y=b.y-need}}}
+  for(const d of ds2){const s=d.s;if(Math.abs(s.t||0)>1){ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(s.l,0),d.y-(Y(s.h)-Y(s.h+1.6)));ctx.lineTo(d.x,d.y-(Y(s.h)-Y(s.h+1.6)));ctx.stroke()}
+   else{const top=Math.min(...ds2.filter(e=>Math.abs(e.x-d.x)<z*1.5).map(e=>e.y));const mt=ms[s.l]!=null?Y(ms[s.l]):d.y;if(top<mt-1){ctx.lineWidth=Math.max(1.5,k*.5);ctx.beginPath();ctx.moveTo(d.x,mt);ctx.lineTo(d.x,top-z);ctx.stroke()}}}
+  for(const d of ds2)shape(d.s.s,d.x,d.y,z);if(heel)ctx.restore();return}
  HZL();for(const p of lp){if(p.x.k=='deck'){glow(p.px,p.py,'#e8dcb0',r*.4);continue}glow(p.px,p.py,COL[p.x.c],r);refl(p.px,base+4,COL[p.x.c],H*.3,.5)}
 }
 const BC={R:'#d42a20',G:'#138a3e',B:'#151515',Y:'#f2c200',W:'#f4f4f0',U:'#1f4fbf'};
