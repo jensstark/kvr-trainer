@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.8.3
+KVR-Trainer 1.8.4
 
 MIT License
 
@@ -85,7 +85,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
 <div class="wrap ctl">
  <div style="display:flex;align-items:center;gap:12px"><div class="seg" role="group" aria-label="Tageszeit">
   <button data-m="day" aria-pressed="false">Tag</button><button data-m="night" aria-pressed="false">Nacht</button><button data-m="mix" aria-pressed="true">Gemischt</button>
- </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.3</span></div>
+ </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.4</span></div>
  <div class="chips" id="cats">
   <label><input type="checkbox" value="ves" checked><span>Fahrzeuge erkennen</span></label>
   <label><input type="checkbox" value="mark" checked><span>Seezeichen erkennen</span></label>
@@ -153,7 +153,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.8.3 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz für den Programmcode: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.<br>Kartendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL; die daraus entnommenen Daten stehen ebenfalls unter ODbL) · Tiefenlinien: Quelle: Bundesamt für Seeschifffahrt und Hydrographie (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>), vereinfacht · Tiefenflächen und Lotungen: EMODnet Bathymetry Consortium, Elbe aus „1850 HRDTM 1/512 Elbe approach“ (BSH, Vermessung 2010), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, gemittelt und in Tiefenklassen eingeteilt, Tiefenlinien der Elbe bis 9,12° O daraus abgeleitet. Übungskarten, nicht zur Navigation.</div></footer>
+<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.8.4 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz für den Programmcode: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.<br>Kartendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL; die daraus entnommenen Daten stehen ebenfalls unter ODbL) · Tiefenlinien: Quelle: Bundesamt für Seeschifffahrt und Hydrographie (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>), vereinfacht · Tiefenflächen und Lotungen: EMODnet Bathymetry Consortium, Elbe aus „1850 HRDTM 1/512 Elbe approach“ (BSH, Vermessung 2010), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, gemittelt und in Tiefenklassen eingeteilt, Tiefenlinien der Elbe bis 9,12° O daraus abgeleitet. Übungskarten, nicht zur Navigation.</div></footer>
 
 <script>
 {
@@ -411,10 +411,10 @@ function revQ(c,night){
   const base={cat:'pass',kind:'mark',chart:'rev',night,C:h,b,rev:{id,o,sc:105/dist,bg:1},prompt:'Wie passierst du dieses Zeichen?'};
   if(c=='card'){const k=m[2],rel=n180({N:0,E:90,S:180,W:270}[k]-h),kind=Math.abs(rel)>=155?'turn':rel>=60&&rel<=120?'bb':rel<=-60&&rel>=-120?'stb':null;if(!kind)continue;
    base.rev.card={p:[m[0],m[1]],k};const nm=m[3]?`„${m[3]}“`:'ohne Namen';
-   return mkQ(Object.assign(base,{m:{k,ch},sit:`${r.name}: Du steuerst ${hs}°. Das Zeichen liegt vor dir.`,opts:shuf(CARD_OPTS),ans:CARD_OPTS[{bb:0,stb:1,turn:2}[kind]],
+   return mkQ(Object.assign(base,{m:{k,ch,nm:m[3]||''},sit:`${r.name}: Du steuerst ${hs}°. Das Zeichen liegt vor dir.`,opts:shuf(CARD_OPTS),ans:CARD_OPTS[{bb:0,stb:1,turn:2}[kind]],
     exp:`<p>Das ist ein <b>${MK[k].n}</b> (${nm}${ch?`, ${ch.lb}`:', in der Karte ohne Feuer verzeichnet'}). ${cardWhy(k,h,kind)}</p><p class="ref">${MK[k].r}; ${revRef(r)}</p>`}))}
   const k=m[2]=='R'?'port':'stb',inb=dir>0,ans=(k=='port')==inb?'An Backbord lassen':'An Steuerbord lassen',opts=['An Backbord lassen','An Steuerbord lassen','An allen Seiten passierbar','Nicht vorbeifahren – vorher deutlich abdrehen'];
-  return mkQ(Object.assign(base,{m:{k,ch},inb,sit:`${r.name}: Du läufst ${inb?'elbaufwärts Richtung Brunsbüttel – von See kommend, also in Betonnungsrichtung':'elbabwärts Richtung Cuxhaven – also gegen die Betonnungsrichtung'}. Kurs ${hs}°.`,opts:shuf(opts),ans,
+  return mkQ(Object.assign(base,{m:{k,ch,nm:m[3]||''},inb,sit:`${r.name}: Du läufst ${inb?'elbaufwärts Richtung Brunsbüttel – von See kommend, also in Betonnungsrichtung':'elbabwärts Richtung Cuxhaven – also gegen die Betonnungsrichtung'}. Kurs ${hs}°.`,opts:shuf(opts),ans,
    exp:`<p>Das ist <b>Tonne ${m[3]}</b> der Elbe, ein ${MK[k].n}${ch?` (${ch.lb})`:''}. In Betonnungsrichtung (von See kommend, auf der Elbe also elbaufwärts) bleiben Backbordzeichen an Backbord, Steuerbordzeichen an Steuerbord; gegen die Betonnungsrichtung umgekehrt. Die roten Tonnen tragen gerade, die grünen ungerade Nummern.</p><p class="ref">${MK[k].r}; ${revRef(r)}</p>`}))}
  return null}
 function revLead(){const r=revInit(REVD.elbe),S=r.sect;
@@ -1247,6 +1247,9 @@ function drawMark(night,tt,x=W/2,base=HY()+H*.12,hb=H*.32,mk=Q.m){
   if(k=='spec'){ctx.strokeStyle=BC.Y;ctx.lineWidth=z*.5;ctx.beginPath();ctx.moveTo(x-z,t1);ctx.lineTo(x+z,t1+z*2);ctx.moveTo(x+z,t1);ctx.lineTo(x-z,t1+z*2);ctx.stroke()}
   if(k=='wreck'){ctx.strokeStyle=BC.Y;ctx.lineWidth=z*.5;ctx.beginPath();ctx.moveTo(x,t1-z*.2);ctx.lineTo(x,t1+z*2.2);ctx.moveTo(x-z,t1+z);ctx.lineTo(x+z,t1+z);ctx.stroke()}
  }
+ // Aufschrift echter Tonnen (nur am Tag; Nummer bzw. Name wie auf dem Tonnenkörper)
+ if(mk.nm){const t=String(mk.nm),L=t.length>7?t.split(/(?<=-)|\s+/):[t],n=Math.max(...L.map(l=>l.length)),fw=k=='stb'?w*.55:w*.9,fs=Math.max(6,Math.min(w*.3,fw/(n*.58))),ty=top+hb*(k=='stb'?.8:.64)-(L.length-1)*fs*.55;
+  ctx.save();ctx.font=`700 ${fs.toFixed(1)}px Barlow, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=Math.max(1.5,fs*.18);ctx.strokeStyle='rgba(20,20,20,.85)';ctx.fillStyle='#fff';L.forEach((l,i)=>{ctx.strokeText(l,x,ty+i*fs*1.1);ctx.fillText(l,x,ty+i*fs*1.1)});ctx.restore()}
 }
 function coast(night,x0,x1,hs,seed){const hy=HY(),n=hs.length-1,pts=hs.map((h,i)=>[x0+(x1-x0)*i/n,hy-h*H]);
  if(!night){ctx.fillStyle='#d9c58f';ctx.beginPath();ctx.moveTo(x0-8,hy+2);for(const p of pts)ctx.lineTo(p[0],Math.min(hy,p[1]+H*.006));ctx.lineTo(x1+8,hy+2);ctx.fill()}
