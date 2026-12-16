@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.7.7
+KVR-Trainer 1.7.8
 
 MIT License
 
@@ -71,7 +71,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
 <div class="wrap ctl">
  <div style="display:flex;align-items:center;gap:12px"><div class="seg" role="group" aria-label="Tageszeit">
   <button data-m="day" aria-pressed="false">Tag</button><button data-m="night" aria-pressed="true">Nacht</button><button data-m="mix" aria-pressed="false">Gemischt</button>
- </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.7.7</span></div>
+ </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.7.8</span></div>
  <div class="chips" id="cats">
   <label><input type="checkbox" value="ves" checked><span>Fahrzeuge erkennen</span></label>
   <label><input type="checkbox" value="mark" checked><span>Seezeichen erkennen</span></label>
@@ -139,7 +139,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.7.7 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.</div></footer>
+<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.7.8 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.</div></footer>
 
 <script>
 {
@@ -776,8 +776,8 @@ const VPD={
   concrete:[[[300,640],[560,860],[690,750],[420,520]],[[570,490],[680,630],[770,560],[650,400]]],
   walls:[[[308,606],[221,541]],[[382,527],[263,416]],[[340,574],[235,471]],[[672,786],[778,868]],[[801,787],[786,741],[757,696]]],
   locks:[ // Kammern: Außentor-Mitte, Binnentor-Mitte, Breite, Seite (-1 links / 1 rechts vom Leitwerk aus gesehen)
-   {a:[341,609],b:[596,830],w:42,side:-1},{a:[384,560],b:[638,788],w:42,side:1},
-   {a:[599,462],b:[699,587],w:22,side:0},{a:[625,437],b:[729,563],w:22,side:0}],
+   {a:[341,609],b:[596,830],w:42,h:4.7,side:-1},{a:[384,560],b:[638,788],w:42,h:4.7,side:1},
+   {a:[599,462],b:[699,587],w:22,h:3.2,side:0},{a:[625,437],b:[729,563],w:22,h:3.2,side:0}],
   blds:[[339,248,8,8,36,'#d9d6cf'],[373,291,3,3,45,'#9aa0a6'],[-700,760,60,20,12,'#9c4a3a'],[-620,820,30,15,9,'#b9b1a4'],[160,520,40,20,10,'#a9574a'],[470,640,18,18,22,'#e6e3dc'],[760,520,30,20,12,'#b9b1a4'],[900,700,60,30,14,'#a9574a'],[1600,700,80,40,18,'#cfd2d4'],[1900,800,60,40,16,'#bfc3c6']],
   chim:[[2300,900,70],[2450,1000,85],[2600,950,60]],
   cranes:[[1300,500,45],[1450,560,40]],
@@ -788,7 +788,7 @@ const VPD={
   water:[[[46,319],[46,291],[47,230],[-71,216],[-91,194],[-61,188],[7,170],[-1,143],[-11,133],[4,128],[4,106],[-22,88],[-26,72],[-10,70],[-10,45],[-36,29],[-34,18],[-38,-6],[-172,21],[-217,23],[-313,185],[-220,354],[-165,344],[-28,344],[45,325]],[[-3000,620],[-1048,407],[-298,264],[-250,200],[-328,106],[-1078,249],[-3000,460]]],
   bw:[[[-22,88],[-141,117],[-155,113],[-144,104],[-26,74]]],
   walls:[[[-36,29],[-139,43]],[[-11,133],[-27,138],[-61,149],[-111,165]]],
-  locks:[{a:[-9.5,46.5],b:[318,-24],w:42,side:1},{a:[4.5,107.5],b:[333,36],w:42,side:-1}],
+  locks:[{a:[-9.5,46.5],b:[318,-24],w:42,h:4,side:1},{a:[4.5,107.5],b:[333,36],w:42,h:4,side:-1}],
   concrete:[[[-20,-60],[345,-70],[360,150],[-10,170]]],
   blds:[[155,223,8,8,26,'#9c4a3a'],[195,-77,24,25,10,'#a9574a'],[-306,-230,47,31,15,'#cfd2d4'],[-276,-350,130,67,13,'#b9b1a4'],[-372,-194,27,44,19,'#5b6670'],[-63,-576,11,10,34,'#9c4a3a'],[-141,-185,48,71,12,'#b0362c'],[360,140,10,10,22,'#e6e3dc'],[260,150,40,20,10,'#b9b1a4'],[120,-120,60,30,12,'#a9a39a'],[-150,380,20,12,8,'#a9574a'],[-60,420,18,12,8,'#9c4a3a'],[40,430,22,12,9,'#b9b1a4'],[140,470,20,12,8,'#a9574a'],[240,450,25,14,9,'#9c4a3a'],[-250,450,20,12,8,'#b9b1a4']],
   chim:[],cranes:[[220,-110,35]],
@@ -828,10 +828,11 @@ function drawVP(night,tt){
  for(const c of D.chim)items.push({f:pr.fw(c),draw:()=>{const s=pr.P(c,0);if(s[2]<10)return;const w=Math.max(2,pr.F*4/s[2]),h=pr.F*c[2]/s[2];ctx.fillStyle=night?'#070a0e':'#9a9a96';ctx.fillRect(s[0]-w/2,s[1]-h,w,h);if(night)glow(s[0],s[1]-h,'#ff3b30',1.5*sc,.8);else{ctx.fillStyle='rgba(235,238,240,.7)';ctx.beginPath();ctx.ellipse(s[0]+w*3,s[1]-h-w*1.5,w*3.5,w*1.2,-.2,0,7);ctx.fill()}}});
  for(const c of D.cranes)items.push({f:pr.fw(c),draw:()=>{const s=pr.P(c,0);if(s[2]<10)return;const h=pr.F*c[2]/s[2];ctx.strokeStyle=night?'#0b0f13':'#c0392b';ctx.lineWidth=Math.max(1.2,1.8*sc);ctx.beginPath();ctx.moveTo(s[0],s[1]);ctx.lineTo(s[0],s[1]-h);ctx.lineTo(s[0]+h*.7,s[1]-h*.92);ctx.moveTo(s[0],s[1]-h);ctx.lineTo(s[0]-h*.2,s[1]-h*.95);ctx.stroke()}});
  items.sort((a,b)=>b.f-a.f).forEach(i=>i.draw());
- // Kammern: Mauerkrone 4 m über Wasser. Tor auf → Kammer sichtbar: Wasser, Innenwände, Reibhölzer (Schwimmstege) längs der Wände, Binnentor zu.
- const WH=4,steel=night?'#0b0f13':'#3d4349',rail=night?'#10161b':'#cfcac0',face=night?'#0c1014':'#7d786f',faceD=night?'#090d11':'#6a655d',wood=night?'#1a140e':'#5e4329';
+ // Kammern: Mauerkrone über Kanalwasserstand NN −0,2 nach WSA-Kammerquerschnitten (Brunsbüttel groß +4,5, klein +3,0; Holtenau groß +3,8). Tor auf → Kammer sichtbar: Wasser, Innenwände, Reibhölzer (Schwimmstege) längs der Wände, Binnentor zu.
+ const steel=night?'#0b0f13':'#3d4349',rail=night?'#10161b':'#cfcac0',face=night?'#0c1014':'#7d786f',faceD=night?'#090d11':'#6a655d',wood=night?'#1a140e':'#5e4329';
  const ks=D.locks.map(k=>({k,f:pr.fw(k.a)})).sort((a,b)=>b.f-a.f);
- for(const {k} of ks){const p=lockPoly(k),open=k.side&&Q.gate&&Q.gate[k.side],a=k.a,b=k.b,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,w=k.w/2;
+ for(const {k} of ks){const dx=k.b[0]-k.a[0],dy=k.b[1]-k.a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,w=k.w/2+30,a0=[k.a[0]-ux*80,k.a[1]-uy*80],a1=[k.a[0]+ux*25,k.a[1]+uy*25];vpPoly([[a0[0]+nx*w,a0[1]+ny*w],[a1[0]+nx*w,a1[1]+ny*w],[a1[0]-nx*w,a1[1]-ny*w],[a0[0]-nx*w,a0[1]-ny*w]],pr,0,wat)} // Vorhafen bis an die Tore: kein Landstreifen an der Wasserlinie
+ for(const {k} of ks){const WH=k.h||4,p=lockPoly(k),open=k.side&&Q.gate&&Q.gate[k.side],a=k.a,b=k.b,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,w=k.w/2;
   if(open){vpPoly(p,pr,0,wat);vpWall(p[1],p[2],0,WH,steel,pr);vpWall(p[1],p[2],WH-.25,WH,rail,pr);
    for(const sd of [1,-1]){const e0=[a[0]+nx*w*sd,a[1]+ny*w*sd],e1=[b[0]+nx*w*sd,b[1]+ny*w*sd];vpWall(e0,e1,0,WH,faceD,pr);
     for(let t=4;t<L-6;t+=34){const t1=Math.min(L-6,t+31),q0=[a[0]+ux*t+nx*(w-.8)*sd,a[1]+uy*t+ny*(w-.8)*sd],q1=[a[0]+ux*t1+nx*(w-.8)*sd,a[1]+uy*t1+ny*(w-.8)*sd];vpWall(q0,q1,.15,.95,wood,pr)}}}
@@ -839,7 +840,7 @@ function drawVP(night,tt){
   // Stirnseiten der Schleusenhäupter neben dem Tor
   vpWall(p[0],[p[0][0]+nx*16,p[0][1]+ny*16],0,WH,face,pr);vpWall([p[3][0]-nx*16,p[3][1]-ny*16],p[3],0,WH,face,pr)}
  // Wellenbrecher/Molen und Leitwerke
- for(const b of D.bw){vpPoly(b,pr,0,concD);vpPoly(b,pr,4,conc)}
+ for(const b of D.bw){const es=b.map((q,i)=>[q,b[(i+1)%b.length]]).map(e=>({e,f:pr.fw([(e[0][0]+e[1][0])/2,(e[0][1]+e[1][1])/2])})).sort((x,y)=>y.f-x.f);for(const {e} of es)vpWall(e[0],e[1],0,4,concD,pr)}
  for(const w of D.walls)for(let i=0;i<w.length-1;i++)vpWall(w[i],w[i+1],0,3,concD,pr);
  // Feuer und Tonnen
  for(const l of D.lights){const s=pr.P([l[0],l[1]],0),t=pr.P([l[0],l[1]],l[2]);if(s[2]<10)continue;const w=Math.max(2,pr.F*1.5/s[2]);
