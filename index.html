@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.8.2
+KVR-Trainer 1.8.3
 
 MIT License
 
@@ -84,8 +84,8 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
 </div>
 <div class="wrap ctl">
  <div style="display:flex;align-items:center;gap:12px"><div class="seg" role="group" aria-label="Tageszeit">
-  <button data-m="day" aria-pressed="false">Tag</button><button data-m="night" aria-pressed="true">Nacht</button><button data-m="mix" aria-pressed="false">Gemischt</button>
- </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.2</span></div>
+  <button data-m="day" aria-pressed="false">Tag</button><button data-m="night" aria-pressed="false">Nacht</button><button data-m="mix" aria-pressed="true">Gemischt</button>
+ </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.3</span></div>
  <div class="chips" id="cats">
   <label><input type="checkbox" value="ves" checked><span>Fahrzeuge erkennen</span></label>
   <label><input type="checkbox" value="mark" checked><span>Seezeichen erkennen</span></label>
@@ -153,7 +153,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.8.2 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz für den Programmcode: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.<br>Kartendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL; die daraus entnommenen Daten stehen ebenfalls unter ODbL) · Tiefenlinien: Quelle: Bundesamt für Seeschifffahrt und Hydrographie (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>), vereinfacht · Tiefenflächen und Lotungen: EMODnet Bathymetry Consortium, Elbe aus „1850 HRDTM 1/512 Elbe approach“ (BSH, Vermessung 2010), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, gemittelt und in Tiefenklassen eingeteilt, Tiefenlinien der Elbe bis 9,12° O daraus abgeleitet. Übungskarten, nicht zur Navigation.</div></footer>
+<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.8.3 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz für den Programmcode: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.<br>Kartendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL; die daraus entnommenen Daten stehen ebenfalls unter ODbL) · Tiefenlinien: Quelle: Bundesamt für Seeschifffahrt und Hydrographie (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>), vereinfacht · Tiefenflächen und Lotungen: EMODnet Bathymetry Consortium, Elbe aus „1850 HRDTM 1/512 Elbe approach“ (BSH, Vermessung 2010), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, gemittelt und in Tiefenklassen eingeteilt, Tiefenlinien der Elbe bis 9,12° O daraus abgeleitet. Übungskarten, nicht zur Navigation.</div></footer>
 
 <script>
 {
@@ -271,7 +271,7 @@ const MK={
 };
 
 /* ================= Zustand ================= */
-let mode='night',cats=new Set(['ves','mark','pass','dec','vtg','fog','sss','nok']),Q=null,answered=false,sel=new Set();
+let mode=(()=>{try{const m=localStorage.getItem('kvr-trainer-mode');if(['day','night','mix'].includes(m))return m}catch(e){}return 'mix'})(),cats=new Set(['ves','mark','pass','dec','vtg','fog','sss','nok']),Q=null,answered=false,sel=new Set();
 let S={ok:0,n:0,st:0,best:0};
 const okS=s=>s&&typeof s.ok=='number'&&typeof s.n=='number';
 let got=false;
@@ -1524,7 +1524,7 @@ function drawTop(rev){
 }
 
 /* ================= Bedienung ================= */
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x==b));next()});
+document.querySelectorAll('.seg button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m==mode);b.onclick=()=>{mode=b.dataset.m;try{localStorage.setItem('kvr-trainer-mode',mode)}catch(e){}document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x==b));next()}});
 document.querySelectorAll('#cats input').forEach(i=>i.onchange=()=>{i.checked?cats.add(i.value):cats.delete(i.value);if(!cats.size){i.checked=true;cats.add(i.value);document.getElementById('sit').textContent='Mindestens eine Kategorie muss gewählt bleiben.';return}next()});
 document.getElementById('nx').onclick=next;
 document.getElementById('sub').onclick=submit;
