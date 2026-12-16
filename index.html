@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.7.6
+KVR-Trainer 1.7.7
 
 MIT License
 
@@ -71,7 +71,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
 <div class="wrap ctl">
  <div style="display:flex;align-items:center;gap:12px"><div class="seg" role="group" aria-label="Tageszeit">
   <button data-m="day" aria-pressed="false">Tag</button><button data-m="night" aria-pressed="true">Nacht</button><button data-m="mix" aria-pressed="false">Gemischt</button>
- </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.7.6</span></div>
+ </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.7.7</span></div>
  <div class="chips" id="cats">
   <label><input type="checkbox" value="ves" checked><span>Fahrzeuge erkennen</span></label>
   <label><input type="checkbox" value="mark" checked><span>Seezeichen erkennen</span></label>
@@ -139,7 +139,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.7.6 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.</div></footer>
+<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.7.7 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.</div></footer>
 
 <script>
 {
@@ -646,12 +646,12 @@ function genNok(night){
   const sit='Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine. Du willst in die Zufahrt zur Schleuse Brunsbüttel einlaufen. Signal am Signalmast der Zufahrt:';
   const ex=`<p><b>${it.m}.</b> Zufahrten: ein unterbrochenes rotes Licht – Einfahren verboten; unterbrochenes Weiß über unterbrochenem Rot – Freigabe wird vorbereitet; unterbrochenes Grün – frei für Fahrzeuge mit Seelotsen; Weiß über Grün – frei für Freifahrer; ein unterbrochenes weißes Licht – frei für Sportfahrzeuge. „Unterbrochen“ heißt: lange Scheine mit kurzen Pausen.</p><p class="ref">SeeSchStrO Anlage I A.20</p>`;
   return mkN({kind:'nsig',nsig:it.l,nok:'mouth',vp:'bruApp',prompt:'Was tust du?',sit,opts:NSIG_DO,ans:NSIG_DO[NSIG_A[it.a]],exp:ex});}
- if(c=='a21'){const mine=Math.random()<.5?-1:1,other=Math.random()<.3,it=pick(other?NSIG.A21.filter(x=>x.a!='go'):NSIG.A21),shown=other?-mine:mine,l=it.l.map(x=>[x[0],x[1],x[2]*shown,x[3]]);
-  const bru=Math.random()<.5,kn=s=>bru?(s<0?'linke Kammer':'rechte Kammer'):(s<0?'Nordkammer (links)':'Südkammer (rechts)'),OTH='Warten – das Signal gilt für die andere Kammer',o=[...NSIG_DO,OTH];
+ if(c=='a21'){const mine=Math.random()<.5?-1:1,it=pick(NSIG.A21),io=pick(NSIG.A21.filter(x=>x.a!='go')),l=[...it.l.map(x=>[x[0],x[1],x[2]*mine,x[3]]),...io.l.map(x=>[x[0],x[1],x[2]*-mine,x[3]])];
+  const bru=Math.random()<.5,kn=s=>bru?(s<0?'linke Kammer':'rechte Kammer'):(s<0?'Nordkammer (links)':'Südkammer (rechts)'),o=[...NSIG_DO];
   const sit=bru?`Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine. Du kommst von der Elbe und willst in Brunsbüttel in die ${kn(mine)} einlaufen. Vor dir die Schleuse; Signal am Signalmast auf der Mittelmauer:`:`Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine. Du kommst vom Kanal und willst in Kiel-Holtenau in die ${kn(mine)} einfahren. Vor dir die Schleusentore; Signal am Signalmast auf der Mittelmauer:`;
-  const ans=other?OTH:NSIG_DO[NSIG_A[it.a]];
-  const ex=`<p><b>${other?'Das Signal gilt für die '+kn(shown)+': '+it.m+'. Für deine Kammer zeigt es nichts – warten.':it.m+'.'}</b> Die Lichter stehen auf der Seite des Signalmastes, auf der die Kammer liegt, für die sie gelten; bei den Seitenmauer-Signalen steht das zusätzliche weiße Licht auf der Seite der Seitenmauer. Schleusen: ein unterbrochenes rotes Licht – Einfahren verboten; unterbrochenes Weiß über unterbrochenem Rot – Freigabe wird vorbereitet; unterbrochenes Grün – frei für Fahrzeuge mit Seelotsen (Mittelmauer; mit weißem Licht daneben: Seitenmauer); Weiß über Grün – frei für Freifahrer (Mittelmauer; mit zusätzlichem Weiß daneben: Seitenmauer); ein unterbrochenes weißes Licht – frei für Sportfahrzeuge. „Unterbrochen“ heißt: lange Scheine mit kurzen Pausen.</p><p class="ref">SeeSchStrO Anlage I A.21</p>`;
-  const gate={};gate[shown]=['go','other'].includes(it.a);
+  const ans=NSIG_DO[NSIG_A[it.a]];
+  const ex=`<p><b>${it.m}.</b> Für dich zählt nur die Seite deiner Kammer (${kn(mine)}); die andere Seite zeigt „${io.m}“ – das gilt nicht für dich. Die Lichter stehen auf der Seite des Signalmastes, auf der die Kammer liegt, für die sie gelten; bei den Seitenmauer-Signalen steht das zusätzliche weiße Licht auf der Seite der Seitenmauer. Schleusen: ein unterbrochenes rotes Licht – Einfahren verboten; unterbrochenes Weiß über unterbrochenem Rot – Freigabe wird vorbereitet; unterbrochenes Grün – frei für Fahrzeuge mit Seelotsen (Mittelmauer; mit weißem Licht daneben: Seitenmauer); Weiß über Grün – frei für Freifahrer (Mittelmauer; mit zusätzlichem Weiß daneben: Seitenmauer); ein unterbrochenes weißes Licht – frei für Sportfahrzeuge. „Unterbrochen“ heißt: lange Scheine mit kurzen Pausen.</p><p class="ref">SeeSchStrO Anlage I A.21</p>`;
+  const gate={};gate[mine]=['go','other'].includes(it.a);gate[-mine]=['go','other'].includes(io.a);
   return mkN({kind:'nsig',nsig:l,nok:bru?'mouth':'lock',vp:bru?'bruLock':'holLock',gate,mine,two:1,prompt:'Was tust du?',sit,opts:o,ans,exp:ex});}
  if(c=='a22i'){const it=pick(NSIG.A22i),o=shuf([...NSIG.A22i.map(x=>x.m),'Ausfahrt frei für alle Fahrzeuge']);
   return mkN({kind:'nsig',nsig:it.l,nsigT:'vor',nok:'weiche',prompt:'Was zeigt das Signal an?',sit:'Du fährst im Kanal auf ein Weichengebiet zu. Signal am Einfahrtsignalmast:',opts:o,ans:it.m,
