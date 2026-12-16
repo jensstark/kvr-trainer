@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.8.6
+KVR-Trainer 1.8.7
 
 MIT License
 
@@ -85,7 +85,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
 <div class="wrap ctl">
  <div style="display:flex;align-items:center;gap:12px"><div class="seg" role="group" aria-label="Tageszeit">
   <button data-m="day" aria-pressed="false">Tag</button><button data-m="night" aria-pressed="false">Nacht</button><button data-m="mix" aria-pressed="true">Gemischt</button>
- </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.6</span></div>
+ </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.7</span></div>
  <div class="chips" id="cats">
   <label><input type="checkbox" value="ves" checked><span>Fahrzeuge erkennen</span></label>
   <label><input type="checkbox" value="mark" checked><span>Seezeichen erkennen</span></label>
@@ -153,7 +153,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.8.6 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz für den Programmcode: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.<br>Kartendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL; die daraus entnommenen Daten stehen ebenfalls unter ODbL) · Tiefenlinien: Quelle: Bundesamt für Seeschifffahrt und Hydrographie (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>), vereinfacht · Tiefenflächen und Lotungen: EMODnet Bathymetry Consortium, Elbe aus „1850 HRDTM 1/512 Elbe approach“ (BSH, Vermessung 2010), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, gemittelt und in Tiefenklassen eingeteilt, Tiefenlinien der Elbe bis 9,12° O daraus abgeleitet. Übungskarten, nicht zur Navigation.</div></footer>
+<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.8.7 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz für den Programmcode: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.<br>Kartendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL; die daraus entnommenen Daten stehen ebenfalls unter ODbL) · Tiefenlinien: Quelle: Bundesamt für Seeschifffahrt und Hydrographie (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>), vereinfacht · Tiefenflächen und Lotungen: EMODnet Bathymetry Consortium, Elbe aus „1850 HRDTM 1/512 Elbe approach“ (BSH, Vermessung 2010), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, gemittelt und in Tiefenklassen eingeteilt, Tiefenlinien der Elbe bis 9,12° O daraus abgeleitet. Übungskarten, nicht zur Navigation.</div></footer>
 
 <script>
 {
@@ -820,7 +820,11 @@ function genNok(night){
    exp:'<p>Am Ufer festgekommene Fahrzeuge zeigen nachts ein weißes Rundumlicht an dem Teil, der am weitesten ins Fahrwasser ragt. Gelb unter dem Topplicht: Freifahrer; ein Grün: Lotsenfahrzeug Gruppe 4 (oder Freifahrer 4 mit Gelb); zwei Grün übereinander: Lotsenfahrzeug Gruppe 5 oder 6.</p><p class="ref">SeeSchStrO Anlage II Nr. 14</p>'});}
  return genNok(night);
 }
-const NOKLAMP='#ffb040';
+const NOKLAMP='#ff9a30';
+// Spiegelung einer Lampe auf ruhigem Wasser: lange, schmale, leicht flimmernde Lichtsäule nach unten
+function reflCol(x,y0,c,len,w,a){ctx.save();ctx.globalAlpha=a;for(const [ww,al] of [[w*3.2,'33'],[w*1.6,'77'],[w*.7,'ee']]){const g=ctx.createLinearGradient(0,y0,0,y0+len);g.addColorStop(0,c+al);g.addColorStop(.35,c+al);g.addColorStop(1,c+'00');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-ww*.35,y0);ctx.lineTo(x+ww*.35,y0);ctx.lineTo(x+ww*.5,y0+len*.6);ctx.lineTo(x,y0+len);ctx.lineTo(x-ww*.5,y0+len*.6);ctx.closePath();ctx.fill()}ctx.restore()}
+// Lichtkegel einer Uferlampe auf Böschung und Ufer
+function lampPool(x,y,r){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,NOKLAMP+'40');g.addColorStop(.5,NOKLAMP+'14');g.addColorStop(1,NOKLAMP+'00');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,r,r*.3,0,0,7);ctx.fill()}
 const NB=()=>{const hy=HY();return {hy,Lx:W*.4,Rx:W*.537,LyE:H*.6,RyE:H*.86}};
 const rbank=f=>{const b=NB();return [b.Rx+(W-b.Rx)*f,b.hy+1+(b.RyE-b.hy-1)*f]};
 function drawBanks(night){
@@ -833,7 +837,7 @@ function drawBanks(night){
  if(Q.nok=='weiche'){for(let i=0;i<6;i++){const f=.12+i*.11,[xx,yy]=rbank(f*.92);ctx.fillStyle=night?'#04080c':'#3e3a34';ctx.fillRect(xx-8*f*sc,yy-18*f*sc,(7*f+1)*sc,(20*f+2)*sc)}}
  // Streckenbefeuerung (Torkette): gelbe Uferfeuer auf beiden Ufern einander gegenüber, ca. 250 m Abstand, ca. 4 m hoch
  for(let k=1;k<16;k++){const u=.95/(1+(k-1)*.6),L=[b.Lx+(0-b.Lx)*u,hy+1+(b.LyE-hy-1)*u],Rr=rbank(u);
-  for(const [p,hh] of [[L,H*.045*u],[Rr,H*.07*u]]){if(night){glow(p[0],p[1]-hh,NOKLAMP,Math.max(1.1,3.2*u*sc));if(u>.25)refl(p[0],hy+2+(p[1]-hy)*.1,NOKLAMP,H*.07*u,.3)}else if(u>.12){ctx.strokeStyle='#6d7073';ctx.lineWidth=Math.max(1,2*u*sc);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0],p[1]-hh);ctx.stroke();ctx.fillStyle='#3d4045';ctx.fillRect(p[0]-2.5*u*sc,p[1]-hh-2*u*sc,5*u*sc,2.5*u*sc)}}}
+  for(const [p,hh] of [[L,H*.045*u],[Rr,H*.07*u]]){if(night){lampPool(p[0],p[1],Math.max(5,32*u*sc));glow(p[0],p[1]-hh,NOKLAMP,Math.max(1.1,3.2*u*sc));reflCol(p[0],p[1]+1,NOKLAMP,Math.min(H*.5,hh*8+H*.02),Math.max(1.5,3.5*u*sc),.75)}else if(u>.12){ctx.strokeStyle='#6d7073';ctx.lineWidth=Math.max(1,2*u*sc);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0],p[1]-hh);ctx.stroke();ctx.fillStyle='#3d4045';ctx.fillRect(p[0]-2.5*u*sc,p[1]-hh-2*u*sc,5*u*sc,2.5*u*sc)}}}
  if(night)HZL();
 }
 function lockSkyline(night,base,kind){
@@ -1001,7 +1005,7 @@ function drawVP(night,tt){
   es.sort((x,y)=>y.f-x.f);const off=(p,d)=>[p[0]+Math.sign(p[0]||1)*d,p[1]];for(const e of es)vpWall(off(e.a,20),off(e.b,20),0,5,night?'#04070b':'#7d9356',pr);for(const e of es){vpWall(e.a,e.b,0,1.2,night?'#06090c':'#a8a291',pr)}}
  if(D.banks){if(!D._sl){D._sl=[];for(const r of D.water)for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];if(a[1]==b[1])continue;const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=0;t<L;t+=250){const q=[a[0]+(b[0]-a[0])*t/L,a[1]+(b[1]-a[1])*t/L];D._sl.push([q[0]+Math.sign(q[0]||1)*6,q[1]])}}}
   for(const p of D._sl.map(p=>({p,f:pr.fw(p)})).filter(o=>o.f>10&&o.f<7000).sort((a,b)=>b.f-a.f)){const s0=pr.P(p.p,0),s4=pr.P(p.p,4);if(s0[0]<-40||s0[0]>W+40)continue;
-   if(night){glow(s4[0],s4[1],NOKLAMP,Math.max(1,Math.min(4,2.6*sc*Math.min(1,400/s0[2]))));if(s0[2]<900)refl(s4[0],pr.hy+2,NOKLAMP,Math.max(0,(s0[1]-pr.hy-2))*.8,.3)}
+   if(night){lampPool(s0[0],s0[1],Math.min(45,Math.max(4,pr.F*9/s0[2])));glow(s4[0],s4[1],NOKLAMP,Math.max(1,Math.min(4,2.6*sc*Math.min(1,400/s0[2]))));{const hh=s0[1]-s4[1];reflCol(s4[0],s0[1]+1,NOKLAMP,Math.min(H*.5,hh*8+H*.02),Math.max(1.2,Math.min(4,2.4*sc*Math.min(1,500/s0[2]))),.75)}}
    else{const w=Math.max(1,pr.F*.25/s0[2]);ctx.fillStyle='#6d7073';ctx.fillRect(s0[0]-w/2,s4[1],w,s0[1]-s4[1]);ctx.fillStyle='#3d4045';ctx.fillRect(s0[0]-w*2,s4[1]-w*1.5,w*4,w*1.5)}}}
  if(D.dalben){for(const d of D.dalben.map(p=>({p,f:pr.fw(p)})).filter(o=>o.f>10).sort((a,b)=>b.f-a.f)){const s=pr.P(d.p,0),t=pr.P(d.p,8),w=Math.max(1.5,pr.F*1.6/s[2]);ctx.fillStyle=night?'#0b0f13':'#4a4038';ctx.fillRect(s[0]-w/2,t[1],w,s[1]-t[1]);if(!night){ctx.fillStyle='#e8e2d6';ctx.fillRect(s[0]-w/2,t[1],w,Math.max(1,(s[1]-t[1])*.12))}}}
  // Schlei: Ufer mit Bewuchs als niedrige Wand (5–11 m), nur echte Uferkanten (nicht die Schnittkanten des Ausschnitts), fern zuerst
