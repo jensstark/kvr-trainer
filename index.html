@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.8.7
+KVR-Trainer 1.8.8
 
 MIT License
 
@@ -85,7 +85,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
 <div class="wrap ctl">
  <div style="display:flex;align-items:center;gap:12px"><div class="seg" role="group" aria-label="Tageszeit">
   <button data-m="day" aria-pressed="false">Tag</button><button data-m="night" aria-pressed="false">Nacht</button><button data-m="mix" aria-pressed="true">Gemischt</button>
- </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.7</span></div>
+ </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.8</span></div>
  <div class="chips" id="cats">
   <label><input type="checkbox" value="ves" checked><span>Fahrzeuge erkennen</span></label>
   <label><input type="checkbox" value="mark" checked><span>Seezeichen erkennen</span></label>
@@ -153,7 +153,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.8.7 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz für den Programmcode: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.<br>Kartendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL; die daraus entnommenen Daten stehen ebenfalls unter ODbL) · Tiefenlinien: Quelle: Bundesamt für Seeschifffahrt und Hydrographie (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>), vereinfacht · Tiefenflächen und Lotungen: EMODnet Bathymetry Consortium, Elbe aus „1850 HRDTM 1/512 Elbe approach“ (BSH, Vermessung 2010), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, gemittelt und in Tiefenklassen eingeteilt, Tiefenlinien der Elbe bis 9,12° O daraus abgeleitet. Übungskarten, nicht zur Navigation.</div></footer>
+<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.8.8 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz für den Programmcode: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.<br>Kartendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL; die daraus entnommenen Daten stehen ebenfalls unter ODbL) · Tiefenlinien: Quelle: Bundesamt für Seeschifffahrt und Hydrographie (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>), vereinfacht · Tiefenflächen und Lotungen: EMODnet Bathymetry Consortium, Elbe aus „1850 HRDTM 1/512 Elbe approach“ (BSH, Vermessung 2010), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, gemittelt und in Tiefenklassen eingeteilt, Tiefenlinien der Elbe bis 9,12° O daraus abgeleitet. Übungskarten, nicht zur Navigation.</div></footer>
 
 <script>
 {
@@ -777,12 +777,12 @@ function genNok(night){
   const gate={};gate[mine]=['go','other'].includes(it.a);gate[-mine]=['go','other'].includes(io.a);
   return mkN({kind:'nsig',nsig:l,nok:bru?'mouth':'lock',vp:bru?'bruLock':'holLock',gate,mine,two:1,prompt:'Was tust du?',sit,opts:o,ans,exp:ex});}
  if(c=='a22i'){const it=pick(NSIG.A22i),o=shuf([...NSIG.A22i.map(x=>x.m),'Ausfahrt frei für alle Fahrzeuge']);
-  const Dw=VPD.weiche;return mkN({kind:'nsig',nsig:it.l,nsigT:'vor',nok:'weiche',vp:'weiche',vpv:{d:'weiche',o:[30,-rnd(200,320)],h:0,masts:[[...Dw.mastIn,null]]},prompt:'Was zeigt das Signal an?',sit:'Du fährst im Kanal auf ein Weichengebiet zu. Signal am Einfahrtsignalmast:',opts:o,ans:it.m,
+  const Dw=VPD.weiche;return mkN({kind:'nsig',nsig:it.l,nsigT:'vor',nok:'weiche',vp:'weiche',vpv:{d:'weiche',km0:pick([20,33,40,48,55,64,72,80,89]),kmDir:pick([1,-1]),o:[30,-rnd(200,320)],h:0,masts:[[...Dw.mastIn,null]]},prompt:'Was zeigt das Signal an?',sit:'Du fährst im Kanal auf ein Weichengebiet zu. Signal am Einfahrtsignalmast:',opts:o,ans:it.m,
    exp:`<p><b>${it.m}.</b> Einfahrt in ein Weichengebiet: rotes Funkellicht – verboten; unterbrochenes Grün – freie Durchfahrt zu erwarten; unterbrochenes Weiß – mit Ausfahrverbot für eine oder mehrere Verkehrsgruppen ist zu rechnen. Bei Ausfahrverbot gehen Fahrzeuge an die Dalben.</p><p class="ref">SeeSchStrO Anlage I A.22 a, § 49</p>`});}
  if(c=='a22o'){const sp=NSIG.A22o.filter(x=>/alle Fahrzeuge|bald|Verkehrsgruppen 1 und 2/.test(x.m)),it=pick(sp),o=shuf([...sp.map(x=>x.m),'Ausfahrverbot nur für Schleppverbände']);
-  const Dw=VPD.weiche;return mkN({kind:'nsig',nsig:it.l,nok:'weiche',vp:'weiche',vpv:{d:'weiche',o:[143,rnd(1050,1200)],h:0,masts:[[...Dw.mastOut,null]]},prompt:'Was zeigt das Signal an?',sit:'Du liegst in einem Weichengebiet hinter den Dalben. Signal am Ausfahrtsignalmast:',opts:o,ans:it.m,
+  const Dw=VPD.weiche;return mkN({kind:'nsig',nsig:it.l,nok:'weiche',vp:'weiche',vpv:{d:'weiche',km0:pick([20,33,40,48,55,64,72,80,89]),kmDir:pick([1,-1]),o:[143,rnd(1050,1200)],h:0,masts:[[...Dw.mastOut,null]]},prompt:'Was zeigt das Signal an?',sit:'Du liegst in einem Weichengebiet hinter den Dalben. Signal am Ausfahrtsignalmast:',opts:o,ans:it.m,
    exp:`<p><b>${it.m}.</b> Ausfahrsignale: zwei weiße Gleichtaktlichter übereinander – Verbot für Gruppen 1 und 2 unter 12 km/h; Rot-Weiß-Rot – ab Gruppe 2; ein Rot – ab 3; Rot über Rot – ab 4; Rot-Rot-Weiß – ab 5; Rot-Weiß-Weiß – ab 6; Rot über Weiß – Schleppverbände; drei Rot – alle; ein weißes Gleichtaktlicht – Freigabe kommt bald; unterbrochenes Grün – frei für alle. Die Lichter sind unterbrochen, sofern nicht „Gleichtakt“ dasteht. Die gruppenbezogenen Signale setzen voraus, dass man seine Verkehrsgruppe kennt; Sportfahrzeuge gehören zur Verkehrsgruppe 1. Für dich zählen deshalb „alle verboten“, „bald frei“, „frei“ und auch die zwei weißen Gleichtaktlichter (Ausfahrverbot für Verkehrsgruppen 1 und 2 unter 12 km/h).</p><p class="ref">SeeSchStrO Anlage I A.22 b; „ab 6“ nach WSA-Flyer „Die Lichtsignale in den Weichen“ (10/2021); 12 km/h nach Allgemeinverfügung WSA NOK vom 25.05.2023; Bekanntmachung der GDWS zur SeeSchStrO, Nr. 5 (Verkehrsgruppen)</p>`});}
- if(c=='ves'){const pool=Object.keys(T).filter(k=>(T[k].nok||k=='ferry_free')&&(night?!T[k].dayOnly:!T[k].night));const k=pick(pool),t=T[k],phi=rnd(-35,35);
+ if(c=='ves'){const pool=Object.keys(T).filter(k=>(T[k].nok||k=='ferry_free')&&(night?!T[k].dayOnly:!T[k].night));const k=pick(pool),t=T[k],phi=k=='ferry_free'?pick([-1,1])*rnd(65,100):pick([rnd(-8,8),180+rnd(-8,8)]); // im Kanal liegen Fahrzeuge längs; nur Fähren queren
   let others;if(night){const s0=sig(t.L(0),phi);others=shuf([...pool.filter(x=>x!=k),'zoll','power_big','nuc','dg'].filter(x=>!T[x].dayOnly&&sig(T[x].L(0),phi)!=s0)).slice(0,3).map(x=>T[x].n)}
   else others=shuf([...pool.filter(x=>x!=k),'dg','zoll','nuc','ram'].filter(x=>T[x].dn!=t.dn&&dayOf(T[x],0).length)).slice(0,3).map(x=>T[x].dn);
   const ans=night?t.n:t.dn;
@@ -821,6 +821,12 @@ function genNok(night){
  return genNok(night);
 }
 const NOKLAMP='#ff9a30';
+// Kilometertafel am NOK (volle und halbe Kilometer, nachts angestrahlt): weiße Tafel, schwarze Ziffern
+function kmBoard(x,y,w,t,night){if(w<3)return;const h=w*.55;ctx.fillStyle=night?'#1a1d20':'#55585c';ctx.fillRect(x-Math.max(.8,w*.04),y,Math.max(1.6,w*.08),h*1.6);
+ if(night){const g=ctx.createRadialGradient(x,y-h/2,0,x,y-h/2,w*1.1);g.addColorStop(0,'rgba(220,235,255,.25)');g.addColorStop(1,'rgba(220,235,255,0)');ctx.fillStyle=g;ctx.fillRect(x-w*1.1,y-h/2-w*1.1,w*2.2,w*2.2)}
+ ctx.fillStyle=night?'#cfd8de':'#f4f4f0';ctx.fillRect(x-w/2,y-h,w,h);ctx.strokeStyle='#111';ctx.lineWidth=Math.max(.6,w*.04);ctx.strokeRect(x-w/2,y-h,w,h);
+ if(w>9){ctx.fillStyle='#111';ctx.font=`700 ${(h*.72).toFixed(1)}px Barlow, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y-h/2+h*.04,w*.9);ctx.textAlign='left';ctx.textBaseline='alphabetic'}}
+const kmTxt=k=>Number.isInteger(k)?String(k):String(k).replace('.',',');
 // Spiegelung einer Lampe auf ruhigem Wasser: lange, schmale, leicht flimmernde Lichtsäule nach unten
 function reflCol(x,y0,c,len,w,a){ctx.save();ctx.globalAlpha=a;for(const [ww,al] of [[w*3.2,'33'],[w*1.6,'77'],[w*.7,'ee']]){const g=ctx.createLinearGradient(0,y0,0,y0+len);g.addColorStop(0,c+al);g.addColorStop(.35,c+al);g.addColorStop(1,c+'00');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-ww*.35,y0);ctx.lineTo(x+ww*.35,y0);ctx.lineTo(x+ww*.5,y0+len*.6);ctx.lineTo(x,y0+len);ctx.lineTo(x-ww*.5,y0+len*.6);ctx.closePath();ctx.fill()}ctx.restore()}
 // Lichtkegel einer Uferlampe auf Böschung und Ufer
@@ -835,9 +841,12 @@ function drawBanks(night){
  ctx.fillStyle=tr;for(let i=1;i<18;i++){const f=1-i/18,xx=b.Lx-(b.Lx+40*sc)*f*f,yy=hy-H*.006-H*.018*f*f,sz=(2+12*f*f)*sc;ctx.beginPath();ctx.ellipse(xx,yy-sz*.9,sz*.6,sz,0,0,7);ctx.fill()}
  for(let i=1;i<18;i++){const f=1-i/18,xx=b.Rx+(W-b.Rx+60*sc)*f*f,yy=hy-H*.009-H*.035*f*f,sz=(2+24*f*f)*sc;ctx.fillStyle=tr;ctx.beginPath();ctx.ellipse(xx,yy-sz*.9,sz*.6,sz,0,0,7);ctx.fill();if(!night){ctx.fillStyle='#4a3a2a';ctx.fillRect(xx-sz*.06,yy-sz*.2,sz*.12,sz*.3)}}
  if(Q.nok=='weiche'){for(let i=0;i<6;i++){const f=.12+i*.11,[xx,yy]=rbank(f*.92);ctx.fillStyle=night?'#04080c':'#3e3a34';ctx.fillRect(xx-8*f*sc,yy-18*f*sc,(7*f+1)*sc,(20*f+2)*sc)}}
- // Streckenbefeuerung (Torkette): gelbe Uferfeuer auf beiden Ufern einander gegenüber, ca. 250 m Abstand, ca. 4 m hoch
+ // Streckenbefeuerung (3. Generation seit 1974/80): Natriumdampf-Niederdrucklampen 35 W, gelb, beide Ufer, 250 m Abstand, Lichtpunkthöhe 10 m über Wasser; leuchtet waagerecht, beleuchtet das Ufer nicht (brunsbuettel-wiki.de nach Brunsbütteler Rundschau 12.08.1976)
+ if(Q.nokKm0==null){Q.nokKm0=Math.round(rnd(4,95)*4)/4;Q.nokDir=pick([1,-1])}
+ for(let k=15;k>=1;k--){const km=Q.nokKm0+Q.nokDir*k*.25;if((km*2)%1)continue;if(km<1||km>98)continue;const u=.95/(1+(k-1)*.6),L=[b.Lx+(0-b.Lx)*u,hy+1+(b.LyE-hy-1)*u],Rr=rbank(u);
+  kmBoard(L[0]-14*u*sc,L[1],34*u*sc,kmTxt(km),night);kmBoard(Rr[0]+18*u*sc,Rr[1],42*u*sc,kmTxt(km),night)}
  for(let k=1;k<16;k++){const u=.95/(1+(k-1)*.6),L=[b.Lx+(0-b.Lx)*u,hy+1+(b.LyE-hy-1)*u],Rr=rbank(u);
-  for(const [p,hh] of [[L,H*.045*u],[Rr,H*.07*u]]){if(night){lampPool(p[0],p[1],Math.max(5,32*u*sc));glow(p[0],p[1]-hh,NOKLAMP,Math.max(1.1,3.2*u*sc));reflCol(p[0],p[1]+1,NOKLAMP,Math.min(H*.5,hh*8+H*.02),Math.max(1.5,3.5*u*sc),.75)}else if(u>.12){ctx.strokeStyle='#6d7073';ctx.lineWidth=Math.max(1,2*u*sc);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0],p[1]-hh);ctx.stroke();ctx.fillStyle='#3d4045';ctx.fillRect(p[0]-2.5*u*sc,p[1]-hh-2*u*sc,5*u*sc,2.5*u*sc)}}}
+  for(const [p,hh] of [[L,H*.11*u],[Rr,H*.17*u]]){if(night){glow(p[0],p[1]-hh,NOKLAMP,Math.max(1.1,3.2*u*sc));reflCol(p[0],p[1]+1,NOKLAMP,Math.min(H*.5,hh*8+H*.02),Math.max(1.5,3.5*u*sc),.75)}else if(u>.12){ctx.strokeStyle='#6d7073';ctx.lineWidth=Math.max(1,2*u*sc);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0],p[1]-hh);ctx.stroke();ctx.fillStyle='#3d4045';ctx.fillRect(p[0]-2.5*u*sc,p[1]-hh-2*u*sc,5*u*sc,2.5*u*sc)}}}
  if(night)HZL();
 }
 function lockSkyline(night,base,kind){
@@ -1004,9 +1013,11 @@ function drawVP(night,tt){
    const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/150));for(let k=0;k<n;k++){const p=[a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n],q=[a[0]+(b[0]-a[0])*(k+1)/n,a[1]+(b[1]-a[1])*(k+1)/n];const f=pr.fw([(p[0]+q[0])/2,(p[1]+q[1])/2]);if(f<8&&pr.fw(p)<8&&pr.fw(q)<8)continue;es.push({a:p,b:q,f})}}
   es.sort((x,y)=>y.f-x.f);const off=(p,d)=>[p[0]+Math.sign(p[0]||1)*d,p[1]];for(const e of es)vpWall(off(e.a,20),off(e.b,20),0,5,night?'#04070b':'#7d9356',pr);for(const e of es){vpWall(e.a,e.b,0,1.2,night?'#06090c':'#a8a291',pr)}}
  if(D.banks){if(!D._sl){D._sl=[];for(const r of D.water)for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];if(a[1]==b[1])continue;const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=0;t<L;t+=250){const q=[a[0]+(b[0]-a[0])*t/L,a[1]+(b[1]-a[1])*t/L];D._sl.push([q[0]+Math.sign(q[0]||1)*6,q[1]])}}}
-  for(const p of D._sl.map(p=>({p,f:pr.fw(p)})).filter(o=>o.f>10&&o.f<7000).sort((a,b)=>b.f-a.f)){const s0=pr.P(p.p,0),s4=pr.P(p.p,4);if(s0[0]<-40||s0[0]>W+40)continue;
-   if(night){lampPool(s0[0],s0[1],Math.min(45,Math.max(4,pr.F*9/s0[2])));glow(s4[0],s4[1],NOKLAMP,Math.max(1,Math.min(4,2.6*sc*Math.min(1,400/s0[2]))));{const hh=s0[1]-s4[1];reflCol(s4[0],s0[1]+1,NOKLAMP,Math.min(H*.5,hh*8+H*.02),Math.max(1.2,Math.min(4,2.4*sc*Math.min(1,500/s0[2]))),.75)}}
+  for(const p of D._sl.map(p=>({p,f:pr.fw(p)})).filter(o=>o.f>10&&o.f<7000).sort((a,b)=>b.f-a.f)){const s0=pr.P(p.p,0),s4=pr.P(p.p,10);if(s0[0]<-40||s0[0]>W+40)continue;
+   if(night){glow(s4[0],s4[1],NOKLAMP,Math.max(1,Math.min(4,2.6*sc*Math.min(1,400/s0[2]))));{const hh=s0[1]-s4[1];reflCol(s4[0],s0[1]+1,NOKLAMP,Math.min(H*.5,hh*8+H*.02),Math.max(1.2,Math.min(4,2.4*sc*Math.min(1,500/s0[2]))),.75)}}
    else{const w=Math.max(1,pr.F*.25/s0[2]);ctx.fillStyle='#6d7073';ctx.fillRect(s0[0]-w/2,s4[1],w,s0[1]-s4[1]);ctx.fillStyle='#3d4045';ctx.fillRect(s0[0]-w*2,s4[1]-w*1.5,w*4,w*1.5)}}}
+ if(D.banks&&v.km0!=null){const ks=[];for(const r of D.water)for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];if(a[0]!=b[0]||Math.abs(a[1])>=6000&&Math.abs(b[1])>=6000)continue;const y0=Math.min(a[1],b[1]),y1=Math.max(a[1],b[1]);for(let y=Math.ceil(y0/500)*500;y<=y1;y+=500)ks.push([a[0]+Math.sign(a[0])*14,y])}
+  for(const o of ks.map(p=>({p,f:pr.fw(p)})).filter(o=>o.f>10&&o.f<3000).sort((a,b)=>b.f-a.f)){const s0=pr.P(o.p,0),s3=pr.P(o.p,3.2),w=pr.F*2.4/s0[2],km=v.km0+v.kmDir*o.p[1]/1000;if(km<1||km>98)continue;kmBoard(s3[0],s3[1],w,kmTxt(Math.round(km*2)/2),night)}}
  if(D.dalben){for(const d of D.dalben.map(p=>({p,f:pr.fw(p)})).filter(o=>o.f>10).sort((a,b)=>b.f-a.f)){const s=pr.P(d.p,0),t=pr.P(d.p,8),w=Math.max(1.5,pr.F*1.6/s[2]);ctx.fillStyle=night?'#0b0f13':'#4a4038';ctx.fillRect(s[0]-w/2,t[1],w,s[1]-t[1]);if(!night){ctx.fillStyle='#e8e2d6';ctx.fillRect(s[0]-w/2,t[1],w,Math.max(1,(s[1]-t[1])*.12))}}}
  // Schlei: Ufer mit Bewuchs als niedrige Wand (5–11 m), nur echte Uferkanten (nicht die Schnittkanten des Ausschnitts), fern zuerst
  if(D.spars){const cut=p=>p[0]<=-4500||p[0]>=3500||p[1]<=-3800||p[1]>=4200,es=[];for(const r of [...D.water,...(D.isl||[])])for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];if(cut(a)&&cut(b))continue;const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],f=pr.fw(m);if(f<8&&pr.fw(a)<8&&pr.fw(b)<8)continue;if(Math.hypot(m[0]-v.o[0],m[1]-v.o[1])>3000)continue;es.push({a,b,f,h:5+((Math.abs(a[0]*7+a[1]*13))%7)})}
