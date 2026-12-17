@@ -1219,9 +1219,19 @@ function drawMast(night,tt,mx,my,sides,ts){
 
 /* ================= Ablauf ================= */
 const GEN={ves:genVes,mark:genMark,pass:genPass,dec:genDec,vtg:genVtg,fog:genFog,sss:genSss,nok:genNok};
+// Wiederholungen vermeiden: mehrere Kandidaten erzeugen, den mit der geringsten Ähnlichkeit zu den letzten Fragen nehmen
+const QH=[];
+function qKeys(q){const a=[].concat(q.ans).slice().sort().join('|'),id=[q.v&&q.v.k,q.m&&(q.m.nm||q.m.k),q.sign,q.br,q.nsig,q.nsigT,q.rev&&q.rev.id].filter(x=>x!=null).join(',');
+ return {c:q.cat,k:q.cat+'#'+q.prompt+'#'+a,x:q.cat+'#'+q.prompt+'#'+a+'#'+id}}
+function genVaried(c,night){let best=null,bp=1e9;
+ for(let t=0;t<16;t++){const q=GEN[pick(c)](night),k=qKeys(q);let p=0;
+  QH.forEach((h,i)=>{const age=QH.length-i;if(h.x==k.x)p+=age<=40?10:0;if(h.k==k.k)p+=age<=6?6:age<=20?2:0});
+  if(c.length>2&&QH.length>=2&&QH.slice(-2).every(h=>h.c==k.c))p+=1;
+  if(p<bp){best=q;bp=p}if(p==0)break}
+ QH.push(qKeys(best));if(QH.length>60)QH.shift();return best}
 function next(){
  const c=[...cats];if(!c.length)c.push('ves');
- const night=isNight();Q=GEN[pick(c)](night);
+ const night=isNight();Q=genVaried(c,night);
  Q.t0=performance.now();Q.seed=1+Math.floor(Math.random()*2e9);answered=false;sel=new Set();if(Q.C==null)Q.C=Math.floor(rnd(0,360));drawTop(false);
  document.getElementById('sit').textContent=Q.sit;
  document.getElementById('qq').innerHTML=esc(Q.prompt)+(Q.multi?'<small>Alle zutreffenden Antworten ankreuzen</small>':'');
