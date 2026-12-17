@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.8.15
+KVR-Trainer 1.9.0
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.15</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.0</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.8.15 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.0 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -560,7 +560,13 @@ const NIMP_NOT='<p><b>Warum hier nicht „Sichere Durchfahrt nicht behindern“?
 const OWN={sail:'Du: Segelyacht 11 m unter Segel, Maschine aus.',motor:'Du: Motorboot 10 m – ein Maschinenfahrzeug.'};
 function genDec(night){
  const motor=Math.random()<.45,own=motor?OWN.motor:OWN.sail,pr=', Peilung steht, Abstand nimmt ab.';
- const c=pick(motor?['power','power','headon','sailother','privileged','cbd','over']:night?['power','privileged','cbd','over','sailx','sailx','plane']:['power','privileged','cbd','over','sail','sail','sailx','plane']);
+ const c=pick(motor?['power','power','headon','sailother','privileged','cbd','over']:night?['power','privileged','cbd','over','sailx','sailx','plane','last']:['power','privileged','cbd','over','sail','sail','sailx','plane','last']);
+ if(c=='last'){ // Manöver des letzten Augenblicks: du bist Kurshalter und hast dich richtig verhalten, der Frachter weicht nicht aus
+  const g=geom([2,35],b=>n180(b+180+rnd(-35,35)),ph=>Math.abs(ph)<70);if(!g)return genDec(night);
+  const O=['Das Manöver ausführen, das jetzt am besten zur Vermeidung des Zusammenstoßes beiträgt','Mindestens fünf kurze, rasch aufeinanderfolgende Töne geben','Kurs und Geschwindigkeit beibehalten – er ist ausweichpflichtig','Vor seinem Bug auf die andere Seite kreuzen'];
+  return mkDec(night,'power_big',g,`${OWN.sail} Offene See, kein Fahrwasser und kein Verkehrstrennungsgebiet. Ein großer Frachter läuft auf Kollisionskurs entgegen. Du hast als Kurshalter Kurs und Geschwindigkeit beibehalten; er hat nicht reagiert und ist jetzt so nahe, dass sein Ausweichen allein den Zusammenstoß nicht mehr verhindern kann.`,'keep','',
+   'KVR Regeln 17 a–d, 34 d',{extra:{v:{k:'power_big',phi:g.phi,var:0,near:1},opts:shuf(O.slice()),ans:O.slice(0,2),multi:true,prompt:'Was tust du jetzt?',
+    exp:`<p>Das andere Fahrzeug: <b>${T.power_big.n}</b>. Als Segelfahrzeug bist du gegenüber einem Maschinenfahrzeug Kurshalter (Regel 18 a iv) und hast richtig Kurs und Geschwindigkeit beibehalten (Regel 17 a i). Sobald klar wurde, dass er nicht ausweicht, durftest du selbst handeln (Regel 17 a ii). Jetzt, wo sein Manöver allein nicht mehr reicht, <b>musst</b> du das Manöver ausführen, das am besten zur Vermeidung beiträgt (Regel 17 b) – in der Regel kräftig weg von seinem Bug, nicht vor ihm herüber. Zugleich gibst du mindestens fünf kurze, rasch aufeinanderfolgende Töne als Zweifelsignal (Regel 34 d), nachts auf Wunsch ergänzt durch fünf kurze Lichtblitze. Seine Ausweichpflicht bleibt bestehen (Regel 17 d). Das Verbot, für ein Fahrzeug an der eigenen Backbordseite nach Backbord zu drehen (Regel 17 c), gilt nur für Kurshalter, die Maschinenfahrzeuge sind – für dich als Segler nicht, auch wenn es oft so gelernt wird.</p><p class="ref">KVR Regeln 17, 18 a iv, 34 d</p>`}});}
  if(c=='plane'){const g=geom([20,70],b=>b>0?rnd(200,250):rnd(110,160),ph=>Math.abs(ph)<90);if(!g)return genDec(night);
   return mkDec(night,'seaplane',g,`${OWN.sail} Offene See. Ein Wasserflugzeug rollt nach der Landung auf dem Wasser${pr}`,'keep','Ein Wasserflugzeug auf dem Wasser hält sich in der Regel von allen Fahrzeugen gut klar. Besteht – wie hier – Kollisionsgefahr, gelten für es die Ausweichregeln (Regel 18 e Satz 2): Es wird wie ein Maschinenfahrzeug behandelt und weicht dir als Segelfahrzeug aus (Regel 18 a iv). Du bist Kurshalter, beobachtest aber und handelst notfalls selbst (Regel 17 a ii).','KVR Regeln 18 e, 18 a, 17');}
  if(c=='over'){
@@ -1284,11 +1290,38 @@ function drawPlane(X,Y,k,ns){const c1=ns||'#e8e8e4',c2=ns||'#c23b2e',c3=ns||'#3a
  for(const t of [-2.6,2.6]){ln(P(-5,t,.4),P(6,t,.5),k*.7,c3);ln(P(-1.5,t,.5),P(-1,t*.4,2),k*.25,c3);ln(P(2,t,.5),P(1.5,t*.4,2),k*.25,c3)}
  ln(P(-6.5,0,2.9),P(5.5,0,2.3),k*1.4,c1);ln(P(-6.2,0,3),P(-6.6,0,5),k*.9,c2);ln(P(-6.3,-2.2,3.1),P(-6.3,2.2,3.1),k*.4,c1);
  ln(P(0,-7.5,3.4),P(0,7.5,3.4),k*.6,c1);if(!ns){ln(P(1.2,0,3.2),P(3.5,0,3.0),k*.7,'#7fa8c4');ln(P(5.7,-1.2,2.3),P(5.7,1.2,2.3),k*.2,'#555')}}
+// Großer Frachter sehr nah: echte Perspektive (Augenhöhe 2 m), Körper aus Wänden, fern zuerst gezeichnet
+function drawNearShip(night,tt){
+ const v=Q.v,pr=vpProj({o:[0,0],h:0}),d=v.d||150,hd=(180-v.phi)*R,fu=[Math.sin(hd),Math.cos(hd)],fv=[Math.cos(hd),-Math.sin(hd)]; // fu: Bug, fv: Steuerbord
+ const L=190,B=30,fb=night?9:9,W2=(u,w)=>[u*fu[0]+w*fv[0],d+u*fu[1]+w*fv[1]];
+ const sd=(Q.seed||1),rr=i=>{const x=Math.sin((sd+i)*12.9898)*43758.5453;return x-Math.floor(x)};
+ const dk=night?'#06090d':null,C=(c,c2)=>dk||c,face=(a,b,z0,z1,col)=>vpWall(a,b,z0,z1,col,pr);
+ const box=(u0,u1,w0,w1,z0,z1,c1,c2)=>{const P=[W2(u0,w0),W2(u1,w0),W2(u1,w1),W2(u0,w1)],E=P.map((p,i)=>[p,P[(i+1)%4],i]).map(e=>({e,f:pr.fw([(e[0][0]+e[1][0])/2,(e[0][1]+e[1][1])/2])})).sort((a,b)=>b.f-a.f);for(const {e} of E)face(e[0],e[1],z0,z1,C(e[2]%2?c2:c1,0))};
+ // Ladung und Aufbauten (vor dem Rumpf zeichnen; die Bordwand verdeckt deren Fuß)
+ const CC=['#b5342b','#2d5f9a','#3c7d4a','#c98a2a','#7a7f86','#8e3b6b','#1f5b66','#d9d4c7'];
+ const items=[];
+ // Container längs gestaut: 40-Fuß (12,2 × 2,44 m), je Bucht 11 Reihen quer, Stapelhöhe je Reihe verschieden
+ const shade=(c,f)=>{const n=parseInt(c.slice(1),16),q=x=>Math.round(Math.min(255,x*f)).toString(16).padStart(2,'0');return '#'+q(n>>16)+q((n>>8)&255)+q(n&255)};
+ for(let u=-L/2+40,i=0;u<L/2-34;u+=13,i++){const base=1+Math.floor(rr(i)*3);for(let r=0;r<11;r++){const t=Math.max(1,Math.min(4,base+(rr(i*31+r)<.25?1:0)-(rr(i*17+r)<.2?1:0))),w0=-B/2+1.6+r*2.5,cs=[...Array(t)].map((_,k)=>CC[Math.floor(rr(i*97+r*7+k)*CC.length)]);
+  items.push({u:u+6,w:w0+1.2,f:()=>{const P=[W2(u,w0),W2(u+12.2,w0),W2(u+12.2,w0+2.44),W2(u,w0+2.44)],E=P.map((p,j)=>[p,P[(j+1)%4],j]).map(e=>({e,f:pr.fw([(e[0][0]+e[1][0])/2,(e[0][1]+e[1][1])/2])})).sort((a2,b2)=>b2.f-a2.f);
+   for(const {e} of E)for(let k=0;k<t;k++)face(e[0],e[1],fb+k*2.6,fb+(k+1)*2.6-.12,dk||shade(cs[k],e[2]%2?.82:1))}})}}
+ items.push({u:-L/2+20,f:()=>{box(-L/2+8,-L/2+30,-B/2+2,B/2-2,fb,fb+22,'#eceae4','#d6d3cb');if(!night)box(-L/2+28.5,-L/2+30.2,-B/2+2.5,B/2-2.5,fb+17,fb+19.5,'#1d2a33','#1d2a33');box(-L/2+28,-L/2+30,-B/2-2,B/2+2,fb+16,fb+21,'#eceae4','#d6d3cb')}});
+ items.push({u:-L/2+14,f:()=>box(-L/2+12,-L/2+18,-3,3,fb+22,fb+30,'#2b2b2b','#333')});
+ items.push({u:L/2-24,f:()=>box(L/2-27,L/2-24,-.6,.6,fb,fb+16,'#2b2b2b','#2b2b2b')});
+ items.map(o=>({o,f:pr.fw(W2(o.u,o.w||0))})).sort((a,b)=>b.f-a.f).forEach(x=>x.o.f());
+ // Rumpf mit spitzem Bug
+ const hull=[W2(-L/2,-B/2),W2(L/2-28,-B/2),W2(L/2,0),W2(L/2-28,B/2),W2(-L/2,B/2)],es=hull.map((p,i)=>[p,hull[(i+1)%hull.length]]).map(e=>({e,f:pr.fw([(e[0][0]+e[1][0])/2,(e[0][1]+e[1][1])/2])})).sort((a,b)=>b.f-a.f);
+ for(const {e} of es){face(e[0],e[1],1.2,fb,C('#2f3640'));face(e[0],e[1],0,1.2,C('#8a2a22'))}
+ // Lichter (Regel 23): Topplicht vorn niedriger, achtern höher; Seitenlichter an den Brückennocken; Hecklicht
+ if(night){const ph=v.phi,Ls=[];if(Math.abs(ph)<=112.5){Ls.push([L/2-25.5,0,fb+16,'W'],[-L/2+15,0,fb+30.5,'W'])}
+  if(ph>=-3&&ph<=112.5)Ls.push([-L/2+29,B/2+2,fb+18,'G']);if(ph<=3&&ph>=-112.5)Ls.push([-L/2+29,-B/2-2,fb+18,'R']);if(Math.abs(ph)>=112.5)Ls.push([-L/2,0,fb+2,'W']);
+  for(const l of Ls){const p=pr.P(W2(l[0],l[1]),l[2]);if(p[2]<10)continue;const c=COL[l[3]];glow(p[0],p[1],c,Math.max(2.5,W*.0045));refl(p[0],HY()+2,c,H*.45,.5)}}
+}
 function drawVessel(night,tt){
  const v=Q.v,t=T[v.k],L=t.L(v.var),hulls=HULL[t.hull],phi=v.phi*R,day=dayOf(t,v.var);
  const lmin=Math.min(...hulls.map(h=>h.l0)),lmax=Math.max(...hulls.map(h=>h.l1));
  const span=lmax-lmin,hmax=Math.max(t.hull=='plane'?9:18,...L.map(x=>x.h),...day.map(x=>x.h+3));
- const k=Math.min(W*.55/span,H*.36/hmax),cx=W/2-(lmin+lmax)/2*Math.sin(phi)*k,base=HY()+H*.07;
+ const k=Math.min(W*.55/span,H*.36/hmax)*(v.near?2.7:1),cx=W/2-(lmin+lmax)/2*Math.sin(phi)*k,base=HY()+H*(v.near?.3:.07); // near: sehr nah, füllt das Bild
  const X=(l,tt2)=>cx+k*(-tt2*Math.cos(phi)+l*Math.sin(phi)),Y=h=>base-k*h;
  const NS=NSF();
  const heel=!night&&t.hull=='sail'&&v.boom!==0;
@@ -1454,7 +1487,8 @@ function frame(now){
   if(Q.cat=='nok'&&!Q.fog&&Q.kind!='sign'&&!Q.lockv&&!Q.apprv&&!Q.vp){if(!Q.nokv)Q.nokv={d:'canal',o:[30,0],h:0,masts:[],km0:Math.round(rnd(3,96)),kmDir:pick([1,-1])};drawVP(Q.night,tt,Q.nokv)}
   if(Q.rev&&Q.rev.bg)drawRevBg(Q.night);
   if(Q.channel||Q.kind=='channel')drawVP(Q.night,tt);
-  if(Q.kind=='ves'){if(Q.cat=='nok'){ctx.save();ctx.translate(W*.41,HY());ctx.scale(.5,.5);ctx.translate(-W/2,-HY())}drawVessel(Q.night,tt);if(Q.cat=='nok')ctx.restore()}
+  if(Q.kind=='ves'&&Q.v&&Q.v.near)drawNearShip(Q.night,tt);
+  else if(Q.kind=='ves'){if(Q.cat=='nok'){ctx.save();ctx.translate(W*.41,HY());ctx.scale(.5,.5);ctx.translate(-W/2,-HY())}drawVessel(Q.night,tt);if(Q.cat=='nok')ctx.restore()}
   else if(Q.kind=='mark'){if(bino)drawMark(Q.night,tt);else{const d=Q.rev?105/Q.rev.sc:700,F=(W/2)/Math.tan(25*R);drawMark(Q.night,tt,W/2,HY()+F*2/d,Math.max(4,F*5.5/d))}}
   else if(Q.kind=='lead')drawLead(Q.night,tt);
   else if(Q.kind=='range')drawRange(Q.night,tt);
