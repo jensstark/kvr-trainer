@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.10
+KVR-Trainer 1.9.11
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.10</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.11</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.10 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.11 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1334,6 +1334,7 @@ let FOV=(()=>{try{const v=JSON.parse(localStorage.getItem('kvr-trainer-fov'));if
 let _bm=null,bino=(()=>{try{return localStorage.getItem('kvr-trainer-bino')!='0'}catch(e){return true}})();
 function binoSet(v){bino=v;if(typeof drawTop=='function'&&Q)drawTop(answered);try{localStorage.setItem('kvr-trainer-bino',v?'1':'0')}catch(e){}const b=document.getElementById('bino');b.setAttribute('aria-pressed',v);b.querySelector('span').textContent=v?'Fernglas an':'Fernglas aus'}
 // Fernglas auch für Signalkörper von Fahrzeugen am Tage: vergrößert um die Signalkörper herum (Lage aus dem vorigen Bild)
+let VZ=1; // Vergrößerung durch das Fernglas: Linienstärken in Pixeln nicht mitvergrößern
 function vesBino(){return bino&&Q&&Q.kind=='ves'&&!Q.night&&Q._sig&&Q.v&&dayOf(T[Q.v.k],Q.v.var).some(s=>s.s!='none')}
 function binoMask(brgIn){
  if(!_bm||_bm.w!=W||_bm.h!=H){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);
@@ -1444,7 +1445,7 @@ function drawVessel(night,tt){
      const g=ctx.createLinearGradient(xs,base,ex,ey);g.addColorStop(0,'rgba(255,255,255,.3)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;
      ctx.beginPath();ctx.moveTo(xs-wb*cf*.0,base-1);ctx.quadraticCurveTo((xs+ex)/2,base+wd*.1-cf*k*ln*.05,ex,ey-wd*.35);ctx.lineTo(ex,ey+wd*.35);ctx.quadraticCurveTo((xs+ex)/2,base+wd*.5,xs,base+Math.max(2,k*.8));ctx.closePath();ctx.fill();
      for(let i=1;i<12;i++){const f=i/12,px=xs+(ex-xs)*f+Math.sin(i*7.3)*wd*.15,py=base+1+(ey-base-1)*f+Math.cos(i*3.1)*wd*.2*f;ctx.fillStyle=`rgba(255,255,255,${.3*(1-f)})`;ctx.beginPath();ctx.ellipse(px,py,Math.max(1.5,k*ln*.02),Math.max(.8,k*.25),0,0,7);ctx.fill()}
-     ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;for(const sgn of [-1,1]){ctx.beginPath();ctx.moveTo(xs,base+1);ctx.quadraticCurveTo((xs+ex)/2,base+sgn*wd*.6,ex,ey+sgn*wd*.9);ctx.stroke()}}
+     ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1/VZ;for(const sgn of [-1,1]){ctx.beginPath();ctx.moveTo(xs,base+1);ctx.quadraticCurveTo((xs+ex)/2,base+sgn*wd*.6,ex,ey+sgn*wd*.9);ctx.stroke()}}
    }
    ctx.fillStyle=night?NS:v.dark||t.hull=='sub'?'#2b3035':isS?'#f1f1ee':'#33393f';hp();ctx.fill();
    if(!night&&t.hull!='sub'){ctx.save();hp();ctx.clip();if(isS){ctx.fillStyle=v.dark?'#20262b':'#1f4f8a';ctx.fillRect(a,Y(h.fb*.42),z-a,k*h.fb*.14)}else{ctx.fillStyle='#8b2b22';ctx.fillRect(a,Y(h.fb*.25),z-a,k*h.fb*.25+1);ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(a,Y(h.fb*1.4),z-a,k*h.fb*.12)}ctx.restore()}
@@ -1461,21 +1462,21 @@ function drawVessel(night,tt){
      for(const f of boxFaces(fl,fl+fw2*2,fw2,o)){const fa=Math.min(f.a,f.b),fz=Math.max(f.a,f.b);ctx.fillStyle=f.front?'#4a5056':'#3f454b';ctx.fillRect(fa,Y(s[2]+fh),fz-fa+.5,k*fh+1);ctx.fillStyle=f.front?'#b5473a':'#9e3d32';ctx.fillRect(fa,Y(s[2]+fh),fz-fa+.5,k*fh*.3)}}
     if(night&&(t.hull=='big'||t.hull=='small')){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25,fq=[X(fl,fw2+o),X(fl,-fw2+o),X(fl+fw2*2,fw2+o),X(fl+fw2*2,-fw2+o)],fa=Math.min(...fq),fz=Math.max(...fq);ctx.fillStyle=NS;ctx.fillRect(fa,Y(s[2]+fh),fz-fa,k*fh)}}
    if(!night){const way=!['anchor','anchor_small','aground','fish_still','nuc_still','dredge','divers'].includes(v.k),sp=isS?.6:1,sf=Math.sin(phi),cf=Math.cos(phi);
-    ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.ellipse((xs+xb)/2,base+1,Math.abs(xb-xs)/2+wb,Math.max(1.5,k*.5),0,0,7);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.ellipse((xs+xb)/2,base+1,Math.abs(xb-xs)/2+wb,Math.max(1.5/VZ,k*(t.hull=='big'?.5:.25)),0,0,7);ctx.fill();
     if(way){const bxw=xb+Math.sign(xb-xs||1)*(wb*.6+k*ln*.03),bw=Math.max(2.5,k*ln*.04*sp+wb*.5),bh=Math.max(1.2,k*h.fb*.14*sp);
      ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.ellipse(bxw,base,bw,bh,0,Math.PI,2*Math.PI);ctx.fill();
      ctx.fillStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.ellipse(bxw,base+bh*.3,bw*1.5,bh*.4,0,0,7);ctx.fill()}}}
-  ctx.strokeStyle=night?NS:'#222';ctx.lineWidth=1.5;
+  ctx.strokeStyle=night?NS:'#222';ctx.lineWidth=1.5/VZ;
   if(!night&&(t.hull=='tow'||t.hull=='towlong')){const e2=t.hull=='tow'?-48:-220;ctx.beginPath();ctx.moveTo(X(-12,0),Y(2.5));ctx.quadraticCurveTo(X((e2-12)/2,0),Y(-.5),X(e2,0),Y(3));ctx.stroke()}
   if(!night&&['trawl','trawl_big'].includes(v.k)){const l0=v.k=='trawl'?-14:-55;ctx.beginPath();ctx.moveTo(X(l0,0),Y(2));ctx.lineTo(X(l0-40,0),Y(-1));ctx.stroke()}
   if(!night&&['fish_gear','fish','fish_still'].includes(v.k)){const L2=v.k=='fish_gear'?45:18;ctx.beginPath();ctx.moveTo(X(2,3),Y(1));ctx.lineTo(X(2,L2),Y(-.3));ctx.stroke();for(let i=1;i<=4;i++){ctx.fillStyle='#f2c200';ctx.beginPath();ctx.arc(X(2,3+(L2-3)*i/4),Y(-.1),Math.max(2,k*.6),0,7);ctx.fill()}}
   if(heel){const sd=v.boom??1,dx=X(-4.6,sd*2.4)-X(-4.6,0),ang=Math.sign(dx||1)*(v.dark?4:6)*Math.abs(Math.cos(phi))*R,px=X(0,0),py=Y(1);ctx.save();ctx.translate(px,py);ctx.rotate(ang);ctx.translate(-px,-py)}
   if(t.hull=='sail'){const sd=v.boom??1,P=(l,tq,h)=>[X(l,tq),Y(h)];
-   ctx.strokeStyle=night?NS:'#444';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(...P(.5,0,1.2));ctx.lineTo(...P(.5,0,16));ctx.stroke();
-   {ctx.fillStyle=night?NS:v.dark?'#3a4148':'#fbfaf5';ctx.strokeStyle=night?NS:v.dark?'#2b3035':'#9aa';ctx.lineWidth=1;
+   ctx.strokeStyle=night?NS:'#444';ctx.lineWidth=2/VZ;ctx.beginPath();ctx.moveTo(...P(.5,0,1.2));ctx.lineTo(...P(.5,0,16));ctx.stroke();
+   {ctx.fillStyle=night?NS:v.dark?'#3a4148':'#fbfaf5';ctx.strokeStyle=night?NS:v.dark?'#2b3035':'#9aa';ctx.lineWidth=1/VZ;
     [[P(.5,0,15.6),P(.5,0,2.2),P(-4.6,sd*2.4,2.3)],[P(.5,0,13.5),P(5.4,0,1.4),P(1.4,sd*1.3,1.7)]].forEach(([A,B,Cc],si)=>{const m=[(A[0]+Cc[0])/2,(A[1]+Cc[1])/2],cp=[m[0]+(m[0]-B[0])*.22,m[1]+(m[1]-B[1])*.08],fm=[(B[0]+Cc[0])/2,(B[1]+Cc[1])/2+Math.abs(Cc[0]-B[0])*.05];
      ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.quadraticCurveTo(...fm,...Cc);ctx.quadraticCurveTo(...cp,...A);ctx.closePath();ctx.fill();ctx.stroke();
-     if(!night&&!v.dark&&si==0){ctx.strokeStyle='rgba(0,0,0,.14)';for(let i=1;i<4;i++){const f=i/4,p1=[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f],u=1-f,p2=[u*u*A[0]+2*u*f*cp[0]+f*f*Cc[0],u*u*A[1]+2*u*f*cp[1]+f*f*Cc[1]];ctx.beginPath();ctx.moveTo(...p1);ctx.lineTo(...p2);ctx.stroke()}ctx.strokeStyle='#666';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(...B);ctx.lineTo(...Cc);ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle=v.dark?'#2b3035':'#9aa'}})}
+     if(!night&&!v.dark&&si==0){ctx.strokeStyle='rgba(0,0,0,.14)';for(let i=1;i<4;i++){const f=i/4,p1=[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f],u=1-f,p2=[u*u*A[0]+2*u*f*cp[0]+f*f*Cc[0],u*u*A[1]+2*u*f*cp[1]+f*f*Cc[1]];ctx.beginPath();ctx.moveTo(...p1);ctx.lineTo(...p2);ctx.stroke()}ctx.strokeStyle='#666';ctx.lineWidth=1.5/VZ;ctx.beginPath();ctx.moveTo(...B);ctx.lineTo(...Cc);ctx.stroke();ctx.lineWidth=1/VZ;ctx.strokeStyle=v.dark?'#2b3035':'#9aa'}})}
   }
  }
  const ms={};for(const x of [...L,...day]){if(t.hull=='sail'||t.hull=='plane'||x.k=='deck')continue;const key=Math.round(x.l);ms[key]=Math.max(ms[key]||0,x.h+1)}
@@ -1483,14 +1484,14 @@ function drawVessel(night,tt){
  let lp=[];if(night){lp=visible(L,v.phi,tt).map(x=>({x,px:X(x.l,x.t),py:Y(x.h)}));
   lp.sort((a,b)=>b.py-a.py);const gap=r*4;
   for(let i=0;i<lp.length;i++)for(let j=0;j<i;j++){const a=lp[i],b=lp[j];if(a.x.k=='deck'||b.x.k=='deck')continue;if(Math.abs(a.px-b.px)<r*1.3&&a.py<=b.py&&b.py-a.py<gap)a.py=b.py-gap}}
- ctx.strokeStyle=night?NS:'#2a2f35';ctx.lineWidth=Math.max(1.5,k*.5);
+ ctx.strokeStyle=night?NS:'#2a2f35';ctx.lineWidth=Math.max(1.5/VZ,k*(t.hull=='big'?.5:.25));
  for(const l in ms){const h0=hulls.find(h=>l>=h.l0&&l<=h.l1);let yt=Y(ms[l]);const xm=X(+l,0);for(const p of lp)if(Math.abs(p.px-xm)<r*1.3)yt=Math.min(yt,p.py-r);ctx.beginPath();ctx.moveTo(xm,Y(h0?h0.fb:2));ctx.lineTo(xm,yt);ctx.stroke()}
  if(!night){const z=Math.max(1.2,k*.3); // Signalkörper in echter Größe (Durchmesser 0,6 m, KVR Anlage I Nr. 6); zum Erkennen gibt es das Fernglas
   // Signalkörper übereinander: auf dem Schirm deutlicher Abstand (KVR: mind. 1,5 m), sonst verschmelzen Ball und Zylinder
   const EXT={ball:1,cyl:1.4,dia:1.3,coneU:1,coneD:1,hour:1.2},ds2=day.map(s=>({s,x:X(s.l,s.t||0),y:Y(s.h)})).sort((a,b)=>b.y-a.y);
   for(let i=1;i<ds2.length;i++){const a=ds2[i];for(let j=0;j<i;j++){const b=ds2[j];if(Math.abs(a.x-b.x)<z*1.5){const need=((EXT[a.s.s]||1)+(EXT[b.s.s]||1)+.45)*z;if(b.y-a.y<need)a.y=b.y-need}}}
-  for(const d of ds2){const s=d.s;if(Math.abs(s.t||0)>1){ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(s.l,0),d.y-(Y(s.h)-Y(s.h+1.6)));ctx.lineTo(d.x,d.y-(Y(s.h)-Y(s.h+1.6)));ctx.stroke()}
-   else{const top=Math.min(...ds2.filter(e=>Math.abs(e.x-d.x)<z*1.5).map(e=>e.y));const mt=ms[s.l]!=null?Y(ms[s.l]):d.y;if(top<mt-1){ctx.lineWidth=Math.max(1.5,k*.5);ctx.beginPath();ctx.moveTo(d.x,mt);ctx.lineTo(d.x,top-z);ctx.stroke()}}}
+  for(const d of ds2){const s=d.s;if(Math.abs(s.t||0)>1){ctx.lineWidth=2/VZ;ctx.beginPath();ctx.moveTo(X(s.l,0),d.y-(Y(s.h)-Y(s.h+1.6)));ctx.lineTo(d.x,d.y-(Y(s.h)-Y(s.h+1.6)));ctx.stroke()}
+   else{const top=Math.min(...ds2.filter(e=>Math.abs(e.x-d.x)<z*1.5).map(e=>e.y));const mt=ms[s.l]!=null?Y(ms[s.l]):d.y;if(top<mt-1){ctx.lineWidth=Math.max(1.5/VZ,k*(t.hull=='big'?.5:.25));ctx.beginPath();ctx.moveTo(d.x,mt);ctx.lineTo(d.x,top-z);ctx.stroke()}}}
   for(const d of ds2)shape(d.s.s,d.x,d.y,z*(/^flag/.test(d.s.s)?1.7:1));if(ds2.length){const ys=ds2.map(d=>d.y);Q._sig={x:ds2.reduce((a,d)=>a+d.x,0)/ds2.length,y:(Math.min(...ys)+Math.max(...ys))/2,z}}if(heel)ctx.restore();return}
  HZL();for(const p of lp){if(p.x.k=='deck'){glow(p.px,p.py,'#e8dcb0',r*.4);continue}glow(p.px,p.py,COL[p.x.c],r);refl(p.px,base+4,COL[p.x.c],H*.3,.5)}
 }
@@ -1602,7 +1603,7 @@ function frame(now){
   if(Q.rev&&Q.rev.bg)drawRevBg(Q.night);
   if(Q.channel||Q.kind=='channel')drawVP(Q.night,tt);
   if(Q.kind=='ves'&&Q.v&&Q.v.near)drawNearShip(Q.night,tt);
-  else if(Q.kind=='ves'){const vb=vesBino();if(vb){const Z=Math.max(2,Math.min(7,14/Q._sig.z));ctx.save();ctx.translate(W/2,H*.5);ctx.scale(Z,Z);ctx.translate(-Q._sig.x,-Q._sig.y)}else if(Q.cat=='nok'){ctx.save();ctx.translate(W*.41,HY());ctx.scale(.5,.5);ctx.translate(-W/2,-HY())}drawVessel(Q.night,tt);if(vb||Q.cat=='nok')ctx.restore()}
+  else if(Q.kind=='ves'){const vb=vesBino();VZ=1;if(vb){const Z=Math.max(2,Math.min(7,14/Q._sig.z));VZ=Z;ctx.save();ctx.translate(W/2,H*.5);ctx.scale(Z,Z);ctx.translate(-Q._sig.x,-Q._sig.y)}else if(Q.cat=='nok'){ctx.save();ctx.translate(W*.41,HY());ctx.scale(.5,.5);ctx.translate(-W/2,-HY())}drawVessel(Q.night,tt);if(vb||Q.cat=='nok')ctx.restore()}
   else if(Q.kind=='mark'){if(bino)drawMark(Q.night,tt);else{const d=Q.rev?105/Q.rev.sc:700,F=(W/2)/Math.tan(25*R);drawMark(Q.night,tt,W/2,HY()+F*2/d,Math.max(4,F*5.5/d))}}
   else if(Q.kind=='lead')drawLead(Q.night,tt);
   else if(Q.kind=='range')drawRange(Q.night,tt);
