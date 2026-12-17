@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.25
+KVR-Trainer 1.9.26
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.25</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.26</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.25 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.26 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -767,11 +767,23 @@ function genFog(night){
 /* ================= Militärische Warngebiete und Marineübungen ================= */
 // Sperr- und Warngebietverordnung (SperrWarngebV) §§ 2, 3; BfS des WSA Ostsee (z. B. BfS 204/26); Broschüre „Sicherheit auf dem Wasser“ (BMDV/BSH/WSV)
 function genMil(night){
- const c=pick(['hb','hb','leave','info','gef','other','flag']),REF='Sperr- und Warngebietverordnung (SperrWarngebV)';
- if(c=='hb'){const k=pick(['Y','R','YR']),A={Y:'Warngebiet Todendorf: Schießbetrieb – Aufhalten verboten, unverzüglich verlassen',R:'Warngebiet Putlos: Schießbetrieb – Aufhalten verboten, unverzüglich verlassen',YR:'Warngebiete Todendorf und Putlos: Schießbetrieb in beiden – Aufhalten verboten, unverzüglich verlassen'},st=pick(['Heidkate','Hubertsberg','Wessek','Blankeck','Heiligenhafen']);
+ const c=pick(['hb','hb','leave','info','gef','other','flag','sperr','tonne','ru','anker']),REF='Sperr- und Warngebietverordnung (SperrWarngebV)';
+ if(c=='sperr'){const T1='Sperrgebiet: Aufhalten immer verboten. Warngebiet: Aufhalten verboten, solange die Sichtzeichen gezeigt werden',o=shuf([T1,'Beide nur während militärischer Übungen gesperrt','Sperrgebiet: nur Ankern verboten. Warngebiet: alles erlaubt','Beide dürfen Sportboote unter 20 m jederzeit befahren']);
+  return mkQ({cat:'sss',kind:'plain',chart:'none',night,prompt:'Was ist der Unterschied?',sit:'Vor der schleswig-holsteinischen Küste gibt es militärische Sperrgebiete (z. B. Schönhagen, Surendorf, Marienleuchte) und Warngebiete (z. B. Todendorf, Putlos, Aschau).',opts:o,ans:T1,
+   exp:'<p>In den Sperrgebieten ist es verboten, sich mit dem Fahrzeug aufzuhalten – immer. In den Warngebieten gilt das Verbot nur, solange die Sichtzeichen nach § 3 gezeigt werden; dann muss man das Gebiet unverzüglich verlassen. Ausgenommen sind Fahrzeuge des öffentlichen Dienstes bei hoheitlichen Aufgaben und Fahrzeuge der Bundeswehr bzw. der Übung.</p><p class="ref">'+REF+' § 2 Abs. 1, 2, 5</p>'});}
+ if(c=='tonne'){const sp=Math.random()<.5,A=sp?'Grenze eines Sperrgebiets – Aufhalten immer verboten':'Grenze eines Warngebiets – Aufhalten verboten, solange die Sichtzeichen gezeigt werden',o=shuf(['Grenze eines Sperrgebiets – Aufhalten immer verboten','Grenze eines Warngebiets – Aufhalten verboten, solange die Sichtzeichen gezeigt werden','Sondertonne für ein Fischereigebiet – ohne Bedeutung für Sportboote','Ansteuerungstonne – sicheres Wasser rundum']);
+  return mkQ({cat:'sss',kind:'plain',chart:'none',night:false,prompt:'Was bezeichnet diese Tonne?',sit:sp?'Ostsee vor Eckernförde: eine gelbe Tonne mit einem – von oben gesehen – rechtwinkligen roten Kreuz und der Beschriftung „Sperr-G.“.':'Hohwachter Bucht: eine gelbe Tonne mit einem gelben liegenden Kreuz als Toppzeichen und der Beschriftung „Warn-G.“.',opts:o,ans:A,
+   exp:'<p><b>'+A+'.</b> Sperrgebiete sind mit gelben Tonnen mit rotem Kreuz und „Sperr-G.“ bezeichnet, an Land mit gelben Stangen mit breitem rotem Band und gelbem liegendem Kreuz; Warngebiete mit gelben Tonnen bzw. Stangen mit gelbem liegendem Kreuz und „Warn-G.“. Maßgebend für die Grenze sind allein die Koordinaten der Verordnung – die Tonnen sind nur Anhaltspunkt.</p><p class="ref">'+REF+' § 1</p>'});}
+ if(c=='ru'){const T1='Die Flaggen „R“ und „U“ des Internationalen Signalbuchs',o=shuf([T1,'Die Flagge „A“','Den Signalbuchwimpel über „NE 2“','Gar nichts – das Befahren ist ohne Signal erlaubt']);
+  return mkQ({cat:'sss',kind:'plain',chart:'none',night:false,prompt:'Was muss das Fahrzeug dabei zeigen?',sit:'Ein Fahrzeug fährt zur Entmagnetisierung in das Sperrgebiet der magnetischen Messstelle Friedrichsort (Kieler Förde).',opts:o,ans:T1,
+   exp:'<p>Das Sperrgebiet Friedrichsort darf nur zur Entmagnetisierung befahren werden; dabei muss das Fahrzeug die Flaggen „R“ und „U“ des Internationalen Signalbuchs zeigen. Für alle anderen Zwecke ist das Befahren verboten.</p><p class="ref">'+REF+' § 2 Abs. 4</p>'});}
+ if(c=='anker'){const q=multiQ(['Warngebiet der magnetischen Messstelle Möltenort','Warngebiet Aschau','Warngebiet Torpedoschießbahn Eckernförde-Süd','Schutzbereich Marienleuchte (Ausnahmen für Sportfischerei mit nichthakendem Steinanker)'],['Warngebiet Todendorf außerhalb der Schießzeiten','Warngebiet Putlos außerhalb der Schießzeiten','Warngebiet Meldorfer Bucht außerhalb der Schießzeiten'],pick([2,3]),5);
+  return mkQ(Object.assign({cat:'sss',kind:'plain',chart:'none',night,prompt:'Wo ist Ankern, Fischen und Angeln verboten – auch wenn kein Sichtzeichen gezeigt wird?',sit:'Militärische Gebiete an der schleswig-holsteinischen Küste.',
+   exp:'<p>Ankern, Fischen und Angeln sind verboten im Warngebiet der magnetischen Messstelle Möltenort, in den Warngebieten Aschau und Torpedoschießbahn Eckernförde-Süd und im Schutzbereich Marienleuchte (dort Ausnahmen für die Sportfischerei bzw. Stellnetz-, Langleinen- und Reusenfischerei mit nichthakenden Steinankern; Sandsaugen und Steinentnahme verboten). In Todendorf, Putlos und der Meldorfer Bucht gilt nur das Aufenthaltsverbot während der Sichtzeichen.</p><p class="ref">'+REF+' § 2 Abs. 3</p>'},q));}
+ if(c=='hb'){const k=pick(['Y','R','YR']),A={Y:'Warngebiet Todendorf: Schießbetrieb – Aufhalten verboten, unverzüglich verlassen',R:'Warngebiet Putlos: Schießbetrieb – Aufhalten verboten, unverzüglich verlassen',YR:'Warngebiete Todendorf und Putlos: Schießbetrieb in beiden – Aufhalten verboten, unverzüglich verlassen'},st=pick(['Heidkate','Hubertsberg','Wesseck','Blankeck','Heiligenhafen']);
   const o=shuf([A.Y,A.R,A.YR,'Kein Schießbetrieb – das Gebiet ist frei']);
   return mkQ({cat:'sss',kind:'plain',chart:'none',night,prompt:'Was zeigt das Signal an?',sit:`Hohwachter Bucht, ${night?'nachts':'am Tage'}. An der Signalstelle ${st} siehst du ${k=='Y'?'ein gelbes Blitzfeuer':k=='R'?'ein rotes Blitzfeuer':'abwechselnd gelbe und rote Blitze'}.`,opts:o,ans:A[k],
-   exp:`<p><b>${A[k]}.</b> Die Signalstellen Heidkate, Hubertsberg, Neuland (nur am Tage), Wessek, Blankeck und Heiligenhafen sowie die Sicherungsfahrzeuge zeigen Tag und Nacht: gelbes Blitzfeuer – Todendorf, rotes Blitzfeuer – Putlos, gelb und rot im Wechsel – beide. Solange das Sichtzeichen gezeigt wird, ist das Aufhalten im Warngebiet verboten; wer drin ist, muss es unverzüglich verlassen.</p><p class="ref">${REF} § 2 Abs. 2, § 3 Abs. 3</p>`});}
+   exp:`<p><b>${A[k]}.</b> Die Signalstellen Heidkate, Hubertsberg, Neuland (nur am Tage), Wesseck, Blankeck und Heiligenhafen sowie die Sicherungsfahrzeuge zeigen Tag und Nacht: gelbes Blitzfeuer – Todendorf, rotes Blitzfeuer – Putlos, gelb und rot im Wechsel – beide. Solange das Sichtzeichen gezeigt wird, ist das Aufhalten im Warngebiet verboten; wer drin ist, muss es unverzüglich verlassen.</p><p class="ref">${REF} § 2 Abs. 2, § 3 Abs. 3</p>`});}
  if(c=='leave'){const T1='Das Warngebiet unverzüglich verlassen',o=shuf([T1,'Weiterfahren – auf einer Seeschifffahrtsstraße hat die Schifffahrt Vorrang','Ankern und warten, bis das Signal erlischt','Auf UKW-Kanal 16 die Bundeswehr rufen und dann weiterfahren']);
   return mkQ({cat:'sss',kind:'plain',chart:'none',night,prompt:'Was tust du?',sit:`${OWN.sail} Du segelst durch das Warngebiet Putlos, als an den Signalstellen das rote Blitzfeuer angeht.`,opts:o,ans:T1,
    exp:'<p>Solange das Sichtzeichen gezeigt wird, ist das Aufhalten im Warngebiet verboten; Fahrzeuge im Gebiet müssen es unverzüglich verlassen. Ein Verstoß ist eine Ordnungswidrigkeit. Die Lagemeldung kommt von Todendorf Naval auf UKW-Kanal 11.</p><p class="ref">'+REF+' § 2 Abs. 2, § 5</p>'});}
