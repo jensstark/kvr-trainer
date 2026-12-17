@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.1
+KVR-Trainer 1.9.2
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.1</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.2</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.1 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.2 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -262,6 +262,7 @@ const T={
  zoll:{n:'Zollfahrzeug',sss:1,hull:'small',L:()=>[...SMALL(),RD('G',-4,15),RD('G',-4,13.5),RD('G',-4,12)],day:[{s:'flagG',l:-4,h:13}],dk:'zoll',dn:'Zollfahrzeug',r:'SeeSchStrO Anlage II Nr. 2',d:'Drei grüne Rundumlichter senkrecht übereinander zusätzlich zu den KVR-Lichtern; am Tage eine viereckige grüne Flagge.'},
  sub:{n:'U-Boot der Marine in Überwasserfahrt',hull:'sub',night:1,L:()=>[M(1,8.6),FL('Y',1,9.6,.62),...SD(3,6.4,2),ST(-5,6.4)],r:'KVR Regel 1 c und e; Sondervorschriften für Fahrzeuge der Bundeswehr (Nachrichten für Seefahrer)',d:'Die Lichter eines Maschinenfahrzeugs, aber zusammengedrängt am Turm: ein Topplicht, Hecklicht hinten am Turm. Kann es nicht sicher erkannt werden, zeigt es zusätzlich mindestens 0,9 m über dem Topplicht ein gelbes Rundum-Licht mit 90 bis 105 Blitzen pro Minute. Achtung Verwechslung: Luftkissenfahrzeuge zeigen gelbes Funkellicht mit 120 oder mehr pro Minute.'},
  sub_d:{n:'U-Boot der Marine in Überwasserfahrt',hull:'sub',dayOnly:1,L:()=>[M(1,8.6),...SD(3,6.4,2),ST(-5,6.4)],day:[{s:'none',l:0,h:0}],dk:'sub_d',dn:'U-Boot in Überwasserfahrt',r:'KVR Regel 1 c und e',d:'Am Tage keine besonderen Signalkörper – erkennbar am flachen Rumpf mit Turm.'},
+ wig:{n:'Bodeneffektfahrzeug bei Start, Landung oder oberflächennahem Flug',hull:'plane',night:1,L:()=>[M(1,4.2),FL('R',-2,2.4),...SD(0,3.4,7.5),ST(-6,4.6)],r:'KVR Regel 3 m, 18 f, 23 c, 31',d:'Lichter eines Maschinenfahrzeugs, dazu bei Start, Landung und oberflächennahem Flug ein rotes Rundum-Funkellicht hoher Intensität. In dieser Betriebsart muss es sich von allen Fahrzeugen gut klar halten und darf deren Manöver nicht behindern; fährt es auf dem Wasser, gilt es als Maschinenfahrzeug. Achtung Verwechslung: Luftkissenfahrzeuge zeigen ein gelbes Funkellicht.'},
  seaplane:{n:'Wasserflugzeug auf dem Wasser',hull:'plane',L:()=>[M(1,4.2),...SD(0,3.4,7.5),ST(-6,4.6)],day:[{s:'none',l:0,h:0}],dk:'seaplane',dn:'Wasserflugzeug auf dem Wasser',r:'KVR Regel 18 e, Regel 31',d:'Kann es die vorgeschriebenen Lichter nicht führen, führt es Lichter, die ihnen so nahe wie möglich kommen: Topplicht, Seitenlichter an den Flügelspitzen, Hecklicht. Es muss sich in der Regel von allen Fahrzeugen gut klar halten und darf deren Manöver nicht behindern; besteht Kollisionsgefahr, gelten die Ausweichregeln.'},
  ferry_free:{n:'Freifahrende Fähre in Fahrt (NOK, Trave, Warnow)',sss:1,night:1,hull:'ferry',L:()=>[M(4,10),...SD(0,7,4.5),ST(-16,4),ISO('iso',0,12),ISO('isoSF',15,4,4.5),ISO('isoSA',-15,4,4.5),ISO('isoPF',15,4,-4.5),ISO('isoPA',-15,4,-4.5)],r:'SeeSchStrO Anlage II Nr. 5.2',d:'Gelbe Gleichtaktlichter: eines im Topp und je eines vorn und hinten an jeder Seite; die Ecklichter sind nur von außen zu sehen (im Spiel: vordere Ecken von vorn bis etwas achterlicher als querab, hintere von achtern bis etwas vorlicher als querab). Dazu die Lichter nach den KVR.'},
  ferry:{n:'Nicht freifahrende Fähre in Fahrt',sss:1,night:1,hull:'small',L:()=>[...SMALL(),RD('G',-4,14),RD('W',-4,12.5)],r:'SeeSchStrO Anlage II Nr. 5.1',d:'Grün über Weiß rundum zusätzlich zu den KVR-Lichtern.'},
@@ -341,6 +342,11 @@ function vesPool(night){const sss=cats.has('sss');return Object.keys(T).filter(k
 const lab=(k,a)=>T[k].n+(a?' · '+ASP[a].lb:'');
 function genVes(night){
  const pool=vesPool(night);
+ if(Math.random()<.05){ // Fahrzeuge unter Ruder (KVR Regel 25 d ii) – nur als Wissensfrage: ein einzelnes weißes Licht verrät weder Art noch Seite
+  const q=multiQ(['Eine weiße Lampe bereithalten und rechtzeitig zeigen','Seitenlichter und Hecklicht wie ein Segelfahrzeug'],
+   ['Topplicht, Seitenlichter und Hecklicht wie ein Maschinenfahrzeug','Ein gelbes Rundum-Funkellicht','Gar keine – Ruderboote sind befreit','Rot über Grün an einer Stange'],2,5);
+  return mkQ(Object.assign({cat:'ves',kind:'plain',night:true,prompt:'Welche Lichter muss oder darf ein Ruderboot in Fahrt nachts führen?',sit:'Ein Ruderboot ist nach Sonnenuntergang auf See unterwegs.',
+   exp:'<p>Ein Fahrzeug unter Ruder darf die Lichter eines Segelfahrzeugs führen. Andernfalls muss es eine elektrische Lampe oder eine angezündete Laterne mit weißem Licht gebrauchsfertig zur Hand haben und so rechtzeitig zeigen, dass ein Zusammenstoß verhütet wird. Von einem anderen Fahrzeug aus siehst du also oft nur kurz ein einzelnes weißes Licht dicht über dem Wasser. Ein Ruderboot ist in den Ausweichregeln nicht bevorrechtigt – Regel 18 nennt es nicht.</p><p class="ref">KVR Regel 25 d ii, 18</p>'},q));}
  if(!night){
   const k=pick(pool),t=T[k],v=t.vars?Math.floor(Math.random()*t.vars):0,phi=pick([rnd(30,100),rnd(-100,-30),rnd(-30,30)]);
   const keys=[...new Set(pool.map(x=>T[x].dk))].filter(x=>x!=t.dk);
@@ -560,13 +566,17 @@ const NIMP_NOT='<p><b>Warum hier nicht „Sichere Durchfahrt nicht behindern“?
 const OWN={sail:'Du: Segelyacht 11 m unter Segel, Maschine aus.',motor:'Du: Motorboot 10 m – ein Maschinenfahrzeug.'};
 function genDec(night){
  const motor=Math.random()<.45,own=motor?OWN.motor:OWN.sail,pr=', Peilung steht, Abstand nimmt ab.';
- const c=pick(motor?['power','power','headon','sailother','privileged','cbd','over']:night?['power','privileged','cbd','over','sailx','sailx','plane','last']:['power','privileged','cbd','over','sail','sail','sailx','plane','last']);
+ const c=pick(motor?['power','power','headon','sailother','privileged','cbd','over']:night?['power','privileged','cbd','over','sailx','sailx','plane','last','wig','mass']:['power','privileged','cbd','over','sail','sail','sailx','plane','last','mass']);
  if(c=='last'){ // Manöver des letzten Augenblicks: du bist Kurshalter und hast dich richtig verhalten, der Frachter weicht nicht aus
   const g=geom([2,35],b=>n180(b+180+rnd(-35,35)),ph=>Math.abs(ph)<70);if(!g)return genDec(night);
   const O=['Das Manöver ausführen, das jetzt am besten zur Vermeidung des Zusammenstoßes beiträgt','Mindestens fünf kurze, rasch aufeinanderfolgende Töne geben','Kurs und Geschwindigkeit beibehalten – er ist ausweichpflichtig','Vor seinem Bug auf die andere Seite kreuzen'];
   return mkDec(night,'power_big',g,`${OWN.sail} Offene See, kein Fahrwasser und kein Verkehrstrennungsgebiet. Ein großer Frachter läuft auf Kollisionskurs entgegen. Du hast als Kurshalter Kurs und Geschwindigkeit beibehalten; er hat nicht reagiert und ist jetzt so nahe, dass sein Ausweichen allein den Zusammenstoß nicht mehr verhindern kann.`,'keep','',
    'KVR Regeln 17 a–d, 34 d',{extra:{v:{k:'power_big',phi:g.phi,var:0,near:1},opts:shuf(O.slice()),ans:O.slice(0,2),multi:true,prompt:'Was tust du jetzt?',
     exp:`<p>Das andere Fahrzeug: <b>${T.power_big.n}</b>. Als Segelfahrzeug bist du gegenüber einem Maschinenfahrzeug Kurshalter (Regel 18 a iv) und hast richtig Kurs und Geschwindigkeit beibehalten (Regel 17 a i). Sobald klar wurde, dass er nicht ausweicht, durftest du selbst handeln (Regel 17 a ii). Jetzt, wo sein Manöver allein nicht mehr reicht, <b>musst</b> du das Manöver ausführen, das am besten zur Vermeidung beiträgt (Regel 17 b) – in der Regel kräftig weg von seinem Bug, nicht vor ihm herüber. Zugleich gibst du mindestens fünf kurze, rasch aufeinanderfolgende Töne als Zweifelsignal (Regel 34 d), nachts auf Wunsch ergänzt durch fünf kurze Lichtblitze. Seine Ausweichpflicht bleibt bestehen (Regel 17 d). Das Verbot, für ein Fahrzeug an der eigenen Backbordseite nach Backbord zu drehen (Regel 17 c), gilt nur für Kurshalter, die Maschinenfahrzeuge sind – für dich als Segler nicht, auch wenn es oft so gelernt wird.</p><p class="ref">KVR Regeln 17, 18 a iv, 34 d</p>`}});}
+ if(c=='wig'){const g=geom([10,60],b=>n180(b+180+rnd(-40,40)),ph=>Math.abs(ph)<80);if(!g)return genDec(night);
+  return mkDec(night,'wig',g,`${OWN.sail} Offene See, nachts. Ein Fahrzeug mit diesen Lichtern kommt schnell näher${pr}`,'keep','Das rote Rundum-Funkellicht zusätzlich zu den Lichtern eines Maschinenfahrzeugs zeigt ein Bodeneffektfahrzeug bei Start, Landung oder oberflächennahem Flug (Regel 23 c). In dieser Betriebsart muss es sich von allen Fahrzeugen gut klar halten und darf deren Manöver nicht behindern (Regel 18 f i). Du behältst Kurs und Geschwindigkeit bei, beobachtest und handelst notfalls selbst (Regel 17 a ii, b). Fährt es auf dem Wasser, gilt es als Maschinenfahrzeug (Regel 18 f ii) und führt das rote Funkellicht nicht mehr.','KVR Regeln 3 m, 17, 18 f, 23 c');}
+ if(c=='mass'){const g=geom([20,70],b=>b>0?rnd(200,250):rnd(110,160),ph=>Math.abs(ph)<90);if(!g)return genDec(night);
+  return mkDec(night,'power_big',g,`${OWN.sail} Offene See. Über UKW wurde angekündigt, dass in diesem Seegebiet ein ferngesteuertes Frachtschiff ohne Besatzung an Bord im Versuchsbetrieb fährt. Ein Frachter kreuzt deinen Kurs${pr}`,'keep','Auch ein ferngesteuertes oder autonomes Frachtschiff (MASS – Maritime Autonomous Surface Ship) ist ein Fahrzeug im Sinne der KVR; sie gelten für alle Fahrzeuge (Regel 1 a). Besondere Lichter, Signalkörper oder Ausweichregeln für solche Schiffe enthalten die KVR nicht, du erkennst es also nicht an seinen Lichtern. Der MASS-Code der IMO (seit 1. Juli 2026, nicht verbindlich, nur für Frachtschiffe) ist ein Sicherheitscode für Bau und Betrieb, kein Teil der KVR. Hier gilt also das Übliche: Es ist ein Maschinenfahrzeug und weicht dir als Segelfahrzeug aus (Regel 18 a iv); du bist Kurshalter, beobachtest und handelst notfalls selbst (Regel 17 a ii, b).','KVR Regeln 1 a, 17, 18 a; IMO-Entschließung MSC.595(111)');}
  if(c=='plane'){const g=geom([20,70],b=>b>0?rnd(200,250):rnd(110,160),ph=>Math.abs(ph)<90);if(!g)return genDec(night);
   return mkDec(night,'seaplane',g,`${OWN.sail} Offene See. Ein Wasserflugzeug rollt nach der Landung auf dem Wasser${pr}`,'keep','Ein Wasserflugzeug auf dem Wasser hält sich in der Regel von allen Fahrzeugen gut klar. Besteht – wie hier – Kollisionsgefahr, gelten für es die Ausweichregeln (Regel 18 e Satz 2): Es wird wie ein Maschinenfahrzeug behandelt und weicht dir als Segelfahrzeug aus (Regel 18 a iv). Du bist Kurshalter, beobachtest aber und handelst notfalls selbst (Regel 17 a ii).','KVR Regeln 18 e, 18 a, 17');}
  if(c=='over'){
@@ -814,7 +824,7 @@ const NOK_F=['Nachts darfst du fahren, wenn Lichterführung und Radarreflektor v
 const NSAIL_T=['Borgstedter See außerhalb des Fahrwassers','Audorfer See außerhalb des Fahrwassers','Obereidersee außerhalb des Fahrwassers','Schleusenvorhafen Kiel-Holtenau vor den Alten Schleusen'];
 const NSAIL_F=['Fahrwasser des Audorfer Sees','In den Weichengebieten','Auf den geraden Kanalstrecken bei achterlichem Wind','Schleusenvorhafen Brunsbüttel','Zufahrt Brunsbüttel bei auflaufendem Wasser'];
 function genNok(night){
- const c=pick(['a20','a21','a22i','a22o','a22l','ves','meet','meet','sport','sport','sail','fog','achtung','snd','sign','ground']);
+ const c=pick(['a20','a21','a22i','a22o','a22l','ves','meet','meet','sport','sport','sail','fog','achtung','snd','sign','ground','tfz','tfz']);
  const nokC=w=>Math.round((w?240:60)+rnd(-20,20)+360)%360,mkN=o=>mkQ(Object.assign({cat:'nok',chart:'nok',night,C:o.nok=='mouth'?Math.round(rnd(40,55)):o.nok=='lock'?Math.round(rnd(98,108)):nokC(Math.random()<.5)},o));
  if(c=='a20'){const it=pick(NSIG.A20);
   const sit='Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine. Du willst in die Zufahrt zur Schleuse Brunsbüttel einlaufen. Signal am Signalmast der Zufahrt:';
@@ -858,6 +868,48 @@ function genNok(night){
   const o=['Ja – ich muss ihm ausweichen','Nein – keine besondere Ausweichpflicht nach § 24 Abs. 4'];
   return mkN({kind:'ves',v:{k,phi:rnd(-5,-.5),var:0},prompt:'Musst du diesem Fahrzeug nach § 24 Abs. 4 ausweichen?',sit:`Du: Sportboot unter Maschine auf dem NOK, außerhalb eines Weichengebietes. ${night?'Nachts':'Am Tage'} kommt dir dieses Fahrzeug entgegen.`,opts:o,ans:o[yes?0:1],
    exp:`<p><b>${t.n}.</b> ${t.d} Außerhalb der Weichengebiete ist einem Fahrzeug der Verkehrsgruppen 4 bis 6 auszuweichen. ${yes?'Hier trifft das zu.':'Dieses Fahrzeug gehört zu den Gruppen 1 bis 3 – es gelten die allgemeinen Regeln, also rechts halten.'}</p><p class="ref">SeeSchStrO § 24 Abs. 4, Anlage II Nr. 12 und 13</p>`});}
+ if(c=='tfz'){
+  // Tagfahrzeiten NOK (MEZ) nach GDWS-Bekanntmachung zur SeeSchStrO Nr. 28 / Merkblatt für Sportbootfahrende; während MESZ jeweils +1 h
+  const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+  const MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  // [Monat, von, bis, Beginn MEZ, Ende MEZ, Sommerzeit] – nur Halbmonate mit eindeutiger Zeitzone (Umstellung Ende März/Ende Oktober ausgelassen)
+  const TB=[[1,1,15,450,1020,0],[1,16,31,450,1050,0],[2,1,15,420,1080,0],[2,16,28,390,1110,0],[3,1,15,330,1140,0],
+   [4,1,15,270,1200,1],[4,16,30,240,1230,1],[5,1,15,210,1260,1],[5,16,31,180,1290,1],[6,1,30,150,1320,1],[7,1,15,150,1320,1],[7,16,31,180,1290,1],
+   [8,1,15,210,1260,1],[8,16,31,240,1230,1],[9,1,15,270,1200,1],[9,16,30,300,1170,1],[10,1,15,330,1140,1],[11,1,15,390,1050,0],[11,16,30,420,1020,0],[12,1,31,450,1020,0]];
+  const dt=()=>{const r=pick(TB),d=Math.floor(rnd(r[1],r[2]+1));return {r,d,txt:`${d}. ${MN[r[0]-1]}`,row:`${String(r[1]).padStart(2,'0')}.${String(r[0]).padStart(2,'0')}.–${String(r[2]).padStart(2,'0')}.${String(r[0]).padStart(2,'0')}.: ${hm(r[3])}–${hm(r[4])} Uhr`,beg:r[3]+60*r[5],end:r[4]+60*r[5],s:r[5]}};
+  const REF='<p class="ref">SeeSchStrO § 51 Abs. 1 und 3, § 50 Abs. 2; Bekanntmachung der GDWS zur SeeSchStrO Nr. 28 (Tagfahrzeiten)</p>';
+  const v=pick(['end','end','dark','dark','calc','calc','calc','late']);
+  if(v=='end'){const D=dt(),ask=Math.random()<.7?'end':'beg',a=ask=='end'?D.end:D.beg,raw=ask=='end'?D.r[4]:D.r[3];
+   const cand=[a,D.s?raw:raw+60,a-30,a+30,a-60].filter((x,i,A)=>A.indexOf(x)==i).slice(0,4),o=shuf(cand.map(x=>hm(x)+' Uhr'));
+   const sit=`Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine, ohne Lotsen. Heute ist der ${D.txt}. Im Merkblatt steht die Tagfahrzeit (MEZ) ${D.row}`;
+   return mkN({kind:'plain',prompt:ask=='end'?'Wann endet heute nach deiner Bordzeit die Tagfahrzeit?':'Ab wann darfst du heute nach deiner Bordzeit in den Kanal einfahren?',sit,opts:o,ans:hm(a)+' Uhr',
+    exp:`<p><b>${hm(a)} Uhr.</b> Die Tagfahrzeiten sind feste Uhrzeiten je Halbmonat und in MEZ angegeben; ${D.s?'am '+D.txt+' gilt Sommerzeit (MESZ), also jeweils eine Stunde später als in der Tabelle.':'am '+D.txt+' gilt MEZ, die Tabelle gilt also unverändert.'} Sie richten sich nicht nach Sonnenauf- und -untergang: Am Anfang und am Ende der Tagfahrzeit ist es oft schon bzw. noch dunkel.</p>${REF}`});}
+  if(v=='dark'){const D=dt(),left=pick([10,15,20]),now=D.end-left; // Sonnenuntergang Kiel liegt in allen Halbmonaten deutlich vor Tagfahrzeit-Ende minus 20 min
+   const T2=['Seitenlichter, Hecklicht und Topplicht','Du darfst weiterfahren'],
+    F2=['Lichter erst ab Ende der Tagfahrzeit','Dämmerung ist verminderte Sicht – du musst hinter die Dalben','Dreifarbenlaterne statt der übrigen Lichter','Anmeldung bei der Verkehrszentrale'];
+   const q=multiQ(T2,F2,2,5);
+   return mkN(Object.assign({kind:'plain',night:true,prompt:'Was gilt jetzt für dich?',sit:`Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine, Segel geborgen, mitten im Nord-Ostsee-Kanal. ${D.txt}, ${hm(now)} Uhr Bordzeit. Die Sonne ist untergegangen, es wird dunkel; die Sicht ist gut. Die Tagfahrzeit läuft noch ${left} Minuten, deine Liegestelle erreichst du rechtzeitig.`,
+    exp:`<p>Solange die Tagfahrzeit läuft und die Sicht gut ist, darfst du fahren – auch in der Dämmerung oder bei Dunkelheit. Die Tagfahrzeiten sind feste Uhrzeiten und reichen an beiden Enden über die bürgerliche Dämmerung hinaus. Verminderte Sicht meint Nebel, Schneefall, starken Regen u. Ä., nicht die Dunkelheit; § 51 Abs. 4 (Festmachen hinter den Dalben) greift deshalb nicht. Von Sonnenuntergang bis Sonnenaufgang sind die Lichter zu führen – unabhängig von der Tagfahrzeit. Unter Maschine bist du Maschinenfahrzeug: Topplicht, Seitenlichter, Hecklicht; die Dreifarbenlaterne ist nur unter Segeln allein zulässig. Sportfahrzeuge sind von der An- und Abmeldung ausgenommen.</p><p class="ref">KVR Regel 3 l, 20 b, 23 a, 25 b; SeeSchStrO § 8 Abs. 1, § 51 Abs. 1 und 4</p>`},q));}
+  if(v=='calc'){
+   const LS=[[66,'Obereidersee (Einfahrt bei km 66)'],[67.5,'Borgstedter See (Einfahrt bei km 67,5)'],[85.4,'Flemhuder See (Einfahrt bei km 85,4)']]; // Kiel-Holtenau bewusst nicht: deren Aufsuchen ist nach § 51 Abs. 1 Satz 2 auch nach der Tagfahrzeit erlaubt
+   for(let tries=0;tries<200;tries++){const D=dt(),L=pick(LS),sp=pick([8,9,10,11,12]),dist=Math.round(rnd(15,Math.min(60,L[0]-2))),km0=Math.round((L[0]-dist)*10)/10,dur=dist/sp*60;
+    const arr0=D.end-dur+rnd(-90,90),now=Math.round(arr0/5)*5,arr=now+dur,diff=arr-D.end;
+    if(Math.abs(diff)<20||now<D.beg+60)continue;
+    // Falle Sommerzeit: mit Tabellenzeit (MEZ) gerechnet ergäbe sich das Gegenteil? Bevorzugt solche Fälle bei MESZ
+    const trap=D.s&&((arr<=D.end)!=(arr<=D.r[4]));if(D.s&&!trap&&Math.random()<.6)continue;
+    const ok=arr<=D.end,o=['Ja','Nein'];
+    const kmT=String(km0).replace('.',',');
+    return mkN({kind:'plain',prompt:'Erreichst du die Liegestelle vor Ablauf der Tagfahrzeit?',sit:`Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine, ostwärts auf dem Nord-Ostsee-Kanal bei km ${kmT}. Heute ist der ${D.txt}, Bordzeit ${hm(now)} Uhr. Du läufst ${sp} km/h über Grund. Ziel: Sportboot-Liegestelle ${L[1]}. Im Merkblatt steht die Tagfahrzeit (MEZ) ${D.row}`,opts:o,ans:o[ok?0:1],
+     exp:`<p><b>${ok?'Ja':'Nein'}.</b> ${String(Math.round(dist*10)/10).replace('.',',')} km bei ${sp} km/h dauern ${Math.floor(Math.round(dur)/60)} h ${Math.round(dur)%60} min – Ankunft gegen ${hm(arr)} Uhr. ${D.s?'Am '+D.txt+' gilt Sommerzeit: Die Tabellenzeiten (MEZ) verschieben sich um eine Stunde, die Tagfahrzeit endet also um '+hm(D.end)+' Uhr.':'Am '+D.txt+' gilt MEZ: Die Tagfahrzeit endet um '+hm(D.end)+' Uhr.'} ${ok?'Du kommst rechtzeitig an.':'Du kommst zu spät an – die Fahrt hätte so geplant werden müssen, dass du vor Ablauf der Tagfahrzeit eine Sportboot-Liegestelle erreichst. Mehr als 12 km/h über Grund sind nicht erlaubt.'}</p>${REF}`});}
+   return genNok(night);}
+  // late: Tagfahrzeit läuft gleich ab, Liegestelle nicht mehr erreichbar
+  {const D=dt(),left=pick([10,15,20]),now=D.end-left,dist=pick([8,10,12,15]);
+   const T2=['Du hast gegen deine Planungspflicht verstoßen','Nach Ablauf der Tagfahrzeit darfst du hier nicht weiterfahren'],
+    F2=['Bis zur nächsten Liegestelle darfst du immer weiterfahren','Mit Lichterführung darfst du weiterfahren','Dunkelheit ist verminderte Sicht – du darfst hinter die Dalben','Bis Sonnenuntergang darfst du weiterfahren'];
+   const q=multiQ(T2,F2,pick([1,2]),5);
+   return mkN(Object.assign({kind:'plain',night:true,prompt:'Was trifft zu?',sit:`Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine, ohne Lotsen, mitten im Nord-Ostsee-Kanal. ${D.txt}, ${hm(now)} Uhr Bordzeit. Die Tagfahrzeit endet in ${left} Minuten; die nächste Sportboot-Liegestelle ist noch ${dist} km entfernt. Die Sicht ist gut.`,
+    exp:`<p>Sportfahrzeuge dürfen den Kanal ohne Lotsen nur während der Tagfahrzeiten benutzen und müssen die Fahrt so einrichten, dass sie vor deren Ablauf eine Sportboot-Liegestelle erreichen – hier ist das schon schiefgegangen. Eine Ausnahme für Verspätete gibt es nicht; die Ausnahmen in § 51 Abs. 1 betreffen nur die Liegestellen im Schleusenvorhafen Kiel-Holtenau und im Binnenhafen Brunsbüttel sowie das angemeldete Ausschleusen zur Elbe. § 51 Abs. 4 erlaubt das Festmachen hinter den Dalben nur bei plötzlich auftretender verminderter Sicht; Dunkelheit ist keine verminderte Sicht. Die Lichterführung ändert an der Tagfahrzeit nichts. In der Praxis: sofort über UKW die zuständige Verkehrszentrale (Kiel Kanal bzw. Brunsbüttel Kanal) rufen und deren Weisung folgen.</p>${REF}`},q));}
+ }
  if(c=='sport'){const q=multiQ(NOK_T,NOK_F,pick([2,3,4]),6);
   return mkN(Object.assign({kind:'plain',prompt:'Was gilt für dich als Sportfahrzeug auf dem NOK?',sit:'Du: Segelyacht 11 m. Du willst von Brunsbüttel nach Kiel durch den Nord-Ostsee-Kanal.',
    exp:'<p>Sportfahrzeuge dürfen Zufahrten und Kanal nur zur Durchfahrt, nur während der Tagfahrzeiten und nicht bei verminderter Sicht benutzen; sie richten die Fahrt so ein, dass sie vor Ablauf der Tagfahrzeit eine Sportboot-Liegestelle erreichen. Segeln ist verboten, maschinengetriebene Sportfahrzeuge dürfen zusätzlich Segel setzen. Ein maschinengetriebenes Sportfahrzeug darf nur ein Sportfahrzeug unter 15 m schleppen, der Verband muss mindestens 9 km/h laufen. Sportfahrzeuge sind von der An- und Abmeldung ausgenommen; Liegen in den Weichen nur mit Genehmigung. Geschwindigkeitstafeln gelten auf dem NOK über Grund.</p><p class="ref">SeeSchStrO §§ 43, 49, 51, Anlage I A.3</p>'},q));}
