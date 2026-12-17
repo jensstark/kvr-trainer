@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.8.13
+KVR-Trainer 1.8.14
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.13</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.14</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -174,7 +174,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.8.13 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.8.14 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -830,7 +830,7 @@ function genNok(night){
   return mkN({kind:'nsig',nsig:NSIG.A22o.find(x=>/frei für alle/.test(x.m)).l,nok:'weiche',vp:'weiche',vpv:{d:'weiche',km0:pick([20,33,40,48,55,64,72,80,89]),kmDir:pick([1,-1]),o:[-(Dw.dalben[0][0]-11),rnd(395,420)],h:19,masts:[[...Dw.mastOut,null]],ships},
    prompt:'Was gilt für dich?',sit:'Du liegst in einem Weichengebiet an der linken Dalbenreihe, weil die rechte Reihe mit mehreren Schiffen belegt war. Signal am Ausfahrtsignalmast:',opts:o,ans:T1,
    exp:'<p><b>Warten.</b> Das unterbrochene grüne Licht gibt zwar die Ausfahrt für alle Fahrzeuge frei. Wer an der linken Dalbenreihe liegt, darf aber erst ablegen, wenn er dadurch weder die durchgehende Schifffahrt noch die Fahrzeuge gefährdet oder behindert, die von der rechten Dalbenreihe ablegen. An die linke Reihe legt man sich ohnehin nur, wenn Verkehrs- oder Wetterverhältnisse es erfordern – wie hier, weil rechts kein Platz war. Grundsätzlich verlassen die Fahrzeuge die Weiche in der Reihenfolge, in der sie eingelaufen sind.</p><p class="ref">SeeSchStrO § 49 Abs. 2–4, Anlage I A.22 b</p>'});}
- if(c=='ves'){const pool=Object.keys(T).filter(k=>(T[k].nok||k=='ferry_free')&&(night?!T[k].dayOnly:!T[k].night));const k=pick(pool),t=T[k],phi=k=='ferry_free'?pick([-1,1])*rnd(65,100):pick([rnd(-4,4),180+rnd(-4,4)]); // im Kanal liegen Fahrzeuge längs; nur Fähren queren
+ if(c=='ves'){const pool=Object.keys(T).filter(k=>(T[k].nok||k=='ferry_free')&&(night?!T[k].dayOnly:!T[k].night));const k=pick(pool),t=T[k],phi=k=='ferry_free'?pick([-1,1])*rnd(65,100):pick([rnd(-4,-.5),180+rnd(-4,4)]); // Gegenkommer läuft an unserer Backbordseite vorbei → wir sehen seine Backbordseite; im Kanal liegen Fahrzeuge längs; nur Fähren queren
   let others;if(night){const s0=sig(t.L(0),phi);others=shuf([...pool.filter(x=>x!=k),'zoll','power_big','nuc','dg'].filter(x=>!T[x].dayOnly&&sig(T[x].L(0),phi)!=s0)).slice(0,3).map(x=>T[x].n)}
   else others=shuf([...pool.filter(x=>x!=k),'dg','zoll','nuc','ram'].filter(x=>T[x].dn!=t.dn&&dayOf(T[x],0).length)).slice(0,3).map(x=>T[x].dn);
   const ans=night?t.n:t.dn;
@@ -838,7 +838,7 @@ function genNok(night){
    exp:`<p><b>${t.n}.</b> ${t.d}</p><p class="ref">${t.r}</p>`});}
  if(c=='meet'){const pool=Object.keys(T).filter(k=>T[k].nok&&(night?!T[k].dayOnly:!T[k].night)),k=pick(pool),t=T[k],yes=['nok_ff4','nok_l4','nok_l56'].includes(k);
   const o=['Ja – ich muss ihm ausweichen','Nein – keine besondere Ausweichpflicht nach § 24 Abs. 4'];
-  return mkN({kind:'ves',v:{k,phi:rnd(-12,12),var:0},prompt:'Musst du diesem Fahrzeug nach § 24 Abs. 4 ausweichen?',sit:`Du: Sportboot unter Maschine auf dem NOK, außerhalb eines Weichengebietes. ${night?'Nachts':'Am Tage'} kommt dir dieses Fahrzeug entgegen.`,opts:o,ans:o[yes?0:1],
+  return mkN({kind:'ves',v:{k,phi:rnd(-5,-.5),var:0},prompt:'Musst du diesem Fahrzeug nach § 24 Abs. 4 ausweichen?',sit:`Du: Sportboot unter Maschine auf dem NOK, außerhalb eines Weichengebietes. ${night?'Nachts':'Am Tage'} kommt dir dieses Fahrzeug entgegen.`,opts:o,ans:o[yes?0:1],
    exp:`<p><b>${t.n}.</b> ${t.d} Außerhalb der Weichengebiete ist einem Fahrzeug der Verkehrsgruppen 4 bis 6 auszuweichen. ${yes?'Hier trifft das zu.':'Dieses Fahrzeug gehört zu den Gruppen 1 bis 3 – es gelten die allgemeinen Regeln, also rechts halten.'}</p><p class="ref">SeeSchStrO § 24 Abs. 4, Anlage II Nr. 12 und 13</p>`});}
  if(c=='sport'){const q=multiQ(NOK_T,NOK_F,pick([2,3,4]),6);
   return mkN(Object.assign({kind:'plain',prompt:'Was gilt für dich als Sportfahrzeug auf dem NOK?',sit:'Du: Segelyacht 11 m. Du willst von Brunsbüttel nach Kiel durch den Nord-Ostsee-Kanal.',
