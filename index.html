@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.5
+KVR-Trainer 1.9.6
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.5</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.6</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.5 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.6 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -850,7 +850,7 @@ const NOK_F=['Nachts darfst du fahren, wenn Lichterführung und Radarreflektor v
 const NSAIL_T=['Borgstedter See außerhalb des Fahrwassers','Audorfer See außerhalb des Fahrwassers','Obereidersee außerhalb des Fahrwassers','Schleusenvorhafen Kiel-Holtenau vor den Alten Schleusen'];
 const NSAIL_F=['Fahrwasser des Audorfer Sees','In den Weichengebieten','Auf den geraden Kanalstrecken bei achterlichem Wind','Schleusenvorhafen Brunsbüttel','Zufahrt Brunsbüttel bei auflaufendem Wasser'];
 function genNok(night){
- const c=pick(['a20','a21','a22i','a22o','a22l','ves','meet','meet','sport','sport','sail','fog','achtung','snd','sign','ground','tfz','tfz']);
+ const c=pick(['a20','a21','a22i','a22o','a22l','ves','meet','meet','sport','sport','sail','fog','achtung','snd','sign','ground','tfz','tfz','merk','merk']);
  const nokC=w=>Math.round((w?240:60)+rnd(-20,20)+360)%360,mkN=o=>mkQ(Object.assign({cat:'nok',chart:'nok',night,C:o.nok=='mouth'?Math.round(rnd(40,55)):o.nok=='lock'?Math.round(rnd(98,108)):nokC(Math.random()<.5)},o));
  if(c=='a20'){const it=pick(NSIG.A20);
   const sit='Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine. Du willst in die Zufahrt zur Schleuse Brunsbüttel einlaufen. Signal am Signalmast der Zufahrt:';
@@ -938,6 +938,17 @@ function genNok(night){
    return mkN(Object.assign({kind:'plain',night:true,prompt:'Was trifft zu?',sit:`Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine, ohne Lotsen, mitten im Nord-Ostsee-Kanal. Du bist zu spät losgefahren. ${D.txt}, ${hm(now)} Uhr. Die Tagfahrzeit endet in ${left} Minuten; die nächste Sportboot-Liegestelle ist noch ${dist} km entfernt. Die Sicht ist gut.`,
     exp:`<p>Sportfahrzeuge dürfen den Kanal ohne Lotsen nur während der Tagfahrzeiten benutzen und müssen die Fahrt so einrichten, dass sie vor deren Ablauf eine Sportboot-Liegestelle erreichen – hier ist das schon schiefgegangen. Eine Ausnahme für Verspätete gibt es nicht; die Ausnahmen in § 51 Abs. 1 betreffen nur die Annahme eines Lotsen, das Aufsuchen der Liegestellen im Schleusenvorhafen Kiel-Holtenau und im Binnenhafen Brunsbüttel sowie das beim Schleusenmeister angemeldete Ausschleusen zur Elbe. § 51 Abs. 4 erlaubt das Festmachen hinter den Dalben nur bei plötzlich auftretender verminderter Sicht; Dunkelheit ist keine verminderte Sicht. Die Lichterführung ändert an der Tagfahrzeit nichts. Einfach anhalten oder festmachen darfst du mitten im Kanal aber auch nicht – deshalb entscheidet die Verkehrszentrale: sofort über UKW den zuständigen Streckenabschnitt rufen – „Kiel-Kanal II“ auf Kanal 2 (Brunsbüttel–Breiholz) bzw. „Kiel-Kanal III“ auf Kanal 3 (Breiholz–Kiel-Holtenau) – und der Weisung folgen. Dieser Praxishinweis steht nicht in § 51.</p>${REF}`},q));}
  }
+ if(c=='merk'){ // Merkblatt für Sportbootfahrende NOK, Stand 04/2026
+  const REFM='<p class="ref">Merkblatt für Sportbootfahrende Nord-Ostsee-Kanal (WSV), Stand 04/2026</p>';
+  if(Math.random()<.5){
+   const P=pick([{w:'im Schleusenbereich Brunsbüttel',a:'Kanal 13 – „Kiel-Kanal I“'},{w:'auf der Strecke bei der Liegestelle Dückerswisch (km 20,7)',a:'Kanal 2 – „Kiel-Kanal II“'},{w:'auf der Strecke bei der Einfahrt zum Flemhuder See (km 85,4)',a:'Kanal 3 – „Kiel-Kanal III“'},{w:'im Schleusenbereich Kiel-Holtenau',a:'Kanal 12 – „Kiel-Kanal IV“'}]);
+   const o=['Kanal 13 – „Kiel-Kanal I“','Kanal 2 – „Kiel-Kanal II“','Kanal 3 – „Kiel-Kanal III“','Kanal 12 – „Kiel-Kanal IV“'];
+   return mkN({kind:'plain',night:false,prompt:'Welchen UKW-Kanal hörst du hier ab?',sit:`Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine, ${P.w}.`,opts:o,ans:P.a,
+    exp:`<p><b>${P.a}.</b> Kanal 13 „Kiel-Kanal I“: Schleusenbereich Brunsbüttel · Kanal 2 „Kiel-Kanal II“: Strecke Brunsbüttel–Breiholz · Kanal 3 „Kiel-Kanal III“: Strecke Breiholz–Kiel-Holtenau · Kanal 12 „Kiel-Kanal IV“: Schleusenbereich Kiel-Holtenau. Die Kanäle sind während der Fahrt abzuhören; auf Funkdisziplin ist zu achten. Den Schleusenmeister erreichst du auch per Telefon.</p>${REFM}`});}
+  const q=multiQ(['Den UKW-Kanal des Abschnitts während der Fahrt abhören','An den Sportboot-Liegestellen höchstens 24 Stunden liegen, in Brunsbüttel höchstens 72','Die Liegestellen nur zum Übernachten und Warten im Zusammenhang mit der Passage nutzen','Mit mehr als 3,1 m Tiefgang einen Lotsen nehmen','Ohne Selbststeueranlage fahren','Nicht an den Böschungen festmachen'],
+   ['Mit Selbststeueranlage fahren, wenn ständig jemand Ausguck hält','An den Liegestellen beliebig lange liegen','An den Dalben in Kiel-Holtenau festmachen','An den Böschungen festmachen, wenn die Tagfahrzeit abläuft','Erst ab 4,5 m Tiefgang einen Lotsen nehmen','UKW nur auf Anruf einschalten'],pick([2,3]),5);
+  return mkN(Object.assign({kind:'plain',night:false,prompt:'Was gilt für dich auf dem NOK?',sit:'Du: Segelyacht 11 m, Tiefgang 1,9 m, Sportfahrzeug, unter Maschine, auf dem Nord-Ostsee-Kanal.',
+   exp:'<p>Laut Merkblatt: Die UKW-Kanäle des jeweiligen Abschnitts sind während der Fahrt abzuhören. Die Liegedauer ist an der Sportboot-Liegestelle Brunsbüttel auf 72 Stunden, an den übrigen auf 24 Stunden beschränkt; die Liegestellen stehen nur für Übernachtung und Wartezeit in Verbindung mit einer NOK-Passage zur Verfügung. Sportfahrzeuge mit mehr als 3,1 m Tiefgang sind grundsätzlich lotsenpflichtig (Mehrrumpfboote bis 12 m Breite und 20 m Länge sind befreit). Selbststeueranlagen sind für Sportboote auf dem NOK nicht erlaubt. Festmachen ist u. a. an den Böschungen und an den Dalben in Kiel-Holtenau verboten. Sportboote über 20 m müssen einen AIS-Transponder betreiben.</p>'+REFM},q));}
  if(c=='sport'){const q=multiQ(NOK_T,NOK_F,pick([2,3,4]),6);
   return mkN(Object.assign({kind:'plain',prompt:'Was gilt für dich als Sportfahrzeug auf dem NOK?',sit:'Du: Segelyacht 11 m. Du willst von Brunsbüttel nach Kiel durch den Nord-Ostsee-Kanal.',
    exp:'<p>Sportfahrzeuge dürfen Zufahrten und Kanal nur zur Durchfahrt, nur während der Tagfahrzeiten und nicht bei verminderter Sicht benutzen; sie richten die Fahrt so ein, dass sie vor Ablauf der Tagfahrzeit eine Sportboot-Liegestelle erreichen. Segeln ist verboten, maschinengetriebene Sportfahrzeuge dürfen zusätzlich Segel setzen. Ein maschinengetriebenes Sportfahrzeug darf nur ein Sportfahrzeug unter 15 m schleppen, der Verband muss mindestens 9 km/h laufen. Sportfahrzeuge unter 15 m sind von der An- und Abmeldung ausgenommen; Liegen in den Weichen nur mit Genehmigung. Geschwindigkeitstafeln gelten auf dem NOK über Grund.</p><p class="ref">SeeSchStrO §§ 43, 49, 51, Anlage I A.3</p>'},q));}
@@ -1322,6 +1333,8 @@ function scene(night,fog){
 let FOV=(()=>{try{const v=JSON.parse(localStorage.getItem('kvr-trainer-fov'));if(v&&typeof v=='object')return {b:v.b!==false,n:v.n!==false}}catch(e){}return {b:true,n:true}})();
 let _bm=null,bino=(()=>{try{return localStorage.getItem('kvr-trainer-bino')!='0'}catch(e){return true}})();
 function binoSet(v){bino=v;if(typeof drawTop=='function'&&Q)drawTop(answered);try{localStorage.setItem('kvr-trainer-bino',v?'1':'0')}catch(e){}const b=document.getElementById('bino');b.setAttribute('aria-pressed',v);b.querySelector('span').textContent=v?'Fernglas an':'Fernglas aus'}
+// Fernglas auch für Signalkörper von Fahrzeugen am Tage: vergrößert um die Signalkörper herum (Lage aus dem vorigen Bild)
+function vesBino(){return bino&&Q&&Q.kind=='ves'&&!Q.night&&Q._sig&&Q.v&&dayOf(T[Q.v.k],Q.v.var).some(s=>s.s!='none')}
 function binoMask(brgIn){
  if(!_bm||_bm.w!=W||_bm.h!=H){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);
   const r=Math.min(H*.56,W*.32),cy=H*.5,xs=[W/2-r*.64,W/2+r*.64];g.globalCompositeOperation='destination-out';
@@ -1465,13 +1478,13 @@ function drawVessel(night,tt){
   for(let i=0;i<lp.length;i++)for(let j=0;j<i;j++){const a=lp[i],b=lp[j];if(a.x.k=='deck'||b.x.k=='deck')continue;if(Math.abs(a.px-b.px)<r*1.3&&a.py<=b.py&&b.py-a.py<gap)a.py=b.py-gap}}
  ctx.strokeStyle=night?NS:'#2a2f35';ctx.lineWidth=Math.max(1.5,k*.5);
  for(const l in ms){const h0=hulls.find(h=>l>=h.l0&&l<=h.l1);let yt=Y(ms[l]);const xm=X(+l,0);for(const p of lp)if(Math.abs(p.px-xm)<r*1.3)yt=Math.min(yt,p.py-r);ctx.beginPath();ctx.moveTo(xm,Y(h0?h0.fb:2));ctx.lineTo(xm,yt);ctx.stroke()}
- if(!night){const z=Math.max(9,Math.min(22,k*(['sail','fish','small','tiny'].includes(t.hull)?1.4:2)));
+ if(!night){const z=Math.max(1.2,k*.3); // Signalkörper in echter Größe (Durchmesser 0,6 m, KVR Anlage I Nr. 6); zum Erkennen gibt es das Fernglas
   // Signalkörper übereinander: auf dem Schirm deutlicher Abstand (KVR: mind. 1,5 m), sonst verschmelzen Ball und Zylinder
   const EXT={ball:1,cyl:1.4,dia:1.3,coneU:1,coneD:1,hour:1.2},ds2=day.map(s=>({s,x:X(s.l,s.t||0),y:Y(s.h)})).sort((a,b)=>b.y-a.y);
   for(let i=1;i<ds2.length;i++){const a=ds2[i];for(let j=0;j<i;j++){const b=ds2[j];if(Math.abs(a.x-b.x)<z*1.5){const need=((EXT[a.s.s]||1)+(EXT[b.s.s]||1)+.45)*z;if(b.y-a.y<need)a.y=b.y-need}}}
   for(const d of ds2){const s=d.s;if(Math.abs(s.t||0)>1){ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(s.l,0),d.y-(Y(s.h)-Y(s.h+1.6)));ctx.lineTo(d.x,d.y-(Y(s.h)-Y(s.h+1.6)));ctx.stroke()}
    else{const top=Math.min(...ds2.filter(e=>Math.abs(e.x-d.x)<z*1.5).map(e=>e.y));const mt=ms[s.l]!=null?Y(ms[s.l]):d.y;if(top<mt-1){ctx.lineWidth=Math.max(1.5,k*.5);ctx.beginPath();ctx.moveTo(d.x,mt);ctx.lineTo(d.x,top-z);ctx.stroke()}}}
-  for(const d of ds2)shape(d.s.s,d.x,d.y,z);if(heel)ctx.restore();return}
+  for(const d of ds2)shape(d.s.s,d.x,d.y,z*(/^flag/.test(d.s.s)?1.7:1));if(ds2.length){const ys=ds2.map(d=>d.y);Q._sig={x:ds2.reduce((a,d)=>a+d.x,0)/ds2.length,y:(Math.min(...ys)+Math.max(...ys))/2,z}}if(heel)ctx.restore();return}
  HZL();for(const p of lp){if(p.x.k=='deck'){glow(p.px,p.py,'#e8dcb0',r*.4);continue}glow(p.px,p.py,COL[p.x.c],r);refl(p.px,base+4,COL[p.x.c],H*.3,.5)}
 }
 const BC={R:'#d42a20',G:'#138a3e',B:'#151515',Y:'#f2c200',W:'#f4f4f0',U:'#1f4fbf'};
@@ -1582,7 +1595,7 @@ function frame(now){
   if(Q.rev&&Q.rev.bg)drawRevBg(Q.night);
   if(Q.channel||Q.kind=='channel')drawVP(Q.night,tt);
   if(Q.kind=='ves'&&Q.v&&Q.v.near)drawNearShip(Q.night,tt);
-  else if(Q.kind=='ves'){if(Q.cat=='nok'){ctx.save();ctx.translate(W*.41,HY());ctx.scale(.5,.5);ctx.translate(-W/2,-HY())}drawVessel(Q.night,tt);if(Q.cat=='nok')ctx.restore()}
+  else if(Q.kind=='ves'){const vb=vesBino();if(vb){const Z=Math.max(2,Math.min(7,14/Q._sig.z));ctx.save();ctx.translate(W/2,H*.5);ctx.scale(Z,Z);ctx.translate(-Q._sig.x,-Q._sig.y)}else if(Q.cat=='nok'){ctx.save();ctx.translate(W*.41,HY());ctx.scale(.5,.5);ctx.translate(-W/2,-HY())}drawVessel(Q.night,tt);if(vb||Q.cat=='nok')ctx.restore()}
   else if(Q.kind=='mark'){if(bino)drawMark(Q.night,tt);else{const d=Q.rev?105/Q.rev.sc:700,F=(W/2)/Math.tan(25*R);drawMark(Q.night,tt,W/2,HY()+F*2/d,Math.max(4,F*5.5/d))}}
   else if(Q.kind=='lead')drawLead(Q.night,tt);
   else if(Q.kind=='range')drawRange(Q.night,tt);
@@ -1593,8 +1606,8 @@ function frame(now){
    else{drawVP(Q.night,tt,Q.nokv);const pr=vpProj(Q.nokv),p0=pr.P(sp,0),pc=pr.P(sp,4);drawSign(Q.night,p0[0],pc[1],Math.max(1.5,pr.F*.8/p0[2]),p0[1],false);Q._bb=null}}
   else if(Q.kind=='sign'){if(bino)drawSign(Q.night,W/2);else{const F=(W/2)/Math.tan(25*R),d=250;drawSign(Q.night,W*.62,HY()-F*2/d,Math.max(1.5,F*.8/d),HY()+F*2/d)}} // bloßes Auge: Tafel 1,6 m in 250 m
   else if(Q.kind=='nsig')drawNsig(Q.night,tt);
-  const bk=Q.kind=='mark'||Q.kind=='sign'||Q.kind=='bridge'||Q.kind=='nsig';
-  if(bk&&bino)binoMask(Q.kind=='mark'?null:Q.kind=='nsig'||nokSign?Q._bb:null);else if(Q.kind!='bridge')bow(Q.night,Q.b,Q.fog);{const bb=document.getElementById('bino'),sh=bk;if(bb.hidden==sh)bb.hidden=!sh}hud()}
+  const bv=Q.kind=='ves'&&!Q.night&&Q.v&&dayOf(T[Q.v.k],Q.v.var).some(s=>s.s!='none'),bk=Q.kind=='mark'||Q.kind=='sign'||Q.kind=='bridge'||Q.kind=='nsig'||bv;
+  if(bk&&bino)binoMask(Q.kind=='ves'?null:Q.kind=='mark'?null:Q.kind=='nsig'||nokSign?Q._bb:null);else if(Q.kind!='bridge')bow(Q.night,Q.b,Q.fog);{const bb=document.getElementById('bino'),sh=bk;if(bb.hidden==sh)bb.hidden=!sh}hud()}
  requestAnimationFrame(frame);
 }
 
