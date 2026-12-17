@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.6
+KVR-Trainer 1.9.7
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.6</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.7</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.6 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.7 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -255,7 +255,7 @@ const T={
  pilot:{n:'Lotsenfahrzeug im Lotsdienst',hull:'small',night:1,L:()=>[RD('W',2,10.5),RD('R',2,8.5),...SD(0,5,3.5),ST(-17,3)],r:'Regel 29',d:'Weiß über Rot rundum am Masttopp, dazu Seitenlichter und Hecklicht, aber kein Topplicht.'},
  anchor:{n:'Ankerlieger, 100 m oder länger',hull:'big',side:0,L:()=>[RD('W',52,13),RD('W',-53,9),...[-40,-20,0,20,40].map(l=>({k:'deck',c:'W',l,t:0,h:8.6}))],day:[{s:'ball',l:40,h:14}],dk:'anchor',dn:'Ankerlieger',r:'Regel 30 a, c',d:'Vorn ein weißes Rundumlicht, achtern ein niedrigeres; ab 100 m Länge zusätzlich die Arbeits- bzw. Decksbeleuchtung (Regel 30 c). Am Tage ein Ball vorn.'},
  anchor_small:{n:'Ankerlieger unter 50 m',hull:'small',side:0,L:()=>[RD('W',12,9)],day:[{s:'ball',l:12,h:9}],dk:'anchor',dn:'Ankerlieger',r:'Regel 30 b',d:'Unter 50 m genügt ein weißes Rundumlicht dort, wo es am besten gesehen wird. Am Tage ein Ball.'},
- aground:{n:'Festgekommenes Fahrzeug',hull:'big',side:0,L:()=>[RD('W',52,13),RD('W',-53,9),RD('R',5,21),RD('R',5,18.5)],day:[{s:'ball',l:5,h:21.5},{s:'ball',l:5,h:18.5},{s:'ball',l:5,h:15.5}],dk:'aground',dn:'Festgekommenes Fahrzeug',r:'Regel 30 d',d:'Ankerlichter plus zwei rote Rundumlichter übereinander. Am Tage drei Bälle übereinander.'},
+ aground:{n:'Grundsitzer (auf Grund gelaufenes Fahrzeug)',hull:'big',side:0,L:()=>[RD('W',52,13),RD('W',-53,9),RD('R',5,21),RD('R',5,18.5)],day:[{s:'ball',l:5,h:21.5},{s:'ball',l:5,h:18.5},{s:'ball',l:5,h:15.5}],dk:'aground',dn:'Grundsitzer (auf Grund gelaufenes Fahrzeug)',r:'Regel 30 d',d:'Ankerlichter plus zwei rote Rundumlichter übereinander. Am Tage drei Bälle übereinander.'},
  mine:{n:'Minenräumfahrzeug',hull:'big',L:()=>[...BIG(),RD('G',25,26),RD('G',25,23.5,5.5),RD('G',25,23.5,-5.5)],day:[{s:'ball',l:25,h:26},{s:'ball',l:25,h:23.5,t:5.5},{s:'ball',l:25,h:23.5,t:-5.5}],dk:'mine',dn:'Minenräumfahrzeug',r:'Regel 27 f',d:'Lichter eines Maschinenfahrzeugs plus drei grüne Rundumlichter: eins am Vormasttopp, je eins an den Rahnocken. Nicht näher als 1000 m herangehen.'},
  hover:{n:'Luftkissenfahrzeug (ohne Verdrängung)',hull:'small',night:1,L:()=>[...SMALL(),FL('Y',-4,12)],r:'Regel 23 b',d:'Lichter eines Maschinenfahrzeugs plus ein gelbes Rundum-Funkellicht.'},
  dg:{n:'Fahrzeug mit bestimmten gefährlichen Gütern',sss:1,hull:'big',L:()=>[...BIG(),RD('R',5,20)],day:[{s:'flagB',l:25,h:25}],dk:'dg',dn:'Fahrzeug mit gefährlichen Gütern',r:'SeeSchStrO Anlage II Nr. 6',d:'Zusätzlich ein rotes Rundumlicht; am Tage die Flagge „B“. Gilt auch vor Anker und festgemacht.'},
@@ -267,7 +267,7 @@ const T={
  seaplane:{n:'Wasserflugzeug auf dem Wasser',hull:'plane',L:()=>[M(1,4.2),...SD(0,3.4,7.5),ST(-6,4.6)],day:[{s:'none',l:0,h:0}],dk:'seaplane',dn:'Wasserflugzeug auf dem Wasser',r:'KVR Regel 18 e, Regel 31',d:'Kann es die vorgeschriebenen Lichter nicht führen, führt es Lichter, die ihnen so nahe wie möglich kommen: Topplicht, Seitenlichter an den Flügelspitzen, Hecklicht. Es muss sich in der Regel von allen Fahrzeugen gut klar halten und darf deren Manöver nicht behindern; besteht Kollisionsgefahr, gelten die Ausweichregeln.'},
  ferry_free:{n:'Freifahrende Fähre in Fahrt (NOK, Trave, Warnow)',sss:1,night:1,hull:'ferry',L:()=>[M(4,10),...SD(0,7,4.5),ST(-16,4),ISO('iso',0,12),ISO('isoSF',15,4,4.5),ISO('isoSA',-15,4,4.5),ISO('isoPF',15,4,-4.5),ISO('isoPA',-15,4,-4.5)],r:'SeeSchStrO Anlage II Nr. 5.2',d:'Gelbe Gleichtaktlichter: eines im Topp und je eines vorn und hinten an jeder Seite; die Ecklichter sind nur von außen zu sehen (im Spiel: vordere Ecken von vorn bis etwas achterlicher als querab, hintere von achtern bis etwas vorlicher als querab). Dazu die Lichter nach den KVR.'},
  ferry:{n:'Nicht freifahrende Fähre in Fahrt',sss:1,night:1,hull:'small',L:()=>[...SMALL(),RD('G',-4,14),RD('W',-4,12.5)],r:'SeeSchStrO Anlage II Nr. 5.1',d:'Grün über Weiß rundum zusätzlich zu den KVR-Lichtern.'},
- police:{n:'Behördenfahrzeug im Einsatz bzw. DGzRS',sss:1,night:1,hull:'small',L:()=>[...SMALL(),FL('B',-4,11.5)],r:'SeeSchStrO Anlage II Nr. 1',d:'Blaues Funkellicht bei polizeilichen Aufgaben (bzw. DGzRS bei Rettungseinsätzen), zusätzlich zu den normalen Lichtern.'}
+ police:{n:'Fahrzeug des öffentlichen Dienstes im Einsatz (auch DGzRS)',sss:1,night:1,hull:'small',L:()=>[...SMALL(),FL('B',-4,11.5)],r:'SeeSchStrO Anlage II Nr. 1',d:'Blaues Funkellicht bei polizeilichen Aufgaben (bzw. DGzRS bei Rettungseinsätzen), zusätzlich zu den normalen Lichtern.'}
 };
 const dayOf=(t,v)=>typeof t.day=='function'?t.day(v):(t.day||[]);
 const ASP={vorn:{lb:'von vorn',r:[-1.5,1.5]},stb:{lb:'Steuerbordseite',r:[35,100]},bb:{lb:'Backbordseite',r:[-100,-35]},ach:{lb:'von achtern',r:[150,210]}};
@@ -299,8 +299,8 @@ const lat=c=>pick([CH.Fl(c,4),CH.Fl2(c,6),CH.Fl3(c,10),CH.Q(c),CH.Oc(c,4),CH.Iso
 const MK={
  port:{n:'Backbord-Lateralzeichen',ch:()=>lat('R'),d:'Rote Stumpftonne, Toppzeichen roter Zylinder, rotes Feuer beliebiger Kennung außer Fl(2+1).',r:'IALA A'},
  stb:{n:'Steuerbord-Lateralzeichen',ch:()=>lat('G'),d:'Grüne Spitztonne, Toppzeichen grüner Kegel Spitze oben, grünes Feuer beliebiger Kennung außer Fl(2+1).',r:'IALA A'},
- prefP:{n:'Abzweigungszeichen, Backbordseite des Hauptfahrwassers',ch:()=>CH.Fl21('R'),d:'Rot mit grünem Band, Toppzeichen roter Zylinder, Feuer Fl(2+1) R. Für das Hauptfahrwasser eine Backbordtonne, für das abzweigende Fahrwasser eine Steuerbordtonne.',r:'IALA A, SeeSchStrO Anlage I B.13'},
- prefS:{n:'Abzweigungszeichen, Steuerbordseite des Hauptfahrwassers',ch:()=>CH.Fl21('G'),d:'Grün mit rotem Band, Toppzeichen grüner Kegel, Feuer Fl(2+1) G. Für das Hauptfahrwasser eine Steuerbordtonne, für das abzweigende Fahrwasser eine Backbordtonne.',r:'IALA A, SeeSchStrO Anlage I B.13'},
+ prefP:{n:'Abzweigungszeichen, Backbordseite des durchgehenden Fahrwassers',ch:()=>CH.Fl21('R'),d:'Rot mit grünem Band, Toppzeichen roter Zylinder, Feuer Fl(2+1) R. Für das durchgehende Fahrwasser eine Backbordtonne, für das abzweigende Fahrwasser eine Steuerbordtonne.',r:'IALA A, SeeSchStrO Anlage I B.13'},
+ prefS:{n:'Abzweigungszeichen, Steuerbordseite des durchgehenden Fahrwassers',ch:()=>CH.Fl21('G'),d:'Grün mit rotem Band, Toppzeichen grüner Kegel, Feuer Fl(2+1) G. Für das durchgehende Fahrwasser eine Steuerbordtonne, für das abzweigende Fahrwasser eine Backbordtonne.',r:'IALA A, SeeSchStrO Anlage I B.13'},
  prickP:{n:'Backbord-Pricke',day:1,d:'Pricke bzw. Stange mit Besen aufwärts – Backbordseite des Fahrwassers (z. B. auf der Schlei).',r:'SeeSchStrO Anlage I B.11'},
  prickS:{n:'Steuerbord-Stangenzeichen',day:1,d:'Stange mit Besen abwärts – Steuerbordseite des Fahrwassers. „Pricke“ heißt in der SeeSchStrO nur das Backbordzeichen.',r:'SeeSchStrO Anlage I B.11'},
  N:{n:'Nord-Kardinalzeichen',ch:()=>pick([CH.Q('W'),CH.VQ('W')]),d:'Schwarz über Gelb, zwei Kegel Spitzen oben. Weißes Funkelfeuer ununterbrochen (Q oder VQ). Kennzeichnung einer allgemeinen Gefahrenstelle, Nordquadrant – sie ist nördlich zu passieren.',r:'IALA A'},
@@ -525,10 +525,10 @@ function genPass(night){
   k=c=='lat'?pick(['port','stb']):c=='prick'?pick(['prickP','prickS']):pick(['prefP','prefS']);
   const portish=['port','prickP','prefP'].includes(k);
   inb=Math.random()<.6;
-  sit=(inb?'Du läufst von See kommend in Betonnungsrichtung ein':'Du läufst aus, also gegen die Betonnungsrichtung')+(c=='pref'?' und willst im Hauptfahrwasser bleiben.':'.');
+  sit=(inb?'Du läufst von See kommend in Betonnungsrichtung ein':'Du läufst aus, also gegen die Betonnungsrichtung')+(c=='pref'?' und willst im durchgehenden Fahrwasser bleiben.':'.');
   ans=portish==inb?'An Backbord lassen':'An Steuerbord lassen';
   opts=['An Backbord lassen','An Steuerbord lassen','An allen Seiten passierbar','Nicht vorbeifahren – vorher deutlich abdrehen'];
-  why=c=='pref'?'Ein Abzweigungszeichen wirkt für das Hauptfahrwasser wie ein normales Lateralzeichen seiner Grundfarbe; das Band in der anderen Farbe gilt für das abzweigende Fahrwasser.':'In Betonnungsrichtung (von See kommend) bleiben Backbordzeichen an Backbord, Steuerbordzeichen an Steuerbord; gegen die Betonnungsrichtung umgekehrt.';
+  why=c=='pref'?'Ein Abzweigungszeichen wirkt für das durchgehende Fahrwasser wie ein normales Lateralzeichen seiner Grundfarbe; das Band in der anderen Farbe gilt für das abzweigende Fahrwasser.':'In Betonnungsrichtung (von See kommend) bleiben Backbordzeichen an Backbord, Steuerbordzeichen an Steuerbord; gegen die Betonnungsrichtung umgekehrt.';
  }else if(c=='card'){
   k=pick(['N','E','S','W']);const dir={N:'nördlich',E:'östlich',S:'südlich',W:'westlich'}[k],cd={N:0,E:90,S:180,W:270}[k];
   // Kurs so wählen, dass die Antwort eindeutig ist: Passierseite querab (50–130°) oder hinter dir (155–205°)
@@ -784,7 +784,7 @@ function genSss(night){
   return mkDec(night,'power_small',g,`${own} Du folgst dem Fahrwasser einer Seeschifffahrtsstraße. Das andere Fahrzeug hat gerade seinen Liegeplatz verlassen und will das Fahrwasser queren. Peilung steht, Abstand nimmt ab.`,'keep',
    'Wer dem Fahrwasserverlauf folgt, hat Vorfahrt vor Fahrzeugen, die das Fahrwasser queren oder ihren Liegeplatz verlassen (§ 25 Abs. 2). Der Wartepflichtige muss rechtzeitig zeigen, dass er wartet (§ 25 Abs. 6); du hältst Kurs und Geschwindigkeit (Regel 17).','SeeSchStrO § 25 Abs. 2 und 6, KVR Regel 17',{cat:'sss',extra:{fair:'own'}});}
  const join=cc=='join',g=geom([25,75],b=>join?(b>0?rnd(200,250):rnd(110,160)):(b>0?rnd(250,290):rnd(70,110)),ph=>Math.abs(ph)<100&&(join?ph>20:Math.abs(165*Math.sin(ph*R)+20)>55));if(!g)return genSss(night);
- return mkDec(night,pick(['power_big','power_small']),g,`${own} ${join?'Du läufst aus einem einmündenden Nebenfahrwasser in das Hauptfahrwasser ein.':'Du willst das Fahrwasser einer Seeschifffahrtsstraße queren.'} Das andere Fahrzeug folgt dem Fahrwasser. Peilung steht, Abstand nimmt ab.`,'yield',
+ return mkDec(night,pick(['power_big','power_small']),g,`${own} ${join?'Du läufst aus einem einmündenden Fahrwasser in das durchgehende Fahrwasser ein.':'Du willst das Fahrwasser einer Seeschifffahrtsstraße queren.'} Das andere Fahrzeug folgt dem Fahrwasser. Peilung steht, Abstand nimmt ab.`,'yield',
   join?'Fahrzeuge im Fahrwasser haben Vorfahrt vor Fahrzeugen, die aus einem einmündenden Fahrwasser einlaufen (§ 25 Abs. 4). Das gilt auch für einen Segler gegenüber einem Maschinenfahrzeug: § 25 geht Regel 18 vor (§ 25 Abs. 1).':
   'Fahrzeuge, die dem Fahrwasserverlauf folgen, haben Vorfahrt vor querenden Fahrzeugen (§ 25 Abs. 2 Nr. 2) – auch vor einem Segler, denn § 25 weicht ausdrücklich von Regel 18 ab (§ 25 Abs. 1). Als Wartepflichtiger zeigst du rechtzeitig, dass du wartest (Abs. 6).',
   join?'SeeSchStrO § 25 Abs. 1 und 4':'SeeSchStrO § 25 Abs. 1, 2 und 6',{cat:'sss',extra:{fair:'other',join}});
@@ -1697,7 +1697,7 @@ function drawTop(rev){
      const R_='#d42a20',G_='#138a3e';
      if(side>0){if(cP)prefMk(...cP,[G_,R_,G_]);if(cS)dot(...cS,G_,5)}else{if(cS)prefMk(...cS,[R_,G_,R_]);if(cP)dot(...cP,R_,5)}
      if(rev){const pm=side>0?cP:cS;if(pm)txt('Fl(2+1) '+(side>0?'G':'R'),pm[0]+10,pm[1]-10,'#8a3d8f')}
-     const lp=P(mx,my,h,-150),lb=P(ox,oy,C,-90);txt('Hauptfahrwasser',lp[0]-rm[0]*side*70,lp[1]-rm[1]*side*70,'#2d6d93','center');txt('Nebenfahrwasser',lb[0]+rc[0]*58,lb[1]+rc[1]*58,'#2d6d93','center')}
+     const lp=P(mx,my,h,-150),lb=P(ox,oy,C,-90);txt('durchgehendes Fahrwasser',lp[0]-rm[0]*side*70,lp[1]-rm[1]*side*70,'#2d6d93','center');txt('einmündendes Fahrwasser',lb[0]+rc[0]*58,lb[1]+rc[1]*58,'#2d6d93','center')}
    }
    if(Q.fair&&!joined){const own=Q.fair=='own',h=own?C:Ht,r0=rt(h),[fx,fy]=(own?[ox,oy]:[tx,ty]).map((v,i)=>v-r0[i]*20);chan(fx,fy,h,96);lateral(fx,fy,h,96,60,120);const r=rt(h),lp=P(fx,fy,h,-140);txt('Fahrwasser',lp[0]+r[0]*58,lp[1]+r[1]*58,'#2d6d93')}
    line([ox,oy],P(ox,oy,C,130),'#b58900',2,[8,6]);
@@ -1738,7 +1738,7 @@ function drawTop(rev){
      dash([eo[0]-fm[0]*700,eo[1]-fm[1]*700],[eo[0]+fm[0]*lo,eo[1]+fm[1]*lo]);dash([eo[0]+fm[0]*hi,eo[1]+fm[1]*hi],[eo[0]+fm[0]*700,eo[1]+fm[1]*700]);dash([ef[0]-fm[0]*700,ef[1]-fm[1]*700],[ef[0]+fm[0]*700,ef[1]+fm[1]*700]);
      mc=Math.abs(lo)>Math.abs(hi)?lo:hi;}
     else chan(cx2,cy2,bd,(2*HW));
-    if(isPref){const sc=P(tx,ty,bd,mc);dot(sc[0],sc[1],s>0?'#d42a20':'#138a3e',4.5);for(const d of [80,180]){const q=P(B0[0],B0[1],hb,d);dot(q[0]-rh[0]*30,q[1]-rh[1]*30,'#d42a20',4.5);dot(q[0]+rh[0]*30,q[1]+rh[1]*30,'#138a3e',4.5)}const lq=P(B0[0],B0[1],hb,140);txt('Nebenfahrwasser',lq[0]-rh[0]*s*52,lq[1]-rh[1]*s*52,'#2d6d93','center','600 12px Barlow')}
+    if(isPref){const sc=P(tx,ty,bd,mc);dot(sc[0],sc[1],s>0?'#d42a20':'#138a3e',4.5);for(const d of [80,180]){const q=P(B0[0],B0[1],hb,d);dot(q[0]-rh[0]*30,q[1]-rh[1]*30,'#d42a20',4.5);dot(q[0]+rh[0]*30,q[1]+rh[1]*30,'#138a3e',4.5)}const lq=P(B0[0],B0[1],hb,140);txt('einmündendes Fahrwasser',lq[0]-rh[0]*s*52,lq[1]-rh[1]*s*52,'#2d6d93','center','600 12px Barlow')}
     const [qx,qy]=[tx+r[0]*s*(2*HW),ty+r[1]*s*(2*HW)];dot(qx,qy,s>0?'#138a3e':'#d42a20',5);
     const a0=P(cx2,cy2,bd,-60);arrowM(...P(cx2,cy2,bd,-25),bd,70);const rr=rt(bd);txt('Betonnung',Math.max(70,Math.min(a0[0]+rr[0]*s*34,S2-80)),a0[1]+rr[1]*s*34,'#8a3d8f','center')}
    if(k=='spec'){g.strokeStyle='#8a3d8f';g.setLineDash([10,5]);g.lineWidth=2;g.beginPath();g.arc(tx,ty,58,0,7);g.stroke();g.setLineDash([]);txt('Sondergebiet',tx,ty-66,'#8a3d8f','center')}
