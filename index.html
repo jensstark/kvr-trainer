@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.23
+KVR-Trainer 1.9.24
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.23</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.24</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.23 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.24 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -763,6 +763,32 @@ function genFog(night){
   exp:'<p>Notsignale nach Anlage IV u. a.: Knallsignale etwa jede Minute, anhaltendes Nebelsignal, rote Sterne, SOS, Mayday, NC, Flagge mit Ball, Flammen, rote Fallschirmrakete oder Handfackel, orange Rauch, Heben und Senken der Arme, DSC-Alarm, EPIRB. Fünf kurze Töne sind ein Zweifelsignal (Regel 34 d), Flagge „A“ heißt Taucher, Lang–kurz–kurz ist ein Nebelsignal.</p><p class="ref">KVR Anlage IV</p>'},q));
 }
 
+/* ================= Militärische Warngebiete und Marineübungen ================= */
+// Sperr- und Warngebietverordnung (SperrWarngebV) §§ 2, 3; BfS des WSA Ostsee (z. B. BfS 204/26); Broschüre „Sicherheit auf dem Wasser“ (BMDV/BSH/WSV)
+function genMil(night){
+ const c=pick(['hb','hb','leave','info','gef','other','flag']),REF='Sperr- und Warngebietverordnung (SperrWarngebV)';
+ if(c=='hb'){const k=pick(['Y','R','YR']),A={Y:'Warngebiet Todendorf: Schießbetrieb – Aufhalten verboten, unverzüglich verlassen',R:'Warngebiet Putlos: Schießbetrieb – Aufhalten verboten, unverzüglich verlassen',YR:'Warngebiete Todendorf und Putlos: Schießbetrieb in beiden – Aufhalten verboten, unverzüglich verlassen'},st=pick(['Heidkate','Hubertsberg','Wessek','Blankeck','Heiligenhafen']);
+  const o=shuf([A.Y,A.R,A.YR,'Kein Schießbetrieb – das Gebiet ist frei']);
+  return mkQ({cat:'sss',kind:'plain',chart:'none',night,prompt:'Was zeigt das Signal an?',sit:`Hohwachter Bucht, ${night?'nachts':'am Tage'}. An der Signalstelle ${st} siehst du ${k=='Y'?'ein gelbes Blitzfeuer':k=='R'?'ein rotes Blitzfeuer':'abwechselnd gelbe und rote Blitze'}.`,opts:o,ans:A[k],
+   exp:`<p><b>${A[k]}.</b> Die Signalstellen Heidkate, Hubertsberg, Neuland (nur am Tage), Wessek, Blankeck und Heiligenhafen sowie die Sicherungsfahrzeuge zeigen Tag und Nacht: gelbes Blitzfeuer – Todendorf, rotes Blitzfeuer – Putlos, gelb und rot im Wechsel – beide. Solange das Sichtzeichen gezeigt wird, ist das Aufhalten im Warngebiet verboten; wer drin ist, muss es unverzüglich verlassen.</p><p class="ref">${REF} § 2 Abs. 2, § 3 Abs. 3</p>`});}
+ if(c=='leave'){const T1='Das Warngebiet unverzüglich verlassen',o=shuf([T1,'Weiterfahren – auf einer Seeschifffahrtsstraße hat die Schifffahrt Vorrang','Ankern und warten, bis das Signal erlischt','Auf UKW-Kanal 16 die Bundeswehr rufen und dann weiterfahren']);
+  return mkQ({cat:'sss',kind:'plain',chart:'none',night,prompt:'Was tust du?',sit:`${OWN.sail} Du segelst durch das Warngebiet Putlos, als an den Signalstellen das rote Blitzfeuer angeht.`,opts:o,ans:T1,
+   exp:'<p>Solange das Sichtzeichen gezeigt wird, ist das Aufhalten im Warngebiet verboten; Fahrzeuge im Gebiet müssen es unverzüglich verlassen. Ein Verstoß ist eine Ordnungswidrigkeit. Die Lagemeldung kommt von Todendorf Naval auf UKW-Kanal 11.</p><p class="ref">'+REF+' § 2 Abs. 2, § 5</p>'});}
+ if(c=='info'){const q=multiQ(['Bekanntmachungen für Seefahrer (BfS) des WSA Ostsee auf ELWIS','Lagemeldung von Todendorf Naval auf UKW-Kanal 11 (Mo–Fr 7:30, 11:00 und 15:30 Uhr)','Signale an den Signalstellen und auf den Sicherungsfahrzeugen'],['Ausschließlich die Seekarte – dort sind die Schießzeiten eingedruckt','Der Wetterbericht des Deutschen Wetterdienstes','Nur ein Aushang im Hafen, ohne den gilt kein Verbot'],pick([2,3]),5);
+  return mkQ(Object.assign({cat:'sss',kind:'plain',chart:'none',night,prompt:'Woher erfährst du, ob in der Hohwachter Bucht geschossen wird?',sit:'Du planst einen Törn von Heiligenhafen nach Kiel durch die Hohwachter Bucht.',
+   exp:'<p>Die Schießzeiten für Todendorf und Putlos stehen vorab in den Bekanntmachungen für Seefahrer des WSA Ostsee auf ELWIS. Todendorf Naval sendet montags bis freitags um 7:30, 11:00 und 15:30 Uhr eine Lagemeldung auf UKW-Kanal 11, angekündigt fünf Minuten vorher auf Kanal 16. Maßgebend sind die Signale an den Signalstellen und auf den Sicherungsfahrzeugen – auch eine Verkürzung der Schießzeit wird so angezeigt.</p><p class="ref">'+REF+' § 3 Abs. 3; BfS des WSA Ostsee (z. B. BfS 204/26)</p>'},q));}
+ if(c=='gef'){const T1='Möglichst meiden; durchfahren nur nach vorheriger Absprache mit der Bundeswehr',o=shuf([T1,'Befahren verboten wie das Warngebiet','Keine Einschränkung – es ist kein Warngebiet','Nur Sportboote unter 20 m dürfen durchfahren']);
+  return mkQ({cat:'sss',kind:'plain',chart:'none',night,prompt:'Was gilt dort während der Schießzeiten?',sit:'Hohwachter Bucht: Außerhalb des betonnten Warngebiets liegt ein Gefahrengebiet, bezeichnet durch die Leuchttonnen H1 bis H3.',opts:o,ans:T1,
+   exp:'<p>Das Gefahrengebiet außerhalb der Warngebiete ist während der Schießzeiten möglichst zu meiden und kann nach vorheriger Absprache mit der Bundeswehr befahren werden. Verboten ist das Aufhalten nur im Warngebiet, solange das Sichtzeichen gezeigt wird.</p><p class="ref">BfS des WSA Ostsee (z. B. BfS 204/26); '+REF+' § 2 Abs. 2</p>'});}
+ if(c=='other'){const S=[['Warngebiet Aschau (Eckernförder Bucht)','ein schwarzer Ball','ein weißes Licht über einem grünen'],['Warngebiet Torpedoschießbahn Eckernförde-Süd','zwei schwarze Kegel mit der Spitze nach unten über einem Ball','zwei weiße Lichter über einem grünen'],['Warngebiet Meldorfer Bucht','drei rote Signalkörper: ein Ball über zwei Kegeln mit der Spitze nach oben','ein rotes Licht über zwei weißen']],i=Math.floor(Math.random()*3),it=S[i];
+  const o=shuf(S.map(x=>x[0]+': Aufhalten verboten, solange das Zeichen gezeigt wird').concat(['Ankerplatz für Sportboote']));
+  return mkQ({cat:'sss',kind:'plain',chart:'none',night,prompt:'Was zeigt das an?',sit:`An einem Signalmast an der schleswig-holsteinischen Küste siehst du ${night?'nachts '+it[2]:'am Tage '+it[1]}.`,opts:o,ans:it[0]+': Aufhalten verboten, solange das Zeichen gezeigt wird',
+   exp:`<p><b>${it[0]}.</b> Am Tage ${it[1]}, nachts ${it[2]}. Solange das Zeichen gezeigt wird, ist das Aufhalten im Warngebiet verboten. Aschau: Ball / Weiß über Grün; Torpedoschießbahn Eckernförde-Süd: Kegel, Kegel (Spitzen unten), Ball / Weiß, Weiß, Grün; Meldorfer Bucht (rote Körper): Ball, Kegel, Kegel (Spitzen oben) / Rot, Weiß, Weiß.</p><p class="ref">${REF} § 2 Abs. 2, § 3 Abs. 1, 2, 4</p>`});}
+ const F=[['NE 2','Sicherungsfahrzeug einer U-Boot-Übung: getauchte U-Boote in der Nähe'],['NE 4','Schießübung der Marine'],['PB','„Halten Sie Abstand von mir; ich bin beim Minenräumen“']],it=pick(F),o=shuf([...F.map(x=>x[1]),'Ich habe Taucher unten']);
+ return mkQ({cat:'sss',kind:'plain',chart:'none',night:false,prompt:'Was bedeutet das?',sit:`Ein Fahrzeug der Deutschen Marine zeigt unter dem Signalbuchwimpel das Flaggensignal „${it[0]}“.`,opts:o,ans:it[1],
+  exp:`<p><b>${it[0]}: ${it[1]}.</b> Sicherungsfahrzeuge von U-Boot-Übungen zeigen „NE 2“, Fahrzeuge bei Schießübungen „NE 4“, Minenräumer zusätzlich zu ihren Lichtern bzw. Bällen „PB“ (nicht näher als 1000 m). Minenjagdboote geben nachts bei Annäherung den Morsebuchstaben „U“ (··—) mit dem Signalscheinwerfer: „Sie begeben sich in Gefahr“. Flagge „A“ heißt Taucher.</p><p class="ref">Broschüre „Sicherheit auf dem Wasser“ (BMDV/BSH/WSV); Internationales Signalbuch</p>`});
+}
+
 /* ================= SeeSchStrO ================= */
 const SIGNS={
  A1:'Überholverbot',A2:'Begegnungsverbot',A3:'Höchstgeschwindigkeit 8 km/h',A4:'Sog und Wellenschlag vermeiden',A8:'Ankerverbot',A9:'Festmacheverbot',A10:'Liegeverbot',A12:'Schallsignal geben (wie auf der Zusatztafel angegeben)',A15:'Ende einer Gebots- oder Verbotsstrecke',B2:'Feste Brücke – empfohlene Durchfahrtsöffnung, in beiden Richtungen befahrbar',B6:'Außergewöhnliche Schifffahrtsbehinderung – besondere Vorsicht'
@@ -776,7 +802,8 @@ const BRIDGE={
  rv:{m:'Anlage für die Schifffahrt gesperrt',l:[['R',0,-.5],['R',0,.5]]}
 };
 function genSss(night){
- let c=pick(['fair','fair','sign','bridge','ves','snd']);if(night&&c=='sign'&&Math.random()<.7)c=pick(['fair','bridge','ves','snd']);
+ let c=pick(['fair','fair','sign','bridge','ves','snd','mil']);if(night&&c=='sign'&&Math.random()<.7)c=pick(['fair','bridge','ves','snd','mil']);
+ if(c=='mil')return genMil(night);
  if(c=='ves'){const pool=vesPool(night).filter(k=>T[k].sss);if(pool.length)return genVesK(night,pool)}
  if(c=='sign'){const keys=night?['B6']:Object.keys(SIGNS),k=pick(keys),o=shuf([SIGNS[k],...shuf(Object.keys(SIGNS).filter(x=>x!=k)).slice(0,3).map(x=>SIGNS[x])]);
   return mkQ({cat:'sss',kind:'sign',chart:'none',night,sign:k,prompt:'Was bedeutet dieses Zeichen?',sit:night?'Nachts am Fahrwasserrand.':k=='B2'?'An einer festen Brücke über einer Seeschifffahrtsstraße.':'Am Fahrwasserrand einer Seeschifffahrtsstraße.',opts:o,ans:SIGNS[k],
