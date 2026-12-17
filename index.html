@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.8.12
+KVR-Trainer 1.8.13
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.12</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.13</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -174,7 +174,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.8.12 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.8.13 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -796,7 +796,7 @@ const NOK_F=['Nachts darfst du fahren, wenn Lichterführung und Radarreflektor v
 const NSAIL_T=['Borgstedter See außerhalb des Fahrwassers','Audorfer See außerhalb des Fahrwassers','Obereidersee außerhalb des Fahrwassers','Schleusenvorhafen Kiel-Holtenau vor den Alten Schleusen'];
 const NSAIL_F=['Fahrwasser des Audorfer Sees','In den Weichengebieten','Auf den geraden Kanalstrecken bei achterlichem Wind','Schleusenvorhafen Brunsbüttel','Zufahrt Brunsbüttel bei auflaufendem Wasser'];
 function genNok(night){
- const c=pick(['a20','a21','a22i','a22o','ves','meet','meet','sport','sport','sail','fog','achtung','snd','sign','ground']);
+ const c=pick(['a20','a21','a22i','a22o','a22l','ves','meet','meet','sport','sport','sail','fog','achtung','snd','sign','ground']);
  const nokC=w=>Math.round((w?240:60)+rnd(-20,20)+360)%360,mkN=o=>mkQ(Object.assign({cat:'nok',chart:'nok',night,C:o.nok=='mouth'?Math.round(rnd(40,55)):o.nok=='lock'?Math.round(rnd(98,108)):nokC(Math.random()<.5)},o));
  if(c=='a20'){const it=pick(NSIG.A20);
   const sit='Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine. Du willst in die Zufahrt zur Schleuse Brunsbüttel einlaufen. Signal am Signalmast der Zufahrt:';
@@ -815,6 +815,21 @@ function genNok(night){
  if(c=='a22o'){const sp=NSIG.A22o.filter(x=>/alle Fahrzeuge|bald|Verkehrsgruppen 1 und 2/.test(x.m)),it=pick(sp),o=shuf([...sp.map(x=>x.m),'Ausfahrverbot nur für Schleppverbände']);
   const Dw=VPD.weiche;return mkN({kind:'nsig',nsig:it.l,nok:'weiche',vp:'weiche',vpv:{d:'weiche',km0:pick([20,33,40,48,55,64,72,80,89]),kmDir:pick([1,-1]),o:[143,rnd(1050,1200)],h:0,masts:[[...Dw.mastOut,null]]},prompt:'Was zeigt das Signal an?',sit:'Du liegst in einem Weichengebiet hinter den Dalben. Signal am Ausfahrtsignalmast:',opts:o,ans:it.m,
    exp:`<p><b>${it.m}.</b> Ausfahrsignale: zwei weiße Gleichtaktlichter übereinander – Verbot für Gruppen 1 und 2 unter 12 km/h; Rot-Weiß-Rot – ab Gruppe 2; ein Rot – ab 3; Rot über Rot – ab 4; Rot-Rot-Weiß – ab 5; Rot-Weiß-Weiß – ab 6; Rot über Weiß – Schleppverbände; drei Rot – alle; ein weißes Gleichtaktlicht – Freigabe kommt bald; unterbrochenes Grün – frei für alle. Die Lichter sind unterbrochen, sofern nicht „Gleichtakt“ dasteht. Die gruppenbezogenen Signale setzen voraus, dass man seine Verkehrsgruppe kennt; Sportfahrzeuge gehören zur Verkehrsgruppe 1. Für dich zählen deshalb „alle verboten“, „bald frei“, „frei“ und auch die zwei weißen Gleichtaktlichter (Ausfahrverbot für Verkehrsgruppen 1 und 2 unter 12 km/h).</p><p class="ref">SeeSchStrO Anlage I A.22 b; „ab 6“ nach WSA-Flyer „Die Lichtsignale in den Weichen“ (10/2021); 12 km/h nach Allgemeinverfügung WSA NOK vom 25.05.2023; Bekanntmachung der GDWS zur SeeSchStrO, Nr. 5 (Verkehrsgruppen)</p>`});}
+ if(c=='a22l'){if(night)return genNok(night);
+  // Rechte Dalbenreihe mit mehreren Schiffen belegt, du liegst links; Ausfahrt frei für alle – § 49 Abs. 4
+  const Dw=VPD.weiche,ships=[],xr=Dw.dalben[0][0]-2;let y=rnd(470,500);
+  const HC=['#7a2a22','#1f2c3a','#2e4a3a','#3a3f46','#1d3f6b'];
+  const CC=['#b5342b','#2d5f9a','#3c7d4a','#c98a2a','#7a7f86','#8e3b6b','#d9d4c7','#1f5b66'],TY=shuf(['cont','bulk','tank','gc','coast','cont','bulk','tank']);let ti=0;
+  while(y<1380){const ty=TY[ti++%TY.length],L=Math.round(ty=='coast'?rnd(80,95):ty=='cont'?rnd(130,160):rnd(100,150)),B=ty=='coast'?13:L>130?22:18;if(y+L>1430)break;
+   const ld=pick([0,.5,1]),big=L>120,fL=ty=='tank'?(big?4:3):ty=='coast'?2.5:(big?6:4.5),fB=ty=='coast'?6:(big?14:10); // Freibord beladen/leer
+   const sh={x:xr-B/2,y0:y,y1:y+L,b:B,fb:fB+(fL-fB)*ld,red:.3+3.2*(1-ld),col:ty=='tank'?pick(['#7a2a22','#2a2f36','#1d3f6b']):pick(HC),sup:rnd(.04,.08),sh:ty=='coast'?9:14,ty,ld,cg:[]};
+   if(ty=='cont'){const tiers=ld?Math.round(1+ld*4):0;for(let yy=sh.y0+L*.2;yy<sh.y1-L*.08;yy+=13.5){const t=Math.max(0,Math.min(tiers,tiers-(Math.random()<.3?1:0)));if(t)sh.cg.push([yy,t,[...Array(t)].map(()=>pick(CC))])}}
+   ships.push(sh);y+=L+rnd(18,35)}
+  const T1='Warten – erst ablegen, wenn du die Schiffe von der rechten Reihe und den Durchgangsverkehr nicht behinderst';
+  const o=shuf([T1,'Sofort ablegen – das unterbrochene grüne Licht gibt die Ausfahrt für alle Fahrzeuge frei','Sofort ablegen und die Schiffe an der rechten Reihe überholen, bevor diese ablegen','Warten, bis das Signal auf zwei weiße Gleichtaktlichter wechselt, dann ablegen']);
+  return mkN({kind:'nsig',nsig:NSIG.A22o.find(x=>/frei für alle/.test(x.m)).l,nok:'weiche',vp:'weiche',vpv:{d:'weiche',km0:pick([20,33,40,48,55,64,72,80,89]),kmDir:pick([1,-1]),o:[-(Dw.dalben[0][0]-11),rnd(395,420)],h:19,masts:[[...Dw.mastOut,null]],ships},
+   prompt:'Was gilt für dich?',sit:'Du liegst in einem Weichengebiet an der linken Dalbenreihe, weil die rechte Reihe mit mehreren Schiffen belegt war. Signal am Ausfahrtsignalmast:',opts:o,ans:T1,
+   exp:'<p><b>Warten.</b> Das unterbrochene grüne Licht gibt zwar die Ausfahrt für alle Fahrzeuge frei. Wer an der linken Dalbenreihe liegt, darf aber erst ablegen, wenn er dadurch weder die durchgehende Schifffahrt noch die Fahrzeuge gefährdet oder behindert, die von der rechten Dalbenreihe ablegen. An die linke Reihe legt man sich ohnehin nur, wenn Verkehrs- oder Wetterverhältnisse es erfordern – wie hier, weil rechts kein Platz war. Grundsätzlich verlassen die Fahrzeuge die Weiche in der Reihenfolge, in der sie eingelaufen sind.</p><p class="ref">SeeSchStrO § 49 Abs. 2–4, Anlage I A.22 b</p>'});}
  if(c=='ves'){const pool=Object.keys(T).filter(k=>(T[k].nok||k=='ferry_free')&&(night?!T[k].dayOnly:!T[k].night));const k=pick(pool),t=T[k],phi=k=='ferry_free'?pick([-1,1])*rnd(65,100):pick([rnd(-4,4),180+rnd(-4,4)]); // im Kanal liegen Fahrzeuge längs; nur Fähren queren
   let others;if(night){const s0=sig(t.L(0),phi);others=shuf([...pool.filter(x=>x!=k),'zoll','power_big','nuc','dg'].filter(x=>!T[x].dayOnly&&sig(T[x].L(0),phi)!=s0)).slice(0,3).map(x=>T[x].n)}
   else others=shuf([...pool.filter(x=>x!=k),'dg','zoll','nuc','ram'].filter(x=>T[x].dn!=t.dn&&dayOf(T[x],0).length)).slice(0,3).map(x=>T[x].dn);
@@ -1055,6 +1070,21 @@ function drawVP(night,tt,vv){
  if(D.banks&&v.km0!=null){const ks=[];for(const r of D.water)for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];if(a[0]!=b[0])continue;const y0=Math.min(a[1],b[1]),y1=Math.max(a[1],b[1]);for(let y=Math.ceil(y0/500)*500;y<=y1;y+=500)ks.push([a[0]+Math.sign(a[0])*20,y])}
   for(const o of ks.map(p=>({p,f:pr.fw(p)})).filter(o=>o.f>10&&o.f<3000).sort((a,b)=>b.f-a.f)){const s0=pr.P(o.p,0),s3=pr.P(o.p,3.2),w=pr.F*2.4/s0[2],km=v.km0+v.kmDir*o.p[1]/1000;if(km<1||km>98)continue;kmBoard(s3[0],s3[1],w,kmTxt(Math.round(km*2)/2),night)}}
  if(D.dalben){for(const d of D.dalben.map(p=>({p,f:pr.fw(p)})).filter(o=>o.f>10).sort((a,b)=>b.f-a.f)){const s=pr.P(d.p,0),t=pr.P(d.p,8),w=Math.max(1.5,pr.F*1.6/s[2]);ctx.fillStyle=night?'#0b0f13':'#4a4038';ctx.fillRect(s[0]-w/2,t[1],w,s[1]-t[1]);if(!night){ctx.fillStyle='#e8e2d6';ctx.fillRect(s[0]-w/2,t[1],w,Math.max(1,(s[1]-t[1])*.12))}}}
+ // Festgemachte Schiffe (nur Tag): Aufbauten zuerst, dann Rumpf – die Bordwand verdeckt den Fuß der Aufbauten
+ if(v.ships&&!night){for(const sh of v.ships.map(q=>({q,f:pr.fw([q.x,(q.y0+q.y1)/2])})).filter(o=>o.f>10).sort((a,b)=>b.f-a.f).map(o=>o.q)){
+   const bx=(x0,x1,y0,y1,z0,z1,c,c2)=>{const P=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],E=P.map((p,i)=>[p,P[(i+1)%4]]).map(e=>({e,f:pr.fw([(e[0][0]+e[1][0])/2,(e[0][1]+e[1][1])/2])})).sort((a,b)=>b.f-a.f);for(const {e} of E)vpWall(e[0],e[1],z0,z1,Math.abs(e[0][1]-e[1][1])<1?c2:c,pr)};
+   const L=sh.y1-sh.y0,ay=sh.y0+L*sh.sup,ay1=ay+Math.max(14,L*.13),b=sh.b/2,fb=sh.fb,ty=sh.ty||'gen';
+   // Ladung und Ausrüstung an Deck, von vorn (fern) nach achtern (nah)
+   if(ty=='cont'){for(const [yy,t,cs] of [...sh.cg].reverse())for(let k=0;k<t;k++)bx(sh.x-b*.92,sh.x+b*.92,yy,yy+12.2,fb+k*2.6,fb+(k+1)*2.6,cs[k],cs[k])}
+   if(ty=='bulk'){for(let yy=sh.y1-L*.12-14;yy>ay1+4;yy-=19)bx(sh.x-b*.6,sh.x+b*.6,yy,yy+14,fb,fb+1.8,'#5d6b4f','#4d5a41')}
+   if(ty=='gc'||ty=='coast'){bx(sh.x-b*.7,sh.x+b*.7,ay1+4,sh.y1-L*.1,fb,fb+(ty=='coast'?1.2:1.6),'#6f6a5e','#5d594e');
+    if(ty=='gc')for(const f of [.35,.6]){const yy=sh.y0+L*f,p=pr.P([sh.x+b*.6,yy],fb),q=pr.P([sh.x+b*.6,yy],fb+20),r=pr.P([sh.x-b*.4,yy+18],fb+14);if(p[2]>8){ctx.strokeStyle='#c9a227';ctx.lineWidth=Math.max(1,pr.F*.9/p[2]);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.lineTo(r[0],r[1]);ctx.stroke()}}}
+   if(ty=='tank'){const p=pr.P([sh.x,ay1+3],fb+1.2),q=pr.P([sh.x,sh.y1-L*.08],fb+1.2);if(p[2]>8&&q[2]>8){ctx.strokeStyle='#9aa0a6';ctx.lineWidth=Math.max(1,pr.F*.8/p[2]);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()}
+    bx(sh.x-b*.5,sh.x+b*.5,sh.y0+L*.5,sh.y0+L*.5+5,fb,fb+2.5,'#9aa0a6','#868c92')}
+   bx(sh.x-b*.4,sh.x+b*.4,ay+3,ay+7,fb,fb+sh.sh+6,'#2b2b2b','#222'); // Schornstein
+   bx(sh.x-b*.85,sh.x+b*.85,ay,ay1,fb,fb+sh.sh,'#eceae4','#d6d3cb'); // Brückenhaus achtern (Bug zeigt nach +y)
+   if(ty=='cont')bx(sh.x-b*.7,sh.x+b*.7,sh.y1-L*.07,sh.y1-2,fb,fb+2.5,sh.col,sh.col); // Back
+   const rd=sh.red==null?.9:sh.red;bx(sh.x-b,sh.x+b,sh.y0,sh.y1,rd,fb,sh.col,sh.col);bx(sh.x-b,sh.x+b,sh.y0,sh.y1,0,rd,'#8a2a22','#7a241d');}}
  // Schlei: Ufer mit Bewuchs als niedrige Wand (5–11 m), nur echte Uferkanten (nicht die Schnittkanten des Ausschnitts), fern zuerst
  if(D.spars){const cut=p=>p[0]<=-4500||p[0]>=3500||p[1]<=-3800||p[1]>=4200,es=[];for(const r of [...D.water,...(D.isl||[])])for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];if(cut(a)&&cut(b))continue;const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],f=pr.fw(m);if(f<8&&pr.fw(a)<8&&pr.fw(b)<8)continue;if(Math.hypot(m[0]-v.o[0],m[1]-v.o[1])>3000)continue;es.push({a,b,f,h:5+((Math.abs(a[0]*7+a[1]*13))%7)})}
   es.sort((x,y)=>y.f-x.f);for(const e of es)vpWall(e.a,e.b,0,e.h,night?'#05080b':(e.h>8?'#4f6a3e':'#5d7346'),pr)}
@@ -1586,7 +1616,8 @@ function drawTop(rev){
    const poly=(pts,col,st)=>{g.beginPath();pts.forEach((p,i)=>{const q=M(p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath();g.fillStyle=col;g.fill();if(st){g.strokeStyle='#3b3b3b';g.lineWidth=1.2;g.stroke()}};
    poly(D.water[0],'#bfe0f2',1);poly([[-D.fw,-6000],[D.fw,-6000],[D.fw,8000],[-D.fw,8000]],'#ffffff');for(const d of D.dalben){const q=M(d);dot(q[0],q[1],'#3b3b3b',2.6)}
    for(const m of [D.mastIn,D.mastOut]){const q=M(m);g.strokeStyle='#1b2a33';g.lineWidth=1.6;g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[0],q[1]-12);g.stroke();dot(q[0],q[1]-12,'#c828aa',2.5)}
-   txt('Weiche',...M([0,900]),'#1b2a33','center','italic 600 14px Barlow');txt('Dalben',...M([D.dalben[0][0]-28,D.dalben[6][1]]),'#3b3b3b','center','italic 500 11px Barlow')}
+   for(const sh of Q.vpv.ships||[]){const b=sh.b/2,y0=sh.y0,y1=sh.y1,t=y1-Math.min(12,(y1-y0)*.12);poly([[sh.x-b,y0],[sh.x+b,y0],[sh.x+b,t],[sh.x,y1],[sh.x-b,t]],'#8a8f96',1)}
+   txt('Weiche',...M([0,900]),'#1b2a33','center','italic 600 14px Barlow');if(!(Q.vpv.ships||[]).length)txt('Dalben',...M([D.dalben[0][0]-28,D.dalben[6][1]]),'#3b3b3b','center','italic 500 11px Barlow')}
   else cnl(-700,700);
   if(md!='mouth')txt('Nord-Ostsee-Kanal',...(()=>{const p=P(ox,oy,C,-110),r=rt(C);return [p[0]+r[0]*-95,p[1]+r[1]*-95]})(),'#1b2a33','center','italic 600 13px Barlow');
   cap='Seekarte, genordet · Nord-Ostsee-Kanal (schematisch)';
