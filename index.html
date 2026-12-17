@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.18
+KVR-Trainer 1.9.19
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.18</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.19</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.18 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.19 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1390,14 +1390,16 @@ function shape(s,x,y,z,c='#111'){if(s=='none')return;
  else if(s=='coneD'){ctx.moveTo(x-z,y-z);ctx.lineTo(x+z,y-z);ctx.lineTo(x,y+z)}
  else if(s=='coneU'){ctx.moveTo(x-z,y+z);ctx.lineTo(x+z,y+z);ctx.lineTo(x,y-z)}
  else if(s=='flagB'){ctx.fillStyle='#d62a1e';ctx.moveTo(x,y-z);ctx.lineTo(x+z*2.6,y-z);ctx.lineTo(x+z*1.8,y);ctx.lineTo(x+z*2.6,y+z);ctx.lineTo(x,y+z)}
- else if(s=='flagN'){ctx.closePath();const w=z*2.4,h=z*1.8;for(let i=0;i<4;i++)for(let j=0;j<4;j++){ctx.fillStyle=(i+j)%2?'#fff':'#1f3fa8';ctx.fillRect(x+i*w/4,y-z+j*h/4,w/4+.5,h/4+.5)}ctx.strokeStyle='#999';ctx.lineWidth=1/VZ;ctx.strokeRect(x,y-z,w,h);ctx.beginPath()}
- else if(s=='flagH'){ctx.closePath();ctx.fillStyle='#fff';ctx.fillRect(x,y-z,z*1.2,z*1.8);ctx.fillStyle='#d62a1e';ctx.fillRect(x+z*1.2,y-z,z*1.2,z*1.8);ctx.strokeStyle='#999';ctx.lineWidth=1/VZ;ctx.strokeRect(x,y-z,z*2.4,z*1.8);ctx.beginPath()}
- else if(s.startsWith('pen')){ctx.closePath();const L=z*3.6,h=z*1.8,pth=()=>{ctx.beginPath();ctx.moveTo(x,y-h/2);ctx.lineTo(x+L,y-h*.15);ctx.lineTo(x+L,y+h*.15);ctx.lineTo(x,y+h/2);ctx.closePath()};ctx.save();pth();ctx.clip();
+ else if(s=='flagN'){ctx.closePath();const w=z*2.16,h=z*1.8; // Signalflaggen Liek : Länge etwa 5 : 6 (Handelsmaße z. B. 50 × 60, 70 × 84 cm)
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){ctx.fillStyle=(i+j)%2?'#fff':'#1f3fa8';ctx.fillRect(x+i*w/4,y-z+j*h/4,w/4+.5/VZ,h/4+.5/VZ)}ctx.strokeStyle='#999';ctx.lineWidth=1/VZ;ctx.strokeRect(x,y-z,w,h);ctx.beginPath()}
+ else if(s=='flagH'){ctx.closePath();ctx.fillStyle='#fff';ctx.fillRect(x,y-z,z*1.08,z*1.8);ctx.fillStyle='#d62a1e';ctx.fillRect(x+z*1.08,y-z,z*1.08,z*1.8);ctx.strokeStyle='#999';ctx.lineWidth=1/VZ;ctx.strokeRect(x,y-z,z*2.16,z*1.8);ctx.beginPath()}
+ else if(s.startsWith('pen')){ctx.closePath();const L=z*6.1,h=z*1.8, // Zahlenwimpel: Liek wie Flagge, Länge etwa 3,4 × Liek, Spitze 0,3 × Liek (Handelsmaße z. B. 50 × 170 × 15 cm)
+ pth=()=>{ctx.beginPath();ctx.moveTo(x,y-h/2);ctx.lineTo(x+L,y-h*.15);ctx.lineTo(x+L,y+h*.15);ctx.lineTo(x,y+h/2);ctx.closePath()};ctx.save();pth();ctx.clip();
   if(s=='pen2'){ctx.fillStyle='#1f3fa8';ctx.fillRect(x,y-h,L,2*h);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+L*.33,y,h*.26,0,7);ctx.fill()}
   else if(s=='pen3'){for(const [c,a] of [['#d62a1e',0],['#fff',1],['#1f3fa8',2]]){ctx.fillStyle=c;ctx.fillRect(x+a*L/3,y-h,L/3+.5,2*h)}}
   else{ctx.fillStyle='#d62a1e';ctx.fillRect(x,y-h,L,2*h);ctx.fillStyle='#fff';ctx.fillRect(x+L*.28,y-h,L*.12,2*h);ctx.fillRect(x,y-h*.08,L,h*.16)}
   ctx.restore();ctx.strokeStyle='#999';ctx.lineWidth=1/VZ;pth();ctx.stroke();ctx.beginPath()}
- else if(s=='flagG'){ctx.fillStyle='#1d8a3a';ctx.rect(x,y-z,z*2.4,z*1.8)}
+ else if(s=='flagG'){ctx.fillStyle='#1d8a3a';ctx.rect(x,y-z,z*2.16,z*1.8)}
  else if(s=='flagA'){ctx.closePath();ctx.fillStyle='#fff';ctx.fillRect(x,y-z*1.4,z*1.3,z*2.8);ctx.strokeStyle='#999';ctx.lineWidth=1/VZ;ctx.strokeRect(x,y-z*1.4,z*1.3,z*2.8);ctx.fillStyle='#1f3fa8';ctx.beginPath();ctx.moveTo(x+z*1.3,y-z*1.4);ctx.lineTo(x+z*2.8,y-z*1.4);ctx.lineTo(x+z*2,y);ctx.lineTo(x+z*2.8,y+z*1.4);ctx.lineTo(x+z*1.3,y+z*1.4)}
  ctx.closePath();ctx.fill();
 }
