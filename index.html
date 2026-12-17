@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.4
+KVR-Trainer 1.9.5
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.4</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.5</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.4 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.5 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -924,7 +924,7 @@ function genNok(night){
     // Falle Sommerzeit: mit Tabellenzeit (MEZ) gerechnet ergäbe sich das Gegenteil (immer „Ja“). Ausgleich: im Sommer sonst bevorzugt „Nein“
     const trap=D.s&&((arr<=D.end)!=(arr<=D.r[4])),ok=arr<=D.end,o=['Ja','Nein'];
     if(D.s&&!trap&&(ok?Math.random()<.85:Math.random()<.1))continue;
-    const ALL=[[20.7,'Dückerswisch (km 20,7)'],[40.5,'Gieselau (km 40,5)'],[66,'Obereidersee (km 66)'],[67.5,'Borgstedter See (km 67,5)'],[85.4,'Flemhuder See (km 85,4)']],
+    const ALL=[[20.7,'Dückerswisch (km 20,7, Tiefgang höchstens 2,40 m)'],[40.5,'vor der Gieselauschleuse (km 40,5, Tiefgang höchstens 2,40 m)'],[66,'Obereidersee (km 66)'],[67.5,'Borgstedter See (km 67,5)'],[70,'Borgstedter See (Einfahrt km 70)'],[85.4,'Flemhuder See (km 85,4)']], // Merkblatt 04/2026
      reach=ALL.filter(x=>x[0]>km0&&now+(x[0]-km0)/sp*60<=D.end).pop(),alt=ok?'':reach?` Rechtzeitig erreichbar wäre die Liegestelle ${reach[1]}.`:' Eine Sportboot-Liegestelle ist vor Ablauf der Tagfahrzeit nicht mehr erreichbar.';
     const kmT=String(km0).replace('.',',');
     return mkN({kind:'plain',night:false,prompt:'Erreichst du die Liegestelle vor Ablauf der Tagfahrzeit?',sit:`Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine, ostwärts auf dem Nord-Ostsee-Kanal bei km ${kmT}. Heute ist der ${D.txt}, ${hm(now)} Uhr. Du läufst ${sp} km/h über Grund. Ziel: Sportboot-Liegestelle ${L[1]}. Im Merkblatt steht die Tagfahrzeit (MEZ) ${D.row}`,opts:o,ans:o[ok?0:1],
@@ -936,7 +936,7 @@ function genNok(night){
     F2=['Bis zur nächsten Liegestelle darfst du immer weiterfahren','Mit Lichterführung darfst du weiterfahren','Dunkelheit ist verminderte Sicht – du darfst hinter die Dalben','Bis Sonnenuntergang darfst du weiterfahren'];
    const q=multiQ(T2,F2,pick([1,2]),5);
    return mkN(Object.assign({kind:'plain',night:true,prompt:'Was trifft zu?',sit:`Du: Segelyacht 11 m, Sportfahrzeug, unter Maschine, ohne Lotsen, mitten im Nord-Ostsee-Kanal. Du bist zu spät losgefahren. ${D.txt}, ${hm(now)} Uhr. Die Tagfahrzeit endet in ${left} Minuten; die nächste Sportboot-Liegestelle ist noch ${dist} km entfernt. Die Sicht ist gut.`,
-    exp:`<p>Sportfahrzeuge dürfen den Kanal ohne Lotsen nur während der Tagfahrzeiten benutzen und müssen die Fahrt so einrichten, dass sie vor deren Ablauf eine Sportboot-Liegestelle erreichen – hier ist das schon schiefgegangen. Eine Ausnahme für Verspätete gibt es nicht; die Ausnahmen in § 51 Abs. 1 betreffen nur die Liegestellen im Schleusenvorhafen Kiel-Holtenau und im Binnenhafen Brunsbüttel sowie das angemeldete Ausschleusen zur Elbe. § 51 Abs. 4 erlaubt das Festmachen hinter den Dalben nur bei plötzlich auftretender verminderter Sicht; Dunkelheit ist keine verminderte Sicht. Die Lichterführung ändert an der Tagfahrzeit nichts. Einfach anhalten oder festmachen darfst du mitten im Kanal aber auch nicht – deshalb entscheidet die Verkehrszentrale: sofort über UKW die zuständige Verkehrszentrale (Kiel Kanal bzw. Brunsbüttel Kanal) rufen und ihrer Weisung folgen. Dieser Praxishinweis steht nicht in § 51.</p>${REF}`},q));}
+    exp:`<p>Sportfahrzeuge dürfen den Kanal ohne Lotsen nur während der Tagfahrzeiten benutzen und müssen die Fahrt so einrichten, dass sie vor deren Ablauf eine Sportboot-Liegestelle erreichen – hier ist das schon schiefgegangen. Eine Ausnahme für Verspätete gibt es nicht; die Ausnahmen in § 51 Abs. 1 betreffen nur die Annahme eines Lotsen, das Aufsuchen der Liegestellen im Schleusenvorhafen Kiel-Holtenau und im Binnenhafen Brunsbüttel sowie das beim Schleusenmeister angemeldete Ausschleusen zur Elbe. § 51 Abs. 4 erlaubt das Festmachen hinter den Dalben nur bei plötzlich auftretender verminderter Sicht; Dunkelheit ist keine verminderte Sicht. Die Lichterführung ändert an der Tagfahrzeit nichts. Einfach anhalten oder festmachen darfst du mitten im Kanal aber auch nicht – deshalb entscheidet die Verkehrszentrale: sofort über UKW den zuständigen Streckenabschnitt rufen – „Kiel-Kanal II“ auf Kanal 2 (Brunsbüttel–Breiholz) bzw. „Kiel-Kanal III“ auf Kanal 3 (Breiholz–Kiel-Holtenau) – und der Weisung folgen. Dieser Praxishinweis steht nicht in § 51.</p>${REF}`},q));}
  }
  if(c=='sport'){const q=multiQ(NOK_T,NOK_F,pick([2,3,4]),6);
   return mkN(Object.assign({kind:'plain',prompt:'Was gilt für dich als Sportfahrzeug auf dem NOK?',sit:'Du: Segelyacht 11 m. Du willst von Brunsbüttel nach Kiel durch den Nord-Ostsee-Kanal.',
