@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.27
+KVR-Trainer 1.9.28
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.27</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.28</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.27 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.28 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -227,6 +227,7 @@ const HULL={
  push:[{l0:-10,l1:10,b:8,fb:3,sup:[[-6,3,9]]},{l0:11,l1:70,b:14,fb:3.5,sup:[]}],
  along:[{l0:-12,l1:12,b:7,fb:3,sup:[[-4,6,7.5]]},{l0:-20,l1:26,b:11,fb:3.5,sup:[],t:-10}],
  sail:[{l0:-5.5,l1:5.5,b:3.5,fb:1.2,sup:[]}],
+ cat:[{l0:-5.5,l1:5.5,b:1.3,fb:1.1,t:-2.4,sup:[]},{l0:-5.5,l1:5.5,b:1.3,fb:1.1,t:2.4,sup:[]}],
  sub:[{l0:-35,l1:35,b:7,fb:1.4,sup:[[-5,6,7.5]]}],
  plane:[{l0:-6,l1:6,b:15,fb:.6,sup:[]}],
  ferry:[{l0:-16,l1:16,b:9,fb:2.6,sup:[[-6,6,7]]}]
@@ -1484,7 +1485,8 @@ function drawNearShip(night,tt){
   for(const l of Ls){const p=pr.P(W2(l[0],l[1]),l[2]);if(p[2]<10)continue;const c=COL[l[3]];glow(p[0],p[1],c,Math.max(2.5,W*.0045));refl(p[0],HY()+2,c,H*.45,.5)}}
 }
 function drawVessel(night,tt){
- const v=Q.v,t=T[v.k],L=t.L(v.var),hulls=HULL[t.hull],phi=v.phi*R,day=dayOf(t,v.var);
+ const v=Q.v,t=T[v.k];if(t.hull=='sail'&&v.cat===undefined)v.cat=Math.random()<.3; // Segler: gelegentlich ein Katamaran
+ const L=t.L(v.var),hulls=v.cat&&t.hull=='sail'?HULL.cat:HULL[t.hull],phi=v.phi*R,day=dayOf(t,v.var);
  const lmin=Math.min(...hulls.map(h=>h.l0)),lmax=Math.max(...hulls.map(h=>h.l1));
  const span=lmax-lmin,hmax=Math.max(t.hull=='plane'?9:18,...L.map(x=>x.h),...day.map(x=>x.h+3));
  // Zentralperspektive: Auge 2 m über Wasser wie in vpProj (Cockpit einer Yacht um 11 m), Bildwinkel 50°, Horizont bei HY(). Abstand so, dass das Fahrzeug etwa wie bisher das Bild füllt.
@@ -1503,7 +1505,7 @@ function drawVessel(night,tt){
  {const pts=hulls.flatMap(h=>[[h.l0,(h.t||0)-h.b/2],[h.l0,(h.t||0)+h.b/2],[h.l1,(h.t||0)-h.b/2],[h.l1,(h.t||0)+h.b/2]]),lo=pts.map(p=>P(p[0],p[1],0)),hi=pts.map(p=>P(p[0],p[1],hmax));
   Q._vb={x0:Math.min(...lo.map(p=>p[0])),x1:Math.max(...lo.map(p=>p[0])),y0:Math.min(...hi.map(p=>p[1])),y1:Math.max(...lo.map(p=>p[1]))+2}}
  const NS=NSF();
- const heel=!night&&t.hull=='sail'&&v.boom!==0;
+ const heel=!night&&t.hull=='sail'&&!v.cat&&v.boom!==0; // Krängung des ganzen Einrumpfbootes; Katamarane krängen kaum
  // Tiefe: je größer, desto näher am Betrachter. Gezeichnet wird von fern nach nah (Maleralgorithmus).
  const dep=(l,tq)=>l*cf+tq*sf,EPS=1e-3;
  const isS=t.hull=='sail'||t.hull=='tiny';
@@ -1576,7 +1578,8 @@ function drawVessel(night,tt){
     if(!isS&&sh>3&&t.hull!='sub'&&(t.hull=='big'||t.hull=='small')){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25;
      push(dep(fl+fw2,o)+EPS,()=>{box(fl,fl+fw2*2,o-fw2,o+fw2,s[2],s[2]+fh*.7,'#4a5056');box(fl,fl+fw2*2,o-fw2,o+fw2,s[2]+fh*.7,s[2]+fh,'#b5473a')})}}
   }
-  // 3. Leinen und Fanggerät auf dem Wasser – mit ihrer Tiefe
+  if(v.cat&&t.hull=='sail')push(dep(-.2,0)+EPS,()=>box(-3,2.5,-2.4,2.4,.7,1.3,'#f1f1ee'));
+ // 3. Leinen und Fanggerät auf dem Wasser – mit ihrer Tiefe
   const line=pts=>{ctx.strokeStyle=night?NS:'#222';ctx.lineWidth=1.5/VZ;ctx.beginPath();const q=pts.map(p=>P(...p));ctx.moveTo(...q[0]);if(q.length==3)ctx.quadraticCurveTo(...q[1],...q[2]);else ctx.lineTo(...q[1]);ctx.stroke()};
   if(!night&&(t.hull=='tow'||t.hull=='towlong')){const e2=t.hull=='tow'?-48:-220;push(dep((e2-12)/2,0),()=>line([[-12,0,2.5],[(e2-12)/2,0,-.5],[e2,0,3]]))}
   if(!night&&['trawl','trawl_big'].includes(v.k)){const l0=v.k=='trawl'?-14:-55;push(dep(l0-20,0),()=>line([[l0,0,2],[l0-40,0,-1]]))}
@@ -1597,9 +1600,9 @@ function drawVessel(night,tt){
   if(t.hull!='sail')for(const d of ds2)push(dep(d.s.l,d.s.t||0)+3*EPS,()=>drawSig(d));
   else Q._drawSig=drawSig;
  }
+ if(heel){const sd=v.boom??1,dx=P(-4.6,sd*2.4,2)[0]-P(-4.6,0,2)[0],ang=Math.sign(dx||1)*(v.dark?4:6)*Math.abs(cf)*R,[px,py]=P(0,0,0);ctx.save();ctx.translate(px,py);ctx.rotate(ang);ctx.translate(-px,-py)} // Rumpf und Rigg gemeinsam um die Wasserlinie gekrängt
  items.sort((a,b)=>a.d-b.d||a.i-b.i);for(const it of items)it.f();
  // 6. Rigg der Segler (Krängung), Fock und Großsegel nach Tiefe
- if(heel){const sd=v.boom??1,dx=P(-4.6,sd*2.4,2)[0]-P(-4.6,0,2)[0],ang=Math.sign(dx||1)*(v.dark?4:6)*Math.abs(cf)*R,[px,py]=P(0,0,1);ctx.save();ctx.translate(px,py);ctx.rotate(ang);ctx.translate(-px,-py)}
  if(t.hull=='sail'){const sd=v.boom??1;
   const sails=[[P(.5,0,15.6),P(.5,0,2.2),P(-4.6,sd*2.4,2.3)],[P(.5,0,13.5),P(5.4,0,1.4),P(1.4,sd*1.3,1.7)]],mastLine=()=>{ctx.strokeStyle=night?NS:'#444';ctx.lineWidth=2/VZ;ctx.beginPath();ctx.moveTo(...P(.5,0,1.2));ctx.lineTo(...P(.5,0,16));ctx.stroke()};
   const drawSail=([A,B,Cc],si)=>{ctx.fillStyle=night?NS:v.dark?'#3a4148':'#fbfaf5';ctx.strokeStyle=night?NS:v.dark?'#2b3035':'#9aa';ctx.lineWidth=1/VZ;
