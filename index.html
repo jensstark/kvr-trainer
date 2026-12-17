@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.7
+KVR-Trainer 1.9.8
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.7</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.8</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.7 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.8 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -351,11 +351,11 @@ function genVes(night){
    ['Topplicht, Seitenlichter und Hecklicht wie ein Maschinenfahrzeug','Ein gelbes Rundum-Funkellicht','Gar keine – Ruderboote sind befreit','Nur ein Hecklicht'],2,5);
   return mkQ(Object.assign({cat:'ves',kind:'plain',night:true,prompt:'Welche Lichter muss oder darf ein Ruderboot in Fahrt nachts führen?',sit:'Ein Ruderboot ist nach Sonnenuntergang unterwegs. '+KVR_NUR,
    exp:'<p>Nach den KVR darf ein Fahrzeug unter Ruder die Lichter eines Segelfahrzeugs führen. Andernfalls muss es eine elektrische Lampe oder eine angezündete Laterne mit weißem Licht gebrauchsfertig zur Hand haben und so rechtzeitig zeigen, dass ein Zusammenstoß verhütet wird. Von einem anderen Fahrzeug aus siehst du also oft nur kurz ein einzelnes weißes Licht dicht über dem Wasser. Ein Ruderboot ist in den Ausweichregeln nicht bevorrechtigt – Regel 18 nennt es nicht.</p>'+S10+'<p class="ref">KVR Regel 25 d ii, 18; SeeSchStrO § 10 Abs. 2 und 3</p>'},q));}
- if(kq=='tow'){ // Schleppen durch ein Fahrzeug, das normalerweise nicht schleppt (KVR Regel 24 h, i)
-  const q=multiQ(['Du darfst ohne Schlepplichter schleppen','Du musst die Schleppleine anleuchten','Das Motorboot muss sich beleuchten oder erkennbar machen'],
-   ['Ohne Schlepplichter darfst du nicht schleppen','Die Ausnahme gilt für jedes Schleppen','Du führst Rot über Rot statt der Schlepplichter','Das geschleppte Boot braucht kein Licht'],pick([2,3]),5);
-  return mkQ(Object.assign({cat:'ves',kind:'plain',night:true,prompt:'Was gilt?',sit:'Nachts: Du schleppst mit deiner Segelyacht unter Maschine ein Motorboot mit Motorschaden, das Hilfe braucht. Schlepplichter hast du nicht an Bord.',
-   exp:'<p>Ein Fahrzeug, das normalerweise nicht schleppt, braucht die Schlepplichter nicht zu führen, wenn es ein Fahrzeug in Not oder mit sonstigem Hilfsbedarf schleppt und die Lichter aus triftigem Grund nicht führen kann. Es muss dann alle nach Regel 36 zulässigen Maßnahmen treffen, um die Schleppverbindung kenntlich zu machen – vor allem die Schleppleine anleuchten. Das geschleppte Fahrzeug führt grundsätzlich Seitenlichter und Hecklicht (Regel 24 e); kann es das nicht, muss es alles tun, um sich zu beleuchten oder seine Anwesenheit erkennbar zu machen (Regel 24 h). Für planmäßiges Schleppen gilt die Ausnahme nicht.</p><p class="ref">KVR Regel 24 e, h, i; Regel 36</p>'},q));}
+ if(kq=='tow'){ // Sportboot schleppt Sportboot: KVR Regel 24 e, h, i und SKS-Katalog Schifffahrtsrecht Nr. 80 (Stand 2006, weiterhin gültig)
+  const q=multiQ(['Schlepplichter brauchst du nicht','Das geschleppte Boot führt Seitenlichter und Hecklicht oder macht sich anders erkennbar'],
+   ['Ohne Schlepplichter darfst du nicht schleppen','Du führst Rot über Rot statt der Schlepplichter','Das geschleppte Boot braucht kein Licht','Du musst drei Topplichter übereinander führen'],2,5);
+  return mkQ(Object.assign({cat:'ves',kind:'plain',night:true,prompt:'Was gilt?',sit:'Nachts: Du schleppst mit deiner Segelyacht unter Maschine ein Sportboot mit Motorschaden ab. Schlepplichter hast du nicht an Bord.',
+   exp:'<p>Ein Motorsportfahrzeug, das ein anderes Sportfahrzeug schleppt, gilt nach dem amtlichen SKS-Fragenkatalog nicht als schleppendes Maschinenfahrzeug im Sinne der KVR – daher keine besondere Lichterführung. Nach KVR Regel 24 i braucht auch ein Fahrzeug, das normalerweise nicht schleppt, beim Schleppen eines Fahrzeugs in Not keine Schlepplichter, wenn es sie nicht führen kann; es soll die Schleppverbindung dann kenntlich machen, vor allem die Schleppleine anleuchten – das ist auch ohne Pflicht nach SKS-Lesart gute Seemannschaft. Das geschleppte Fahrzeug führt Seitenlichter und Hecklicht (Regel 24 e); kann es das nicht, muss es sich beleuchten oder seine Anwesenheit erkennbar machen (Regel 24 h).</p><p class="ref">KVR Regel 24 e, h, i; SKS-Fragenkatalog Schifffahrtsrecht Nr. 80</p>'},q));}
  if(kq=='small'){if(Math.random()<.5){
    const q=multiQ(['Ein weißes Rundumlicht','Seitenlichter, soweit möglich, zusätzlich zum Rundumlicht'],['Topplicht, Seitenlichter und Hecklicht – in jedem Fall','Eine weiße Handlampe genügt','Gar keine Lichter unter 7 m','Ein gelbes Rundumlicht','Rot über Grün im Topp'],2,5);
    return mkQ(Object.assign({cat:'ves',kind:'plain',night:true,prompt:'Welche Lichter genügen?',sit:'Ein Motorboot von 5 m Länge, das höchstens 6 kn läuft, ist nachts in Fahrt. '+KVR_NUR,
@@ -770,9 +770,9 @@ function genSss(night){
  if(c=='sign'){const keys=night?['B6']:Object.keys(SIGNS),k=pick(keys),o=shuf([SIGNS[k],...shuf(Object.keys(SIGNS).filter(x=>x!=k)).slice(0,3).map(x=>SIGNS[x])]);
   return mkQ({cat:'sss',kind:'sign',chart:'none',night,sign:k,prompt:'Was bedeutet dieses Zeichen?',sit:night?'Nachts am Fahrwasserrand.':'Am Fahrwasserrand einer Seeschifffahrtsstraße.',opts:o,ans:SIGNS[k],
    exp:`<p><b>${SIGNS[k]}</b>${k=='B6'?': nachts Rot über Rot über Grün, am Tage zwei schwarze Bälle über einem schwarzen Kegel (Spitze unten).':k=='B2'?'. Zwei Rauten nebeneinander: Öffnung nur in einer Richtung befahrbar, Gegenverkehr gesperrt.':k=='A12'?'. Quadratische weiße Tafel mit rotem Rand und schwarzem Punkt.':'.'}</p><p class="ref">SeeSchStrO Anlage I ${k.replace(/(\D)(\d)/,'$1.$2')}</p>`});}
- if(c=='snd'){if(Math.random()<.5){const T2=['Allgemeines Gefahr- und Warnsignal (SeeSchStrO)','Bei verminderter Sicht: Lotsenfahrzeug in Fahrt mit Erkennungssignal (KVR)'],F2=['Bleib-weg-Signal','Ich will links ausweichen','Achtungssignal'];
-   return mkQ({cat:'sss',kind:'plain',chart:'none',night,sound:'LKKKK',prompt:'Was kann dieses Signal bedeuten?',sit:'Auf einer Seeschifffahrtsstraße hörst du dieses Signal.',opts:shuf([...T2,...F2]),ans:T2,multi:true,
-    exp:'<p>Ein langer und vier kurze Töne sind auf Seeschifffahrtsstraßen das allgemeine Gefahr- und Warnsignal: Es wird gegeben, wenn ein Fahrzeug ein anderes gefährdet oder selbst gefährdet wird. Bei verminderter Sicht kann dieselbe Folge auch ein Lotsenfahrzeug in Fahrt sein, das seinem Nebelsignal (ein langer Ton) die vier kurzen Töne als Erkennungssignal anhängt.</p><p class="ref">SeeSchStrO Anlage II Nr. 2.1; KVR Regel 35 a, k</p>'});}
+ if(c=='snd'){if(Math.random()<.5){const A='Allgemeines Gefahr- und Warnsignal',o=shuf([A,'Bleib-weg-Signal','Ich will links ausweichen','Sperrung der Seeschifffahrtsstraße']);
+   return mkQ({cat:'sss',kind:'plain',chart:'none',night,sound:'LKKKK,LKKKK',prompt:'Was bedeutet dieses Signal?',sit:'Auf einer Seeschifffahrtsstraße hörst du dieses Signal.',opts:o,ans:A,
+    exp:'<p>Zwei Gruppen von je einem langen und vier kurzen Tönen sind auf Seeschifffahrtsstraßen das <b>allgemeine Gefahr- und Warnsignal</b>. Es ist zu geben, wenn ein Fahrzeug ein anderes gefährdet oder selbst durch dieses gefährdet wird. Nicht verwechseln: Ein Lotsenfahrzeug bei verminderter Sicht gibt sein Nebelsignal mit nur einer Gruppe von vier kurzen Tönen als Erkennungssignal.</p><p class="ref">SeeSchStrO Anlage II Nr. 2.1; Fragenkatalog SBF See Nr. 162–164; SKS Schifffahrtsrecht Nr. 63; KVR Regel 35 k</p>'});}
   const o=shuf(['Bleib weg – Gefahr durch frei werdende gefährliche Stoffe oder Explosionsgefahr','Allgemeines Gefahr- und Warnsignal','Ich will an deiner Steuerbordseite überholen','Schlepper wird angefordert']);
   return mkQ({cat:'sss',kind:'plain',chart:'none',night,sound:'KLKLKL',prompt:'Was bedeutet dieses Signal?',sit:'Auf einer Seeschifffahrtsstraße hörst du von einem Tanker wiederholt dieses Signal.',opts:o,ans:'Bleib weg – Gefahr durch frei werdende gefährliche Stoffe oder Explosionsgefahr',
    exp:'<p>Kurz–lang, mindestens fünfmal je Minute mit etwa 2 s Pause: das <b>Bleib-weg-Signal</b>. Es wird gegeben, wenn gefährliche Güter oder radioaktive Stoffe frei werden oder frei zu werden drohen oder Explosionsgefahr besteht; ist die Einrichtung an Bord, gleichzeitig ein weißes Rundumlicht. Abstand halten! Kurz–lang–kurz–lang hieße dagegen „Schlepper wird angefordert“.</p><p class="ref">SeeSchStrO Anlage II Nr. 2.2 und 7.1</p>'});}
