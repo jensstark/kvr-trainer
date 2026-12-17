@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.8.10
+KVR-Trainer 1.8.11
 
 MIT License
 
@@ -72,6 +72,16 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
 .seg button{background:none;border:0;padding:10px 14px;min-height:44px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.setbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.setbtn{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);min-height:44px;padding:0 16px;font-size:15px;cursor:pointer}
+.setbtn:hover{border-color:var(--ink)}
+.setsum{color:var(--dim);font-size:14px}
+#setdlg{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px 22px;max-width:min(680px,94vw)}
+#setdlg::backdrop{background:rgba(0,0,0,.6)}
+#setdlg h2{margin:0 0 12px;font-size:22px}
+#setdlg h3{margin:16px 0 8px;font-size:15px;color:var(--dim);font-weight:600}
+#setdlg .seg{display:inline-flex}
+.setfoot{display:flex;justify-content:flex-end;margin-top:18px}
 .chips label{position:relative}
 .chips input{position:absolute;opacity:0}
 .chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:22px;color:var(--dim);font-size:15px}
@@ -83,9 +93,16 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div style="display:flex;align-items:center;gap:12px"><div class="seg" role="group" aria-label="Tageszeit">
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.11</span></div>
+</div>
+</header>
+<dialog id="setdlg" aria-labelledby="setttl">
+ <h2 id="setttl">Einstellungen</h2>
+ <h3>Tageszeit</h3>
+ <div class="seg" role="group" aria-label="Tageszeit">
   <button data-m="day" aria-pressed="false">Tag</button><button data-m="night" aria-pressed="false">Nacht</button><button data-m="mix" aria-pressed="true">Gemischt</button>
- </div><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.10</span></div>
+ </div>
+ <h3>Themen</h3>
  <div class="chips" id="cats">
   <label><input type="checkbox" value="ves" checked><span>Fahrzeuge erkennen</span></label>
   <label><input type="checkbox" value="mark" checked><span>Seezeichen erkennen</span></label>
@@ -96,8 +113,9 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
   <label><input type="checkbox" value="sss" checked><span>SeeSchStrO</span></label>
   <label><input type="checkbox" value="nok" checked><span>Nord-Ostsee-Kanal</span></label>
  </div>
-</div>
-</header>
+ <div class="setfoot"><button id="setok" class="setbtn">Fertig</button></div>
+</dialog>
+
 
 <style>
 main .wrap{display:grid;gap:14px}
@@ -153,7 +171,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.8.10 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz für den Programmcode: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.<br>Kartendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL; die daraus entnommenen Daten stehen ebenfalls unter ODbL) · Tiefenlinien: Quelle: Bundesamt für Seeschifffahrt und Hydrographie (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>), vereinfacht · Tiefenflächen und Lotungen: EMODnet Bathymetry Consortium, Elbe aus „1850 HRDTM 1/512 Elbe approach“ (BSH, Vermessung 2010), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, gemittelt und in Tiefenklassen eingeteilt, Tiefenlinien der Elbe bis 9,12° O daraus abgeleitet. Übungskarten, nicht zur Navigation.</div></footer>
+<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.8.11 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz für den Programmcode: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.<br>Kartendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL; die daraus entnommenen Daten stehen ebenfalls unter ODbL) · Tiefenlinien: Quelle: Bundesamt für Seeschifffahrt und Hydrographie (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>), vereinfacht · Tiefenflächen und Lotungen: EMODnet Bathymetry Consortium, Elbe aus „1850 HRDTM 1/512 Elbe approach“ (BSH, Vermessung 2010), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, gemittelt und in Tiefenklassen eingeteilt, Tiefenlinien der Elbe bis 9,12° O daraus abgeleitet. Übungskarten, nicht zur Navigation.</div></footer>
 
 <script>
 {
@@ -271,7 +289,7 @@ const MK={
 };
 
 /* ================= Zustand ================= */
-let mode=(()=>{try{const m=localStorage.getItem('kvr-trainer-mode');if(['day','night','mix'].includes(m))return m}catch(e){}return 'mix'})(),cats=new Set(['ves','mark','pass','dec','vtg','fog','sss','nok']),Q=null,answered=false,sel=new Set();
+let mode=(()=>{try{const m=localStorage.getItem('kvr-trainer-mode');if(['day','night','mix'].includes(m))return m}catch(e){}return 'mix'})(),cats=(()=>{const A=['ves','mark','pass','dec','vtg','fog','sss','nok'];try{const c=JSON.parse(localStorage.getItem('kvr-trainer-cats'));if(Array.isArray(c)){const f=c.filter(x=>A.includes(x));if(f.length)return new Set(f)}}catch(e){}return new Set(A)})(),Q=null,answered=false,sel=new Set();
 let S={ok:0,n:0,st:0,best:0};
 const okS=s=>s&&typeof s.ok=='number'&&typeof s.n=='number';
 let got=false;
@@ -1568,11 +1586,17 @@ function drawTop(rev){
 
 /* ================= Bedienung ================= */
 document.querySelectorAll('.seg button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m==mode);b.onclick=()=>{mode=b.dataset.m;try{localStorage.setItem('kvr-trainer-mode',mode)}catch(e){}document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x==b));next()}});
-document.querySelectorAll('#cats input').forEach(i=>i.onchange=()=>{i.checked?cats.add(i.value):cats.delete(i.value);if(!cats.size){i.checked=true;cats.add(i.value);document.getElementById('sit').textContent='Mindestens eine Kategorie muss gewählt bleiben.';return}next()});
+document.querySelectorAll('#cats input').forEach(i=>{i.checked=cats.has(i.value)});
+document.querySelectorAll('#cats input').forEach(i=>i.onchange=()=>{i.checked?cats.add(i.value):cats.delete(i.value);if(!cats.size){i.checked=true;cats.add(i.value);document.getElementById('sit').textContent='Mindestens eine Kategorie muss gewählt bleiben.';return}try{localStorage.setItem('kvr-trainer-cats',JSON.stringify([...cats]))}catch(e){}next()});
 document.getElementById('nx').onclick=next;
 document.getElementById('sub').onclick=submit;
 addEventListener('pointerdown',()=>ac(),{once:true});
-addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'&&e.target.type!='checkbox')return;if(e.target.type=='checkbox'&&e.key==' '&&!answered)return;
+{const dlg=document.getElementById('setdlg'),MN={day:'Tag',night:'Nacht',mix:'Gemischt'},n=document.querySelectorAll('#cats input').length;
+ const upd=()=>{document.getElementById('setsum').textContent=`${MN[mode]} · ${cats.size} von ${n} Themen`};
+ document.getElementById('setbtn').onclick=()=>dlg.showModal();document.getElementById('setok').onclick=()=>dlg.close();
+ dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()});
+ document.querySelectorAll('.seg button,#cats input').forEach(x=>x.addEventListener(x.tagName=='INPUT'?'change':'click',()=>setTimeout(upd)));upd()}
+addEventListener('keydown',e=>{if(document.getElementById('setdlg').open)return;if(e.target.tagName=='INPUT'&&e.target.type!='checkbox')return;if(e.target.type=='checkbox'&&e.key==' '&&!answered)return;
  if(/^[1-9]$/.test(e.key)&&!answered&&+e.key<=Q.opts.length)choose(+e.key-1);
  else if(e.key=='Enter'||e.key==' '){if(answered){e.preventDefault();next()}else if(Q.multi&&e.key=='Enter'){e.preventDefault();submit()}}});
 score();next();requestAnimationFrame(frame);
