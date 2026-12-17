@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.0
+KVR-Trainer 1.9.1
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.0</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.1</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,11 +182,11 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.0 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.1 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
- <p>Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter. Seezeichen siehst du zunächst durchs Fernglas; F oder die Schaltfläche oben rechts schaltet auf bloßes Auge um.</p>
+ <p>Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter. Seezeichen, Tafeln und Signale siehst du zunächst durchs Fernglas; F oder die Schaltfläche oben rechts schaltet auf bloßes Auge um.</p>
  <h3>Grundlage</h3>
  <p>KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Kein Ersatz für die amtlichen Texte – ohne Gewähr.</p>
  <h3>Lizenz</h3>
@@ -1113,16 +1113,19 @@ function drawVP(night,tt,vv){
    if(k[0]=='c'){ctx.fillStyle='#111';ctx.fillRect(s[0]-w/2,s[1]-h,w,h);ctx.fillStyle='#f2c200';ctx.fillRect(s[0]-w/2,s[1]-h*(k=='cN'?.5:.67),w,h*(k=='cN'?.5:.33))}
    else{ctx.fillStyle=k[0]=='R'?'#d42a20':'#1f8a45';ctx.fillRect(s[0]-w/2,s[1]-h,w,h);if(k=='GRG'){ctx.fillStyle='#d42a20';ctx.fillRect(s[0]-w/2,s[1]-h*.62,w,h*.22)}}}}
  if(night)HZL();
- return v.masts.map(m=>{const s=pr.P([m[0],m[1]],5);return {x:s[0],y:s[1],sides:m[2]}});
+ return v.masts.map(m=>{const s=pr.P([m[0],m[1]],5);return {x:s[0],y:s[1],sides:m[2],f:s[2],F:pr.F}});
 }
 
 function drawNsig(night,tt){
- if(Q.vp){for(const m of drawVP(night,tt))drawMast(night,tt,m.x,m.y,m.sides);return}
+ if(Q.vp){const v0=Q.vpv||VPV[Q.vp];
+  if(bino&&v0&&v0.masts&&v0.masts.length&&!v0.lane){const m0=v0.masts[0],hb=Math.atan2(m0[0]-v0.o[0],m0[1]-v0.o[1])/R; // Fernglas: auf den Mast gerichtet, Signal vergrößert
+   for(const m of drawVP(night,tt,Object.assign({},v0,{h:hb})))drawMast(night,tt,m.x,m.y,m.sides);Q._bb=(Q.C||0)+hb-(v0.h||0);return}
+  for(const m of drawVP(night,tt))drawMast(night,tt,m.x,m.y,m.sides,bino?null:m);Q._bb=v0&&v0.lane?Q.C:null;return}
  let mx,my;if(Q.lockv){drawLockView(night);mx=W*.5;my=HY()+H*.045}else if(Q.apprv){drawApproachView(night);mx=W*.5;my=HY()+H*.075}else{const [fx,fy]=rbank(.5);mx=fx+W*.01;my=fy-H*.01}
- drawMast(night,tt,mx,my,null);
+ drawMast(night,tt,mx,my,null,bino?null:{F:(W/2)/Math.tan(25*R),f:Q.lockv?120:Q.apprv?350:250});Q._bb=Q.C; // bloßes Auge: angenommene Entfernung
 }
-function drawMast(night,tt,mx,my,sides){
- const z=Math.max(8,H*(Q.vp?.029:.034));
+function drawMast(night,tt,mx,my,sides,ts){
+ const z=ts?Math.max(1.2,ts.F*.9/ts.f):Math.max(8,H*(Q.vp?.029:.034)); // ts: echte Größe (bloßes Auge)
  let B,n;
  if(Q.two){B=[];for(const s of [-1,1])B.push([s,-1],[s,0],[2*s,0],[s,1]);n=2}
  else if(Q.nok=='mouth'){B=[[1,-1],[1,0],[1,1]];n=2}
@@ -1130,7 +1133,7 @@ function drawMast(night,tt,mx,my,sides){
  else{B=[[0,-2],[0,-1],[0,0],[-1.7,-2],[-1.7,-1]];n=0}
  if(sides)B=B.filter(b=>sides.includes(Math.sign(b[0]))||(Q.nok=='mouth'&&!Q.two));
  const VPm=!!Q.vp||Q.lockv||Q.apprv;
- const gx=z*2.7,gy=z*2.1,dyMin=Math.min(...B.map(b=>b[1])),dyMax=Math.max(...B.map(b=>b[1])),top=HY()-H*.36,cy=top+z*1.4-dyMin*gy;
+ const gx=z*2.7,gy=z*2.1,dyMin=Math.min(...B.map(b=>b[1])),dyMax=Math.max(...B.map(b=>b[1])),top=ts?my-ts.F*15/ts.f:HY()-H*.36,cy=top+z*1.4-dyMin*gy;
  const mtop=cy+dyMin*gy-z*1.6;
  const mc=night?(VPm?'#2a3138':'#04080c'):'#5d6268';ctx.strokeStyle=mc;ctx.lineWidth=Math.max(2,z*.35);ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(mx,mtop);ctx.stroke();
  ctx.lineWidth=1;for(let y=my;y>mtop+z;y-=z*1.2){ctx.beginPath();ctx.moveTo(mx-z*.5,y);ctx.lineTo(mx+z*.5,y-z*1.2);ctx.moveTo(mx+z*.5,y);ctx.lineTo(mx-z*.5,y-z*1.2);ctx.stroke()}
@@ -1229,14 +1232,15 @@ function scene(night,fog){
 let FOV=(()=>{try{const v=JSON.parse(localStorage.getItem('kvr-trainer-fov'));if(v&&typeof v=='object')return {b:v.b!==false,n:v.n!==false}}catch(e){}return {b:true,n:true}})();
 let _bm=null,bino=(()=>{try{return localStorage.getItem('kvr-trainer-bino')!='0'}catch(e){return true}})();
 function binoSet(v){bino=v;if(typeof drawTop=='function'&&Q)drawTop(answered);try{localStorage.setItem('kvr-trainer-bino',v?'1':'0')}catch(e){}const b=document.getElementById('bino');b.setAttribute('aria-pressed',v);b.querySelector('span').textContent=v?'Fernglas an':'Fernglas aus'}
-function binoMask(){
+function binoMask(brgIn){
  if(!_bm||_bm.w!=W||_bm.h!=H){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);
   const r=Math.min(H*.56,W*.32),cy=H*.5,xs=[W/2-r*.64,W/2+r*.64];g.globalCompositeOperation='destination-out';
   for(const x of xs){const gr=g.createRadialGradient(x,cy,r*.86,x,cy,r);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(x,cy,r,0,7);g.fill()}
   g.globalCompositeOperation='source-over';_bm={w:W,h:H,c}}
  ctx.drawImage(_bm.c,0,0);
- // eingebauter Kompass: Skalenausschnitt unten im Bild, Peilung zum Zeichen
- const brg=(((Q.C||0)+(Q.b||0))%360+360)%360,cx=W/2,y0=H*.86,px=Math.max(5,W*.009),col=Q.night?'rgba(255,170,90,.9)':'rgba(255,255,255,.92)';
+ // eingebauter Kompass: Skalenausschnitt unten im Bild, Peilung zum Zeichen (nur wenn ein Kurs bekannt ist)
+ if(brgIn==null&&Q.C==null)return;
+ const brg=(((brgIn!=null?brgIn:(Q.C||0)+(Q.b||0)))%360+360)%360,cx=W/2,y0=H*.86,px=Math.max(5,W*.009),col=Q.night?'rgba(255,170,90,.9)':'rgba(255,255,255,.92)';
  ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1;ctx.textAlign='center';ctx.font=`600 ${Math.round(px*1.7)}px Barlow,sans-serif`;
  for(let d=Math.ceil(brg-12);d<=brg+12;d++){const x=cx+(d-brg)*px*1.6,m=((d%360)+360)%360,L=m%10==0?px*1.6:m%5==0?px*1.1:px*.6;ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y0-L);ctx.stroke();if(m%10==0)ctx.fillText(String(m).padStart(3,'0'),x,y0-px*2.1)}
  ctx.fillStyle=Q.night?'rgba(255,120,60,.95)':'#ffd24a';ctx.beginPath();ctx.moveTo(cx,y0+1);ctx.lineTo(cx-px*.7,y0+px*1.1);ctx.lineTo(cx+px*.7,y0+px*1.1);ctx.fill();
@@ -1453,14 +1457,13 @@ function drawRange(night,tt){
 function drawBridge(night){
  const y0=H*.2,y1=H*.29;ctx.fillStyle=night?'#0b1118':'#59626a';ctx.fillRect(0,y0,W,y1-y0);
  for(const fx of [.12,.32,.68,.88])ctx.fillRect(W*fx-8,y1,16,HY()+H*.05-y1);
- const z=Math.max(10,W*.018),cx=W/2,cy=y1+z*2.4;
+ const z=bino?Math.max(10,W*.018):Math.max(2.5,(W/2)/Math.tan(25*R)*.45/60),cx=W/2,cy=y1+z*2.4; // ohne Fernglas: Signallaternen in echter Größe aus etwa 60 m
  ctx.fillStyle=night?'#111':'#333';ctx.fillRect(cx-z*2.2,y1,z*4.4,z*4);
  for(const [c,dx,dy] of BRIDGE[Q.br].l){const x=cx+dx*z*1.1,y=cy+dy*z*1.6;if(night)glow(x,y,COL[c],Math.max(3,z*.35));else{ctx.fillStyle=COL[c];ctx.beginPath();ctx.arc(x,y,z*.45,0,7);ctx.fill()}}
 }
-function drawSign(night){
- const x=W*.62,base=HY()+H*.1,z=H*.1,cy=HY()-H*.16;
- coast(night,-10,W+10,[.004,.01,.012,.008,.014,.01,.006,.012,.009,.005],9);
- ctx.strokeStyle=night?'#1a2633':'#555';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,base);ctx.lineTo(x,cy-z*1.2);ctx.stroke();
+function drawSign(night,x=W*.62,cy=HY()-H*.16,z=H*.1,base=HY()+H*.1,bg=true){
+ if(bg)coast(night,-10,W+10,[.004,.01,.012,.008,.014,.01,.006,.012,.009,.005],9);
+ ctx.strokeStyle=night?'#1a2633':'#555';ctx.lineWidth=Math.max(1,Math.min(4,z*.08));ctx.beginPath();ctx.moveTo(x,base);ctx.lineTo(x,cy-z*1.2);ctx.stroke();
  const k=Q.sign;
  if(k=='B6'){if(night){glow(x,cy-z,COL.R,4);glow(x,cy,COL.R,4);glow(x,cy+z,COL.G,4)}else{shape('ball',x,cy-z*1.1,z*.35);shape('ball',x,cy-z*.3,z*.35);shape('coneD',x,cy+z*.6,z*.4)}return}
  if(night)return;
@@ -1484,7 +1487,8 @@ function drawSign(night){
 }
 function frame(now){
  if(W&&Q){const tt=(now-Q.t0)/1000;ctx.clearRect(0,0,W,H);scene(Q.night,Q.fog);
-  if(Q.cat=='nok'&&!Q.fog&&Q.kind!='sign'&&!Q.lockv&&!Q.apprv&&!Q.vp){if(!Q.nokv)Q.nokv={d:'canal',o:[30,0],h:0,masts:[],km0:Math.round(rnd(3,96)),kmDir:pick([1,-1])};drawVP(Q.night,tt,Q.nokv)}
+  const nokSign=Q.cat=='nok'&&Q.kind=='sign';
+  if(Q.cat=='nok'&&!Q.fog&&!nokSign&&!Q.lockv&&!Q.apprv&&!Q.vp){if(!Q.nokv)Q.nokv={d:'canal',o:[30,0],h:0,masts:[],km0:Math.round(rnd(3,96)),kmDir:pick([1,-1])};drawVP(Q.night,tt,Q.nokv)}
   if(Q.rev&&Q.rev.bg)drawRevBg(Q.night);
   if(Q.channel||Q.kind=='channel')drawVP(Q.night,tt);
   if(Q.kind=='ves'&&Q.v&&Q.v.near)drawNearShip(Q.night,tt);
@@ -1493,9 +1497,14 @@ function frame(now){
   else if(Q.kind=='lead')drawLead(Q.night,tt);
   else if(Q.kind=='range')drawRange(Q.night,tt);
   else if(Q.kind=='bridge')drawBridge(Q.night);
-  else if(Q.kind=='sign')drawSign(Q.night);
+  else if(nokSign){if(!Q.nokv)Q.nokv={d:'canal',o:[30,0],h:0,masts:[],km0:Math.round(rnd(3,96)),kmDir:pick([1,-1])};if(!Q.signP)Q.signP=[96,Math.round(rnd(150,230))];
+   const sp=Q.signP,hb=Math.atan2(sp[0]-30,sp[1])/R; // Tafel am rechten Ufer, 1,6 m × 1,6 m, Mitte 4 m über Wasser
+   if(bino){drawVP(Q.night,tt,Object.assign({},Q.nokv,{h:hb}));drawSign(Q.night,W/2,HY()-H*.16,H*.1,HY()+H*.1,false);Q._bb=(Q.C||0)+hb}
+   else{drawVP(Q.night,tt,Q.nokv);const pr=vpProj(Q.nokv),p0=pr.P(sp,0),pc=pr.P(sp,4);drawSign(Q.night,p0[0],pc[1],Math.max(1.5,pr.F*.8/p0[2]),p0[1],false);Q._bb=null}}
+  else if(Q.kind=='sign'){if(bino)drawSign(Q.night,W/2);else{const F=(W/2)/Math.tan(25*R),d=250;drawSign(Q.night,W*.62,HY()-F*2/d,Math.max(1.5,F*.8/d),HY()+F*2/d)}} // bloßes Auge: Tafel 1,6 m in 250 m
   else if(Q.kind=='nsig')drawNsig(Q.night,tt);
-  if(Q.kind=='mark'&&bino)binoMask();else if(Q.kind!='bridge')bow(Q.night,Q.b,Q.fog);{const bb=document.getElementById('bino'),sh=Q.kind=='mark';if(bb.hidden==sh)bb.hidden=!sh}hud()}
+  const bk=Q.kind=='mark'||Q.kind=='sign'||Q.kind=='bridge'||Q.kind=='nsig';
+  if(bk&&bino)binoMask(Q.kind=='mark'?null:Q.kind=='nsig'||nokSign?Q._bb:null);else if(Q.kind!='bridge')bow(Q.night,Q.b,Q.fog);{const bb=document.getElementById('bino'),sh=bk;if(bb.hidden==sh)bb.hidden=!sh}hud()}
  requestAnimationFrame(frame);
 }
 
@@ -1720,7 +1729,7 @@ addEventListener('pointerdown',()=>ac(),{once:true});
  [dlg,ab].forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}));
  document.querySelectorAll('.seg button,#cats input').forEach(x=>x.addEventListener(x.tagName=='INPUT'?'change':'click',()=>setTimeout(upd)));upd()}
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.target.tagName=='INPUT'&&e.target.type!='checkbox')return;if(e.target.type=='checkbox'&&e.key==' '&&!answered)return;
- if((e.key=='f'||e.key=='F')&&Q.kind=='mark'){binoSet(!bino);return}
+ if((e.key=='f'||e.key=='F')&&!document.getElementById('bino').hidden){binoSet(!bino);return}
  if(/^[1-9]$/.test(e.key)&&!answered&&+e.key<=Q.opts.length)choose(+e.key-1);
  else if(e.key=='Enter'||e.key==' '){if(answered){e.preventDefault();next()}else if(Q.multi&&e.key=='Enter'){e.preventDefault();submit()}}});
 document.getElementById('bino').onclick=()=>binoSet(!bino);binoSet(bino);
