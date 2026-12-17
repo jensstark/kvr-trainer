@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.8.11
+KVR-Trainer 1.8.12
 
 MIT License
 
@@ -76,10 +76,13 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
 .setbtn{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);min-height:44px;padding:0 16px;font-size:15px;cursor:pointer}
 .setbtn:hover{border-color:var(--ink)}
 .setsum{color:var(--dim);font-size:14px}
-#setdlg{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px 22px;max-width:min(680px,94vw)}
-#setdlg::backdrop{background:rgba(0,0,0,.6)}
-#setdlg h2{margin:0 0 12px;font-size:22px}
-#setdlg h3{margin:16px 0 8px;font-size:15px;color:var(--dim);font-weight:600}
+.ftr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.dlg p{margin:0 0 8px;line-height:1.5;color:var(--ink);font-size:15px}
+.dlg a{color:inherit}
+#setdlg,.dlg{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px 22px;max-width:min(680px,94vw);max-height:88vh;overflow:auto}
+#setdlg::backdrop,.dlg::backdrop{background:rgba(0,0,0,.6)}
+#setdlg h2,.dlg h2{margin:0 0 12px;font-size:22px}
+#setdlg h3,.dlg h3{margin:16px 0 8px;font-size:15px;color:var(--dim);font-weight:600}
 #setdlg .seg{display:inline-flex}
 .setfoot{display:flex;justify-content:flex-end;margin-top:18px}
 .chips label{position:relative}
@@ -93,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.11</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.8.12</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -171,7 +174,19 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap">Grundlage: KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.<br>Version 1.8.11 · © 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz für den Programmcode: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext. Kein Ersatz für die amtlichen Texte – ohne Gewähr.<br>Kartendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL; die daraus entnommenen Daten stehen ebenfalls unter ODbL) · Tiefenlinien: Quelle: Bundesamt für Seeschifffahrt und Hydrographie (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>), vereinfacht · Tiefenflächen und Lotungen: EMODnet Bathymetry Consortium, Elbe aus „1850 HRDTM 1/512 Elbe approach“ (BSH, Vermessung 2010), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, gemittelt und in Tiefenklassen eingeteilt, Tiefenlinien der Elbe bis 9,12° O daraus abgeleitet. Übungskarten, nicht zur Navigation.</div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.8.12 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
+ <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
+ <h3>Bedienung</h3>
+ <p>Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter.</p>
+ <h3>Grundlage</h3>
+ <p>KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Kein Ersatz für die amtlichen Texte – ohne Gewähr.</p>
+ <h3>Lizenz</h3>
+ <p>© 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz für den Programmcode: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext.</p>
+ <h3>Kartendaten</h3>
+ <p>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL; die daraus entnommenen Daten stehen ebenfalls unter ODbL) · Tiefenlinien: Quelle: Bundesamt für Seeschifffahrt und Hydrographie (<a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">dl-de/by-2-0</a>), vereinfacht · Tiefenflächen und Lotungen: EMODnet Bathymetry Consortium, Elbe aus „1850 HRDTM 1/512 Elbe approach“ (BSH, Vermessung 2010), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, gemittelt und in Tiefenklassen eingeteilt, Tiefenlinien der Elbe bis 9,12° O daraus abgeleitet. Übungskarten, nicht zur Navigation.</p>
+ <div class="setfoot"><button class="setbtn dlgok">Schließen</button></div>
+</dialog>
 
 <script>
 {
@@ -833,7 +848,7 @@ function genNok(night){
    return mkN({kind:'sign',night:false,sign:'B4',prompt:'Was bedeutet dieses Zeichen?',sit:'Am Ufer des Nord-Ostsee-Kanals.',opts:o,ans:'Grenze eines Weichengebietes',exp:'<p><b>Grenze eines Weichengebietes.</b> Quadratische weiße Tafel mit schwarzem Rand.</p><p class="ref">SeeSchStrO Anlage I B.4</p>'});}
   const o=shuf(['Höchstgeschwindigkeit 12 km/h über Grund','Höchstgeschwindigkeit 12 km/h durchs Wasser','Höchstgeschwindigkeit 12 kn über Grund','Mindestgeschwindigkeit 12 km/h']);
   return mkN({kind:'sign',night:false,sign:'A3n',prompt:'Was gilt hier?',sit:'Diese Tafel steht am Ufer des Nord-Ostsee-Kanals.',opts:o,ans:'Höchstgeschwindigkeit 12 km/h über Grund',exp:'<p><b>Höchstgeschwindigkeit 12 km/h über Grund.</b> Die Tafel A.3 gibt die Höchstgeschwindigkeit in km/h an – sonst durchs Wasser, auf dem Nord-Ostsee-Kanal aber über Grund. Seit dem 1. Juli 2023 gelten auf dem NOK einheitlich 12 km/h (6,5 kn) über Grund für alle Fahrzeuge und Verbände, wegen Schäden an den Unterwasserböschungen.</p><p class="ref">SeeSchStrO Anlage I A.3; Allgemeinverfügung WSA Nord-Ostsee-Kanal vom 25.05.2023 (BfS 19/23)</p>'});}
- if(c=='ground'){const o=shuf(['Ein weißes Rundumlicht an dem Teil, der am weitesten ins Fahrwasser ragt','Ein gelbes Rundumlicht unter dem vorderen Topplicht','Ein grünes Rundumlicht an Steuerbord','Zwei grüne Rundumlichter übereinander']);
+ if(c=='ground'){if(!night)return genNok(night);const o=shuf(['Ein weißes Rundumlicht an dem Teil, der am weitesten ins Fahrwasser ragt','Ein gelbes Rundumlicht unter dem vorderen Topplicht','Ein grünes Rundumlicht an Steuerbord','Zwei grüne Rundumlichter übereinander']);
   return mkN({kind:'plain',prompt:'Wie kennzeichnet sich nachts ein am Ufer festgekommenes Fahrzeug auf dem NOK?',sit:'Auf dem Nord-Ostsee-Kanal. Ein Fahrzeug ist am Ufer festgekommen.',opts:o,ans:'Ein weißes Rundumlicht an dem Teil, der am weitesten ins Fahrwasser ragt',
    exp:'<p>Am Ufer festgekommene Fahrzeuge zeigen nachts ein weißes Rundumlicht an dem Teil, der am weitesten ins Fahrwasser ragt. Gelb unter dem Topplicht: Freifahrer; ein Grün: Lotsenfahrzeug Gruppe 4 (oder Freifahrer 4 mit Gelb); zwei Grün übereinander: Lotsenfahrzeug Gruppe 5 oder 6.</p><p class="ref">SeeSchStrO Anlage II Nr. 14</p>'});}
  return genNok(night);
@@ -1594,9 +1609,10 @@ addEventListener('pointerdown',()=>ac(),{once:true});
 {const dlg=document.getElementById('setdlg'),MN={day:'Tag',night:'Nacht',mix:'Gemischt'},n=document.querySelectorAll('#cats input').length;
  const upd=()=>{document.getElementById('setsum').textContent=`${MN[mode]} · ${cats.size} von ${n} Themen`};
  document.getElementById('setbtn').onclick=()=>dlg.showModal();document.getElementById('setok').onclick=()=>dlg.close();
- dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()});
+ const ab=document.getElementById('aboutdlg');document.getElementById('aboutbtn').onclick=()=>ab.showModal();ab.querySelector('.dlgok').onclick=()=>ab.close();
+ [dlg,ab].forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}));
  document.querySelectorAll('.seg button,#cats input').forEach(x=>x.addEventListener(x.tagName=='INPUT'?'change':'click',()=>setTimeout(upd)));upd()}
-addEventListener('keydown',e=>{if(document.getElementById('setdlg').open)return;if(e.target.tagName=='INPUT'&&e.target.type!='checkbox')return;if(e.target.type=='checkbox'&&e.key==' '&&!answered)return;
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;if(e.target.tagName=='INPUT'&&e.target.type!='checkbox')return;if(e.target.type=='checkbox'&&e.key==' '&&!answered)return;
  if(/^[1-9]$/.test(e.key)&&!answered&&+e.key<=Q.opts.length)choose(+e.key-1);
  else if(e.key=='Enter'||e.key==' '){if(answered){e.preventDefault();next()}else if(Q.multi&&e.key=='Enter'){e.preventDefault();submit()}}});
 score();next();requestAnimationFrame(frame);
