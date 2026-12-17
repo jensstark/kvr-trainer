@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.17
+KVR-Trainer 1.9.18
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.17</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.18</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.17 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.18 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1392,7 +1392,7 @@ function shape(s,x,y,z,c='#111'){if(s=='none')return;
  else if(s=='flagB'){ctx.fillStyle='#d62a1e';ctx.moveTo(x,y-z);ctx.lineTo(x+z*2.6,y-z);ctx.lineTo(x+z*1.8,y);ctx.lineTo(x+z*2.6,y+z);ctx.lineTo(x,y+z)}
  else if(s=='flagN'){ctx.closePath();const w=z*2.4,h=z*1.8;for(let i=0;i<4;i++)for(let j=0;j<4;j++){ctx.fillStyle=(i+j)%2?'#fff':'#1f3fa8';ctx.fillRect(x+i*w/4,y-z+j*h/4,w/4+.5,h/4+.5)}ctx.strokeStyle='#999';ctx.lineWidth=1/VZ;ctx.strokeRect(x,y-z,w,h);ctx.beginPath()}
  else if(s=='flagH'){ctx.closePath();ctx.fillStyle='#fff';ctx.fillRect(x,y-z,z*1.2,z*1.8);ctx.fillStyle='#d62a1e';ctx.fillRect(x+z*1.2,y-z,z*1.2,z*1.8);ctx.strokeStyle='#999';ctx.lineWidth=1/VZ;ctx.strokeRect(x,y-z,z*2.4,z*1.8);ctx.beginPath()}
- else if(s.startsWith('pen')){ctx.closePath();const L=z*2.6,h=z*1.4,pth=()=>{ctx.beginPath();ctx.moveTo(x,y-h/2);ctx.lineTo(x+L,y-h*.15);ctx.lineTo(x+L,y+h*.15);ctx.lineTo(x,y+h/2);ctx.closePath()};ctx.save();pth();ctx.clip();
+ else if(s.startsWith('pen')){ctx.closePath();const L=z*3.6,h=z*1.8,pth=()=>{ctx.beginPath();ctx.moveTo(x,y-h/2);ctx.lineTo(x+L,y-h*.15);ctx.lineTo(x+L,y+h*.15);ctx.lineTo(x,y+h/2);ctx.closePath()};ctx.save();pth();ctx.clip();
   if(s=='pen2'){ctx.fillStyle='#1f3fa8';ctx.fillRect(x,y-h,L,2*h);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+L*.33,y,h*.26,0,7);ctx.fill()}
   else if(s=='pen3'){for(const [c,a] of [['#d62a1e',0],['#fff',1],['#1f3fa8',2]]){ctx.fillStyle=c;ctx.fillRect(x+a*L/3,y-h,L/3+.5,2*h)}}
   else{ctx.fillStyle='#d62a1e';ctx.fillRect(x,y-h,L,2*h);ctx.fillStyle='#fff';ctx.fillRect(x+L*.28,y-h,L*.12,2*h);ctx.fillRect(x,y-h*.08,L,h*.16)}
@@ -1469,7 +1469,14 @@ function drawVessel(night,tt){
   const rows=sh>8?3:1,n=Math.max(1,Math.round(len/2.2));
   for(let rr=0;rr<rows;rr++){const top=h1-1.6-rr*3;for(let i=0;i<n;i++){const A=lerp3(a,b,(i+.28)/n),B=lerp3(a,b,(i+.72)/n);poly([[...A,top-.9],[...B,top-.9],[...B,top],[...A,top]],'#2b3540')}}};
  // Masthöhen und Lichter (nachts) vorab
- const ms={};for(const x of [...L,...day]){if(t.hull=='sail'||t.hull=='plane'||x.k=='deck')continue;const key=Math.round(x.l);ms[key]=Math.max(ms[key]||0,x.h+1)}
+ // Signale hängen an senkrechten Flaggleinen, die von einer waagerechten Spiere am Mast bis an Deck laufen – nicht direkt am Mast
+ const HH={ball:.3,coneU:.3,coneD:.3,cyl:.6,dia:.6,hour:.6},isFl=q=>/^(flag|pen)/.test(q),hh=q=>HH[q]??.5;
+ const TY=t.hull=='big'?3:t.hull=='tiny'?1:1.8,dayS=day.filter(q=>q.s!='none').map(q=>Object.assign({},q,t.hull!='sail'&&Math.abs(q.t||0)<=1?{t:TY}:{})),grpS={},rig=[];
+ if(t.hull!='sail'){for(const q of dayS){const key=q.l+'/'+q.t;(grpS[key]=grpS[key]||[]).push(q)}
+  for(const g of Object.values(grpS)){g.sort((a,b)=>b.h-a.h); // dicht übereinander: Signalkörper 1,5 m Abstand (KVR Anlage I Nr. 6 b), Flaggen und Wimpel unmittelbar untereinander
+   for(let i=1;i<g.length;i++){const gap=isFl(g[i-1].s)&&isFl(g[i].s)?.25:1.5;g[i].h=g[i-1].h-hh(g[i-1].s)-gap-hh(g[i].s)}
+   rig.push({l:g[0].l,t:g[0].t,yt:g[0].h+hh(g[0].s)+.6})}}
+ const ms={};for(const x of [...L,...dayS]){if(t.hull=='sail'||t.hull=='plane'||x.k=='deck')continue;const key=Math.round(x.l);ms[key]=Math.max(ms[key]||0,x.h+1)}for(const g of rig){const key=Math.round(g.l);ms[key]=Math.max(ms[key]||0,g.yt+1)}
  const r=Math.max(2.4,Math.min(6,W*.0045));
  let lp=[];if(night){lp=visible(L,v.phi,tt).map(x=>{const p=P(x.l,x.t,x.h);return {x,px:p[0],py:p[1],wy:P(x.l,x.t,0)[1]}});
   lp.sort((a,b)=>b.py-a.py);const gap=r*4;
@@ -1519,17 +1526,11 @@ function drawVessel(night,tt){
  // 5. Signalkörper am Tage in echter Größe (KVR Anlage I Nr. 6: Ball 0,6 m, Kegel 0,6 × 0,6 m, Zylinder 0,6 × 1,2 m, Rhombus 0,6 × 1,2 m); zum Erkennen gibt es das Fernglas
  let ds2=[];
  if(!night){
-  const EXT={ball:1,cyl:2,dia:2,coneU:1,coneD:1,hour:2};
-  // Senkrechter Abstand übereinander: KVR Anlage I Nr. 6 b mindestens 1,5 m zwischen den Körpern – so dicht wie zulässig
-  const HH={ball:.3,coneU:.3,coneD:.3,cyl:.6,dia:.6,hour:.6},dayS=day.map(s=>Object.assign({},s)),grpS={};
-  for(const s of dayS){if(!(s.s in HH))continue;const key=s.l+'/'+(s.t||0);(grpS[key]=grpS[key]||[]).push(s)}
-  for(const g of Object.values(grpS)){g.sort((a,b)=>b.h-a.h);for(let i=1;i<g.length;i++)g[i].h=g[i-1].h-HH[g[i-1].s]-1.5-HH[g[i].s]}
-  ds2=dayS.map(s=>{const p=P(s.l,s.t||0,s.h);return {s,x:p[0],y:p[1],y0:p[1],z:Math.max(1.2,KS(s.l,s.t||0)*.3)}}).sort((a,b)=>b.y-a.y);
-  for(let i=1;i<ds2.length;i++){const a=ds2[i];for(let j=0;j<i;j++){const b=ds2[j];if(Math.abs(a.x-b.x)<a.z*1.5){const need=((EXT[a.s.s]||1)*a.z+(EXT[b.s.s]||1)*b.z+.45*a.z);if(b.y-a.y<need)a.y=b.y-need}}}
-  const drawSig=d=>{const s=d.s,dy=d.y-d.y0;ctx.strokeStyle='#2a2f35';
-   if(Math.abs(s.t||0)>1){const p0=P(s.l,0,s.h+1.6),p1=P(s.l,s.t,s.h+1.6);ctx.lineWidth=2/VZ;ctx.beginPath();ctx.moveTo(p0[0],p0[1]+dy);ctx.lineTo(p1[0],p1[1]+dy);ctx.lineTo(d.x,d.y-d.z*(/^flag/.test(s.s)?1.7:s.s=='ball'||s.s[0]=='c'&&s.s!='cyl'?1:2));ctx.stroke()} // Rahe mit Aufholer bis zum Signalkörper
-   else{const top=Math.min(...ds2.filter(e=>Math.abs(e.x-d.x)<d.z*1.5).map(e=>e.y));const mt=ms[s.l]!=null?P(s.l,0,ms[s.l])[1]:d.y;if(top<mt-1){ctx.lineWidth=mastW(s.l,0);ctx.beginPath();ctx.moveTo(d.x,mt);ctx.lineTo(d.x,top-d.z);ctx.stroke()}}
-   shape(s.s,d.x,d.y,d.z*(/^flag/.test(s.s)?1.7:1))};
+  for(const g of rig){const h0=hulls.find(h=>g.l>=h.l0&&g.l<=h.l1);let foot=h0?h0.fb:1;if(h0)for(const sp2 of h0.sup)if(g.l>=sp2[0]&&g.l<=sp2[1]&&Math.abs(g.t-(h0.t||0))<=h0.b*.4)foot=Math.max(foot,sp2[2]);
+   push(dep(g.l,g.t)+2.5*EPS,()=>{const a=P(g.l,0,g.yt),b=P(g.l,g.t,g.yt),c=P(g.l,g.t,foot);ctx.strokeStyle='#2a2f35';ctx.lineWidth=Math.max(1.2/VZ,KS(g.l,0)*.1);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();
+    ctx.strokeStyle='#3a3f45';ctx.lineWidth=1/VZ;ctx.beginPath();ctx.moveTo(...b);ctx.lineTo(...c);ctx.stroke()})}
+  ds2=dayS.map(q=>{const p=P(q.l,q.t||0,q.h);return {s:q,x:p[0],y:p[1],z:Math.max(1.2,KS(q.l,q.t||0)*.3)}});
+  const drawSig=d=>shape(d.s.s,d.x,d.y,d.z*(isFl(d.s.s)?1.7:1));
   if(t.hull!='sail')for(const d of ds2)push(dep(d.s.l,d.s.t||0)+3*EPS,()=>drawSig(d));
   else Q._drawSig=drawSig;
  }
