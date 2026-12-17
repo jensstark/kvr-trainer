@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.21
+KVR-Trainer 1.9.22
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.21</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.22</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,13 +182,13 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.21 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.22 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
  <p>Nachts sieht man nur die Lichter; die Seekarte zeigt nach jeder Antwort, wie die Lage wirklich ist. Bei Fragen mit mehreren richtigen Antworten kreuzt du alle an und drückst „Antworten“. Tasten 1–9 wählen, Enter bestätigt bzw. geht weiter. Seezeichen, Tafeln und Signale siehst du zunächst durchs Fernglas; F oder die Schaltfläche oben rechts schaltet auf bloßes Auge um.</p>
  <h3>Grundlage</h3>
- <p>KVR (Fassung 2021) Regeln 9–35 und Anlage IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 2, 8, 10, 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Kein Ersatz für die amtlichen Texte – ohne Gewähr.</p>
+ <p>KVR (Fassung 2021) Regeln 1–35, Anlagen I und IV, Betonnungssystem IALA Region A, SeeSchStrO §§ 2, 8, 10, 24–26, §§ 41–51 (Nord-Ostsee-Kanal), Anlage I und II (Auszug). Kein Ersatz für die amtlichen Texte – ohne Gewähr.</p>
  <h3>Lizenz</h3>
  <p>© 2026 Jens Stark · entwickelt mit Claude Opus (Anthropic) · MIT-Lizenz für den Programmcode: Nutzung, Weitergabe und Änderung frei, auch kommerziell; Lizenztext im Quelltext.</p>
  <h3>Kartendaten</h3>
@@ -215,7 +215,7 @@ const TW=(l,h)=>({k:'stern',c:'Y',l,t:0,h});
 const RD=(c,l,h,t=0)=>({k:'round',c,l,t,h});
 const FL=(c,l,h,p)=>({k:'flash',c,l,t:0,h,p});
 const ISO=(k,l,h,t=0)=>({k,c:'Y',l,t,h});
-const BIG=()=>[M(25,22),M(-25,32),...SD(8,14,9),ST(-55,9)];
+const BIG=()=>[M(30,22),M(-28,32),...SD(-38,17,9),ST(-55,9)]; // Anlage I Nr. 3 a: Topplichter mind. halbe Länge auseinander, vorderes höchstens ¼ Länge hinter dem Vorsteven; Seitenlichter an den Brückennocken
 const SMALL=()=>[M(5,11),...SD(0,6,3.5),ST(-17,4)];
 const HULL={
  tiny:[{l0:-4,l1:4,b:2.6,fb:1,sup:[[-2,1,2.2]]}],
@@ -239,26 +239,28 @@ const T={
  motorsail:{n:'Segelfahrzeug unter Maschine',hull:'sail',L:()=>[M(.5,9),...SD(3,1.6,1.7),ST(-5.5,1.4)],day:[{s:'coneD',l:2.3,h:9}],dk:'motorsail',dn:'Segelfahrzeug, das zugleich mit Maschine fährt',r:'Regel 25 e, 23',d:'Es gilt als Maschinenfahrzeug: nachts Topplicht, Seitenlichter, Hecklicht. Am Tage vorn ein Kegel mit der Spitze nach unten.'},
  tow:{n:'Schleppverband, Schlepplänge bis 200 m',hull:'tow',L:()=>[M(6,13),M(6,11),...SD(2,6,4),ST(-12,4),TW(-12,5.6),...SD(-52,3,6),ST(-90,3)],r:'Regel 24 a, e',d:'Schlepper: zwei Topplichter senkrecht übereinander, Seitenlichter, Hecklicht und darüber das gelbe Schlepplicht. Anhang: Seitenlichter und Hecklicht.'},
  tow_long:{n:'Schleppverband, Schlepplänge über 200 m',hull:'towlong',L:()=>[M(6,15),M(6,13),M(6,11),...SD(2,6,4),ST(-12,4),TW(-12,5.6),...SD(-224,3,6),ST(-262,3)],day:[{s:'dia',l:6,h:9},{s:'dia',l:-241,h:6}],dk:'towlong',dn:'Schleppverband über 200 m',r:'Regel 24 a, e',d:'Nachts drei Topplichter senkrecht übereinander statt zwei. Am Tage je ein Rhombus auf Schlepper und Anhang – also zwei Rhomben, wenn beide in Sicht sind.'},
+ tow_ram:{n:'Manövrierbehinderter Schleppverband, Schlepplänge bis 200 m',hull:'tow',L:()=>[M(6,13),M(6,11),...SD(2,6,4),ST(-12,4),TW(-12,5.6),RD('R',-4,14),RD('W',-4,12),RD('R',-4,10),...SD(-52,3,6),ST(-90,3)],day:[{s:'ball',l:-4,h:13.5},{s:'dia',l:-4,h:11.1},{s:'ball',l:-4,h:8.7}],dk:'ram',dn:'Manövrierbehindertes Fahrzeug',r:'Regel 24 a, 27 c',d:'Lichter des Schleppverbands (zwei Topplichter übereinander, gelbes Schlepplicht über dem Hecklicht) und zusätzlich Rot–Weiß–Rot rundum, weil Schlepper und Anhang erheblich behindert sind, vom Kurs abzuweichen. Am Tage Ball–Rhombus–Ball. Gilt als manövrierbehindert (Regel 18).'},
+ tow_long_ram:{n:'Manövrierbehinderter Schleppverband, Schlepplänge über 200 m',hull:'towlong',L:()=>[M(6,15),M(6,13),M(6,11),...SD(2,6,4),ST(-12,4),TW(-12,5.6),RD('R',-4,14),RD('W',-4,12),RD('R',-4,10),...SD(-224,3,6),ST(-262,3)],day:[{s:'dia',l:6,h:9},{s:'ball',l:-4,h:13.5},{s:'dia',l:-4,h:11.1},{s:'ball',l:-4,h:8.7},{s:'dia',l:-241,h:6}],dk:'towram',dn:'Manövrierbehinderter Schleppverband über 200 m',r:'Regel 24 a, 27 c',d:'Drei Topplichter übereinander, Schlepplicht, dazu Rot–Weiß–Rot rundum. Am Tage auf dem Schlepper Ball–Rhombus–Ball und der Rhombus des langen Schleppverbands, auf dem Anhang ein Rhombus. Gilt als manövrierbehindert (Regel 18).'},
  push:{n:'Schubverband (nicht starr verbunden)',hull:'push',L:()=>[M(3,13),M(3,11),...SD(0,6,4),ST(-10,4),...SD(68,4,7)],r:'Regel 24 c, f',d:'Schubschiff: zwei Topplichter übereinander, Seitenlichter, Hecklicht – aber kein gelbes Schlepplicht. Das geschobene Fahrzeug führt vorn Seitenlichter.'},
  along:{n:'Längsseits schleppender Verband',hull:'along',L:()=>[M(6,13),M(6,11),...SD(2,6,4),ST(-12,4),...SD(24,3,5.5,-10),ST(-20,3,-10)],r:'Regel 24 c, f',d:'Schlepper: zwei Topplichter übereinander, Seitenlichter, Hecklicht, kein Schlepplicht. Das längsseits geschleppte Fahrzeug: vorn Seitenlichter und ein Hecklicht.'},
- trawl:{n:'Trawler beim Fischen (mit Fahrt durchs Wasser)',hull:'fish',L:()=>[RD('G',4,10),RD('W',4,8),...SD(1,4.5,3.5),ST(-14,3.5)],day:[{s:'hour',l:4,h:9.5}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 b',d:'Grün über Weiß rundum; Seitenlichter und Hecklicht nur bei Fahrt durchs Wasser. Unter 50 m ist das achtere Topplicht freigestellt. Am Tage ein Stundenglas.'},
- trawl_big:{n:'Trawler ab 50 m beim Fischen (mit Fahrt durchs Wasser)',hull:'big',L:()=>[RD('G',25,20),RD('W',25,17.5),M(-25,30),...SD(8,14,9),ST(-55,9)],day:[{s:'hour',l:25,h:20}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 b',d:'Grün über Weiß rundum und ein Topplicht achterlicher und höher als das grüne Licht; bei Fahrt durchs Wasser Seitenlichter und Hecklicht. Am Tage ein Stundenglas.'},
- fish:{n:'Fischendes Fahrzeug, nicht trawlend (mit Fahrt durchs Wasser)',hull:'fish',L:()=>[RD('R',4,10),RD('W',4,8),...SD(1,4.5,3.5),ST(-14,3.5)],day:[{s:'hour',l:4,h:9.5}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 c',d:'Rot über Weiß rundum; Seitenlichter und Hecklicht nur bei Fahrt durchs Wasser. Am Tage ein Stundenglas.'},
+ trawl:{n:'Trawler beim Fischen (mit Fahrt durchs Wasser)',hull:'fish',L:()=>[RD('G',4,10),RD('W',4,8),...SD(1,4,3.5),ST(-14,3.5)],day:[{s:'hour',l:4,h:9.5}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 b',d:'Grün über Weiß rundum; Seitenlichter und Hecklicht nur bei Fahrt durchs Wasser. Unter 50 m ist das achtere Topplicht freigestellt. Am Tage ein Stundenglas. In nächster Nähe anderer Fischer sind Zusatzzeichen nach Anlage II möglich (z. B. Weiß über Rot beim Einholen, Rot über Rot bei festgekommenem Netz) – nicht mit Lotse oder manövrierunfähig verwechseln.'},
+ trawl_big:{n:'Trawler, wahrscheinlich 50 m oder länger, beim Fischen (mit Fahrt durchs Wasser)',hull:'big',L:()=>[RD('G',30,20),RD('W',30,17.5),M(-28,30),...SD(8,12.5,9),ST(-55,9)],day:[{s:'hour',l:30,h:20}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 b',d:'Grün über Weiß rundum und ein Topplicht achterlicher und höher als das grüne Licht – Pflicht ab 50 m, unter 50 m freigestellt (Regel 26 b ii); bei Fahrt durchs Wasser Seitenlichter und Hecklicht. Am Tage ein Stundenglas. In nächster Nähe anderer Fischer kann ein Trawler zusätzlich Zeichen nach Anlage II zeigen: zwei weiße Lichter übereinander beim Ausbringen, Weiß über Rot beim Einholen, Rot über Rot bei festgekommenem Netz – jeweils tiefer als Grün über Weiß.'},
+ fish:{n:'Fischendes Fahrzeug, nicht trawlend (mit Fahrt durchs Wasser)',hull:'fish',L:()=>[RD('R',4,10),RD('W',4,8),...SD(1,4,3.5),ST(-14,3.5)],day:[{s:'hour',l:4,h:9.5}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 c',d:'Rot über Weiß rundum; Seitenlichter und Hecklicht nur bei Fahrt durchs Wasser. Am Tage ein Stundenglas.'},
  fish_still:{n:'Fischendes Fahrzeug ohne Fahrt durchs Wasser',hull:'fish',side:0,L:()=>[RD('R',4,10),RD('W',4,8)],day:[{s:'hour',l:4,h:9.5}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 c',d:'Rot über Weiß rundum; ohne Fahrt durchs Wasser keine Seitenlichter und kein Hecklicht. Am Tage ein Stundenglas.'},
- fish_gear:{n:'Fischendes Fahrzeug, Fanggerät über 150 m ausgebracht',hull:'fish',L:()=>[RD('R',4,10),RD('W',4,8),RD('W',4,6,4.5),...SD(1,4.5,3.5),ST(-14,3.5)],day:[{s:'hour',l:4,h:9.5},{s:'coneU',l:4,h:8,t:4.5}],dk:'fishgear',dn:'Fischendes Fahrzeug mit Fanggerät über 150 m',r:'Regel 26 c ii',d:'Zusätzlich zu Rot über Weiß ein weißes Rundumlicht in Richtung des Fanggeräts; am Tage dort ein Kegel mit der Spitze nach oben.'},
- nuc:{n:'Manövrierunfähiges Fahrzeug (mit Fahrt durchs Wasser)',hull:'big',L:()=>[RD('R',25,25),RD('R',25,22),...SD(8,14,9),ST(-55,9)],day:[{s:'ball',l:25,h:24.5},{s:'ball',l:25,h:21}],dk:'nuc',dn:'Manövrierunfähiges Fahrzeug',r:'Regel 27 a',d:'Zwei rote Rundumlichter übereinander, keine Topplichter; bei Fahrt durchs Wasser zusätzlich Seitenlichter und Hecklicht. Am Tage zwei Bälle.'},
- nuc_still:{n:'Manövrierunfähiges Fahrzeug ohne Fahrt durchs Wasser',hull:'big',side:0,L:()=>[RD('R',25,25),RD('R',25,22)],day:[{s:'ball',l:25,h:24.5},{s:'ball',l:25,h:21}],dk:'nuc',dn:'Manövrierunfähiges Fahrzeug',r:'Regel 27 a',d:'Nur die zwei roten Rundumlichter, ohne Seiten- und Hecklichter. Am Tage zwei Bälle übereinander.'},
+ fish_gear:{n:'Fischendes Fahrzeug, Fanggerät über 150 m ausgebracht',hull:'fish',L:()=>[RD('R',4,10),RD('W',4,8),RD('W',4,6,4.5),...SD(1,4,3.5),ST(-14,3.5)],day:[{s:'hour',l:4,h:9.5},{s:'coneU',l:4,h:8,t:4.5}],dk:'fishgear',dn:'Fischendes Fahrzeug mit Fanggerät über 150 m',r:'Regel 26 c ii',d:'Zusätzlich zu Rot über Weiß ein weißes Rundumlicht in Richtung des Fanggeräts; am Tage dort ein Kegel mit der Spitze nach oben.'},
+ nuc:{n:'Manövrierunfähiges Fahrzeug (mit Fahrt durchs Wasser)',hull:'big',L:()=>[RD('R',30,25),RD('R',30,22),...SD(8,14,9),ST(-55,9)],day:[{s:'ball',l:30,h:24.5},{s:'ball',l:30,h:21}],dk:'nuc',dn:'Manövrierunfähiges Fahrzeug',r:'Regel 27 a',d:'Zwei rote Rundumlichter übereinander, keine Topplichter; bei Fahrt durchs Wasser zusätzlich Seitenlichter und Hecklicht. Am Tage zwei Bälle.'},
+ nuc_still:{n:'Manövrierunfähiges Fahrzeug ohne Fahrt durchs Wasser',hull:'big',side:0,L:()=>[RD('R',30,25),RD('R',30,22)],day:[{s:'ball',l:30,h:24.5},{s:'ball',l:30,h:21}],dk:'nuc',dn:'Manövrierunfähiges Fahrzeug',r:'Regel 27 a',d:'Nur die zwei roten Rundumlichter, ohne Seiten- und Hecklichter. Am Tage zwei Bälle übereinander.'},
  ram:{n:'Manövrierbehindertes Fahrzeug (mit Fahrt durchs Wasser)',hull:'big',L:()=>[...BIG(),RD('R',5,20.5),RD('W',5,18),RD('R',5,15.5)],day:[{s:'ball',l:5,h:20.5},{s:'dia',l:5,h:17.5},{s:'ball',l:5,h:14.5}],dk:'ram',dn:'Manövrierbehindertes Fahrzeug',r:'Regel 27 b',d:'Rot–Weiß–Rot rundum übereinander; bei Fahrt durchs Wasser zusätzlich Topplicht(er), Seitenlichter und Hecklicht. Am Tage Ball–Rhombus–Ball.'},
  dredge:{n:'Baggerschiff / Unterwasserarbeiten',hull:'big',side:0,vars:2,L:v=>{const s=v?1:-1;return [RD('R',0,20.5),RD('W',0,18),RD('R',0,15.5),RD('R',0,13.5,-9*s),RD('R',0,11.5,-9*s),RD('G',0,13.5,9*s),RD('G',0,11.5,9*s)]},day:v=>{const s=v?1:-1;return [{s:'ball',l:0,h:20.5},{s:'dia',l:0,h:17.5},{s:'ball',l:0,h:14.5},{s:'ball',l:0,h:13.5,t:-9*s},{s:'ball',l:0,h:11,t:-9*s},{s:'dia',l:0,h:13.5,t:9*s},{s:'dia',l:0,h:10.5,t:9*s}]},dk:'dredge',dn:'Baggerschiff / Unterwasserarbeiten',r:'Regel 27 d',d:'Rot–Weiß–Rot (Ball–Rhombus–Ball) wie manövrierbehindert; zwei rote Lichter bzw. Bälle zeigen die behinderte Seite, zwei grüne Lichter bzw. Rhomben die Seite, an der man passieren darf.'},
- divers:{n:'Fahrzeug bei Taucherarbeiten',hull:'tiny',dayOnly:1,L:()=>[],day:[{s:'flagA',l:0,h:3.5}],dk:'divers',dn:'Fahrzeug bei Taucherarbeiten',r:'Regel 27 e',d:'Kann ein kleines Fahrzeug die Signale nach Regel 27 d nicht führen: Flagge „A“ des Internationalen Signalbuchs als mindestens 1 m hohe feste Tafel, rundum sichtbar. Langsam und mit Abstand vorbei.'},
+ divers:{n:'Fahrzeug bei Taucherarbeiten',hull:'tiny',dayOnly:1,L:()=>[],day:[{s:'flagA',l:0,h:3.5}],dk:'divers',dn:'Fahrzeug bei Taucherarbeiten',r:'Regel 27 e',d:'Kann ein kleines Fahrzeug die Signale nach Regel 27 d nicht führen: Flagge „A“ des Internationalen Signalbuchs als mindestens 1 m hohe feste Tafel, rundum sichtbar; nachts drei Rundumlichter Rot–Weiß–Rot senkrecht übereinander (Regel 27 e i). Langsam und mit Abstand vorbei (Bedeutung der Flagge „A“ nach dem Signalbuch).'},
  cbd:{n:'Tiefgangbehindertes Fahrzeug',hull:'big',L:()=>[...BIG(),RD('R',5,20.5),RD('R',5,18),RD('R',5,15.5)],day:[{s:'cyl',l:5,h:19}],dk:'cbd',dn:'Tiefgangbehindertes Fahrzeug',r:'Regel 28',d:'Lichter eines Maschinenfahrzeugs, dazu drei rote Rundumlichter übereinander. Am Tage ein Zylinder.'},
  pilot:{n:'Lotsenfahrzeug im Lotsdienst',hull:'small',night:1,L:()=>[RD('W',2,10.5),RD('R',2,8.5),...SD(0,5,3.5),ST(-17,3)],r:'Regel 29',d:'Weiß über Rot rundum am Masttopp, dazu Seitenlichter und Hecklicht, aber kein Topplicht.'},
- anchor:{n:'Ankerlieger, 100 m oder länger',hull:'big',side:0,L:()=>[RD('W',52,13),RD('W',-53,9),...[-40,-20,0,20,40].map(l=>({k:'deck',c:'W',l,t:0,h:8.6}))],day:[{s:'ball',l:40,h:14}],dk:'anchor',dn:'Ankerlieger',r:'Regel 30 a, c',d:'Vorn ein weißes Rundumlicht, achtern ein niedrigeres; ab 100 m Länge zusätzlich die Arbeits- bzw. Decksbeleuchtung (Regel 30 c). Am Tage ein Ball vorn.'},
+ anchor:{n:'Ankerlieger, wahrscheinlich 100 m oder länger',hull:'big',side:0,L:()=>[RD('W',52,14.5),RD('W',-53,9),...[-40,-20,0,20,40].map(l=>({k:'deck',c:'W',l,t:0,h:8.6}))],day:[{s:'ball',l:40,h:14}],dk:'anchor',dn:'Ankerlieger',r:'Regel 30 a, c',d:'Vorn ein weißes Rundumlicht, achtern ein niedrigeres; die Decksbeleuchtung darf jeder Ankerlieger einschalten, ab 100 m Länge muss er es (Regel 30 c). Unter 50 m genügt ein Rundumlicht (Regel 30 b). Am Tage ein Ball vorn.'},
  anchor_small:{n:'Ankerlieger unter 50 m',hull:'small',side:0,L:()=>[RD('W',12,9)],day:[{s:'ball',l:12,h:9}],dk:'anchor',dn:'Ankerlieger',r:'Regel 30 b',d:'Unter 50 m genügt ein weißes Rundumlicht dort, wo es am besten gesehen wird. Am Tage ein Ball.'},
- aground:{n:'Grundsitzer (auf Grund gelaufenes Fahrzeug)',hull:'big',side:0,L:()=>[RD('W',52,13),RD('W',-53,9),RD('R',5,21),RD('R',5,18.5)],day:[{s:'ball',l:5,h:21.5},{s:'ball',l:5,h:18.5},{s:'ball',l:5,h:15.5}],dk:'aground',dn:'Grundsitzer (auf Grund gelaufenes Fahrzeug)',r:'Regel 30 d',d:'Ankerlichter plus zwei rote Rundumlichter übereinander. Am Tage drei Bälle übereinander.'},
- mine:{n:'Minenräumfahrzeug',hull:'big',L:()=>[...BIG(),RD('G',25,26),RD('G',25,23.5,5.5),RD('G',25,23.5,-5.5)],day:[{s:'ball',l:25,h:26},{s:'ball',l:25,h:23.5,t:5.5},{s:'ball',l:25,h:23.5,t:-5.5}],dk:'mine',dn:'Minenräumfahrzeug',r:'Regel 27 f',d:'Lichter eines Maschinenfahrzeugs plus drei grüne Rundumlichter: eins am Vormasttopp, je eins an den Rahnocken. Nicht näher als 1000 m herangehen.'},
+ aground:{n:'Grundsitzer (auf Grund gelaufenes Fahrzeug)',hull:'big',side:0,L:()=>[RD('W',52,14.5),RD('W',-53,9),RD('R',5,21),RD('R',5,18.5)],day:[{s:'ball',l:5,h:21.5},{s:'ball',l:5,h:18.5},{s:'ball',l:5,h:15.5}],dk:'aground',dn:'Grundsitzer (auf Grund gelaufenes Fahrzeug)',r:'Regel 30 d',d:'Ankerlichter plus zwei rote Rundumlichter übereinander. Am Tage drei Bälle übereinander.'},
+ mine:{n:'Minenräumfahrzeug',hull:'big',L:()=>[...BIG(),RD('G',30,26),RD('G',30,23.5,5.5),RD('G',30,23.5,-5.5)],day:[{s:'ball',l:30,h:26},{s:'ball',l:30,h:23.5,t:5.5},{s:'ball',l:30,h:23.5,t:-5.5}],dk:'mine',dn:'Minenräumfahrzeug',r:'Regel 27 f',d:'Lichter eines Maschinenfahrzeugs plus drei grüne Rundumlichter: eins am Vormasttopp, je eins an den Rahnocken. Nicht näher als 1000 m herangehen.'},
  hover:{n:'Luftkissenfahrzeug (ohne Verdrängung)',hull:'small',night:1,L:()=>[...SMALL(),FL('Y',-4,12)],r:'Regel 23 b',d:'Lichter eines Maschinenfahrzeugs plus ein gelbes Rundum-Funkellicht.'},
- dg:{n:'Fahrzeug mit bestimmten gefährlichen Gütern',sss:1,hull:'big',L:()=>[...BIG(),RD('R',5,20)],day:[{s:'flagB',l:25,h:25}],dk:'dg',dn:'Fahrzeug mit gefährlichen Gütern',r:'SeeSchStrO Anlage II.1 Nr. 6',d:'Zusätzlich ein rotes Rundumlicht; am Tage die Flagge „B“. Gilt auch vor Anker und festgemacht.'},
+ dg:{n:'Fahrzeug mit bestimmten gefährlichen Gütern',sss:1,hull:'big',L:()=>[...BIG(),RD('R',5,20)],day:[{s:'flagB',l:30,h:25}],dk:'dg',dn:'Fahrzeug mit gefährlichen Gütern',r:'SeeSchStrO Anlage II.1 Nr. 6',d:'Zusätzlich ein rotes Rundumlicht; am Tage die Flagge „B“. Gilt auch vor Anker und festgemacht.'},
  zoll:{n:'Zollfahrzeug',sss:1,hull:'small',L:()=>[...SMALL(),RD('G',-4,15),RD('G',-4,13.5),RD('G',-4,12)],day:[{s:'flagG',l:-4,h:13}],dk:'zoll',dn:'Zollfahrzeug',r:'SeeSchStrO Anlage II.1 Nr. 2',d:'Drei grüne Rundumlichter senkrecht übereinander zusätzlich zu den KVR-Lichtern; am Tage eine viereckige grüne Flagge.'},
  sub:{n:'U-Boot der Marine in Überwasserfahrt',hull:'sub',night:1,L:()=>[M(1,8.6),FL('Y',1,9.6,.62),...SD(3,6.4,2),ST(-5,6.4)],r:'KVR Regel 1 c und e; Sondervorschriften für Fahrzeuge der Bundeswehr (Nachrichten für Seefahrer)',d:'Die Lichter eines Maschinenfahrzeugs, aber zusammengedrängt am Turm: ein Topplicht, Hecklicht hinten am Turm. Kann es nicht sicher erkannt werden, zeigt es zusätzlich mindestens 0,9 m über dem Topplicht ein gelbes Rundum-Licht mit 90 bis 105 Blitzen pro Minute. Achtung Verwechslung: Luftkissenfahrzeuge zeigen gelbes Funkellicht mit 120 oder mehr pro Minute.'},
  sub_d:{n:'U-Boot der Marine in Überwasserfahrt',hull:'sub',dayOnly:1,L:()=>[M(1,8.6),...SD(3,6.4,2),ST(-5,6.4)],day:[{s:'none',l:0,h:0}],dk:'sub_d',dn:'U-Boot in Überwasserfahrt',r:'KVR Regel 1 c und e',d:'Am Tage keine besonderen Signalkörper – erkennbar am flachen Rumpf mit Turm.'},
@@ -275,6 +277,8 @@ const visible=(L,phi,tt)=>{phi=((phi+180)%360+360)%360-180;return L.filter(x=>{c
  if(x.k=='mast')return a<=112.5; if(x.k=='G')return phi>=-3&&phi<=112.5; if(x.k=='R')return phi<=3&&phi>=-112.5;
  if(x.k=='stern')return a>=112.5; if(x.k=='flash'){const p=x.p||.5;return tt==null||(tt%p)<p/2}
  if(x.k.startsWith('iso')&&x.k!='iso'){const sd=x.k[3]=='S'?(phi>=-3||a>=177):(phi<=3||a>=177),fw2=x.k[4]=='F'?a<=112.5:a>=67.5;return sd&&fw2&&(tt==null||(tt%2)<1)} if(x.k=='iso')return tt==null||(tt%2)<1; return true})};
+// Von der Seite gleiche Farbfolge, im Bild aber verschiedene Längslage: Schleppverband (zweites Seitenlicht hinter den Topplichtern), Schub-/Längsseitsverband (davor), Gefahrgutfahrzeug (Topplichter an zwei Masten) – Fable-Prüfbericht 1.9.18 F1
+const SIDE_SET=new Set(['tow','push','along','dg']),sideDiff=(a,b)=>a!=b&&SIDE_SET.has(a)&&SIDE_SET.has(b)&&!(['push','along'].includes(a)&&['push','along'].includes(b));
 const sig=(L,phi)=>{const v=visible(L,phi).slice().sort((a,b)=>b.h-a.h);return v.map(x=>x.c+(x.k=='flash'?'~':x.k.startsWith('iso')?'=':'')+(x.k=='round'&&Math.abs((x.t||0)*Math.cos(phi*R))>1.5?'s':'')).join('')+':'+v.length};
 
 /* ================= Seezeichen ================= */
@@ -363,7 +367,7 @@ function genVes(night){
     exp:'<p>Ein Maschinenfahrzeug unter 7 m, das höchstens 7 Knoten läuft, darf statt der Lichter nach Regel 23 a ein weißes Rundumlicht führen; Seitenlichter führt es zusätzlich, wenn das möglich ist. Für dich heißt das: Ein einzelnes weißes Licht kann ein fahrendes Boot sein.</p>'+S10+'<p class="ref">KVR Regel 23 d ii; SeeSchStrO § 10 Abs. 3</p>'},q));}
   const q=multiQ(['Seitenlichter und Hecklicht, wenn sie das kann','Eine weiße Handlampe, falls Seiten- und Hecklicht nicht gehen'],['Ein weißes Rundumlicht genügt in jedem Fall','Gar keine Lichter unter 7 m','Topplicht und Seitenlichter','Ein rotes Rundumlicht','Ein gelbes Funkellicht'],2,5);
   return mkQ(Object.assign({cat:'ves',kind:'plain',night:true,prompt:'Welche Lichter muss die Jolle führen?',sit:'Eine Segeljolle von 5 m Länge segelt nachts. '+KVR_NUR,
-   exp:'<p>Ein Segelfahrzeug unter 7 m soll nach Möglichkeit die Lichter nach Regel 25 a oder b führen – Seitenlichter und Hecklicht, auch in einer Dreifarbenlaterne. Kann es das nicht, muss es eine elektrische Lampe oder eine angezündete Laterne mit weißem Licht gebrauchsfertig zur Hand haben und rechtzeitig zeigen, um einen Zusammenstoß zu verhüten.</p>'+S10+'<p class="ref">KVR Regel 25 d i; SeeSchStrO § 10 Abs. 2 und 3</p>'},q));}
+   exp:'<p>Ein Segelfahrzeug unter 7 m muss, wenn möglich, die Lichter nach Regel 25 a oder b führen – Seitenlichter und Hecklicht, auch in einer Dreifarbenlaterne. Kann es das nicht, muss es eine elektrische Lampe oder eine angezündete Laterne mit weißem Licht gebrauchsfertig zur Hand haben und rechtzeitig zeigen, um einen Zusammenstoß zu verhüten.</p>'+S10+'<p class="ref">KVR Regel 25 d i; SeeSchStrO § 10 Abs. 2 und 3</p>'},q));}
  if(kq=='see'){ // dieselben Kleinfahrzeuge auf einer Seeschifffahrtsstraße: § 10 SeeSchStrO statt Regel 25 d
   const V=pick([{w:'Eine Segeljolle von 5 m Länge',v:'segelt',p:'sie'},{w:'Ein Ruderboot',v:'ist unterwegs',p:'es'}]);
   const q=multiQ(['Mindestens ein weißes Rundumlicht','Ohne Rundumlicht nachts nur im Notstand – dann mit weißer Lampe'],
@@ -384,6 +388,7 @@ function genVes(night){
   for(const k2 of pool){const t2=T[k2];const as=t2.side===0?[null]:Object.keys(ASP);
    for(const a2 of as){const ph=a2==ak?phi:a2?(ASP[a2].r[0]+ASP[a2].r[1])/2:phi;let same=false;
     for(let v2=0;v2<(t2.vars||1);v2++)if(sig(t2.L(v2),ph)==s)same=true;
+    if(same&&(ak=='stb'||ak=='bb')&&sideDiff(k,k2))same=false; // Regel 24: Lage des zweiten Seitenlichts vor/hinter den Topplichtern
     const lb=lab(k2,a2);if(same)match.add(lb);else cand.push({lb,same:k2==k,asp:a2==ak})}}
   if(match.size>4)continue;
   const total=Math.min(6,Math.max(4,match.size+2));
@@ -391,7 +396,7 @@ function genVes(night){
   const rest=shuf(cand.filter(c=>!ds.includes(c)));while(ds.length<total-match.size&&rest.length)ds.push(rest.pop());ds=ds.slice(0,Math.max(1,total-match.size));
   const ans=[...match],multi=ans.length>1;
   const asTxt=ak?` Gesehen von ${ak=='vorn'?'vorn: beide Seitenlichter, es kommt direkt auf dich zu':ak=='stb'?'seiner Steuerbordseite: grünes Seitenlicht, es läuft von links nach rechts':ak=='bb'?'seiner Backbordseite: rotes Seitenlicht, es läuft von rechts nach links':'achtern: Hecklicht, es läuft von dir weg'}.`:'';
-  const others=multi?`<p>Genau so sehen aus dieser Richtung auch aus: ${ans.filter(a=>a!=lab(k,ak)).map(esc).join('; ')}. Nachts allein an den Lichtern nicht zu unterscheiden.</p>`:'';
+  const others=multi?`<p>Genau so sehen aus dieser Richtung auch aus: ${ans.filter(a=>a!=lab(k,ak)).map(esc).join('; ')}. ${['sub','hover'].includes(k)?'Nur an der Blitzfolge des gelben Lichts zu unterscheiden (U-Boot 90–105, Luftkissenfahrzeug 120 und mehr je Minute).':'Nachts allein an den Lichtern nicht zu unterscheiden.'}</p>`:'';
   return mkQ({cat:'ves',kind:'ves',night:true,v:{k,phi,var:v},prompt:multi?'Was kann das sein?':(ak?'Was ist das – und welche Seite siehst du?':'Was ist das?'),sit:'Nachts in Sicht, etwa recht voraus.',
    opts:shuf([...ans,...ds.slice(0,Math.max(1,ds.length-1)).map(c=>c.lb),pick(Object.values(MK).filter(m=>!m.day)).n]),ans,multi,exp:`<p>Gezeigt: <b>${esc(lab(k,ak))}</b>. ${t.d}${asTxt}</p>${others}<p class="ref">${t.r}${ak?', Sektoren nach Regel 21':''}</p>`});
  }
@@ -585,7 +590,7 @@ function mkDec(night,k,g,sit,a,why,ref,x={}){
 const NIMP_WHY={cbd:'Gegenüber einem tiefgangbehinderten Fahrzeug muss jedes Fahrzeug außer manövrierunfähigen und manövrierbehinderten vermeiden, dessen sichere Durchfahrt zu behindern (Regel 18 d).',
  vtg:'Fahrzeuge unter 20 m und Segelfahrzeuge dürfen die sichere Durchfahrt eines Maschinenfahrzeugs, das einem Einbahnweg folgt, nicht behindern (Regel 10 j).',
  eng:'Fahrzeuge unter 20 m und Segelfahrzeuge dürfen die Durchfahrt eines Fahrzeugs nicht behindern, das nur innerhalb des engen Fahrwassers sicher fahren kann (Regel 9 b).'};
-const NIMP_NOT='<p><b>Warum hier nicht „Sichere Durchfahrt nicht behindern“?</b> Diese Pflicht gibt es nur in bestimmten Lagen: gegenüber einem Fahrzeug, das nur innerhalb eines engen Fahrwassers sicher fahren kann (KVR Regel 9 b–d), gegenüber einem Maschinenfahrzeug, das einem Einbahnweg im Verkehrstrennungsgebiet folgt (Regel 10 i, j), und gegenüber einem tiefgangbehinderten Fahrzeug (Regel 18 d); im Fahrwasser einer Seeschifffahrtsstraße tritt an deren Stelle die Vorfahrt nach § 25 SeeSchStrO. Keine davon trifft hier zu – es gelten die normalen Ausweich- und Kurshalterregeln.</p>';
+const NIMP_NOT='<p><b>Warum hier nicht „Sichere Durchfahrt nicht behindern“?</b> Diese Pflicht gibt es nur in bestimmten Lagen: gegenüber einem Fahrzeug, das nur innerhalb eines engen Fahrwassers sicher fahren kann (KVR Regel 9 b, d; für Fischer gegenüber jedem Fahrzeug im Fahrwasser, 9 c), gegenüber einem Maschinenfahrzeug, das einem Einbahnweg im Verkehrstrennungsgebiet folgt (Regel 10 j; für Fischer gegenüber jedem Fahrzeug auf dem Einbahnweg, 10 i), und gegenüber einem tiefgangbehinderten Fahrzeug (Regel 18 d); im Fahrwasser einer Seeschifffahrtsstraße tritt an deren Stelle die Vorfahrt nach § 25 SeeSchStrO. Keine davon trifft hier zu – es gelten die normalen Ausweich- und Kurshalterregeln.</p>';
 const OWN={sail:'Du: Segelyacht 11 m unter Segel, Maschine aus.',motor:'Du: Motorboot 10 m – ein Maschinenfahrzeug.'};
 function genDec(night){
  const motor=Math.random()<.45,own=motor?OWN.motor:OWN.sail,pr=', Peilung steht, Abstand nimmt ab.';
@@ -595,7 +600,7 @@ function genDec(night){
   const O=['Das Manöver ausführen, das jetzt am besten zur Vermeidung des Zusammenstoßes beiträgt','Mindestens fünf kurze, rasch aufeinanderfolgende Töne geben','Kurs und Geschwindigkeit beibehalten – er ist ausweichpflichtig','Vor seinem Bug auf die andere Seite kreuzen'];
   return mkDec(night,'power_big',g,`${OWN.sail} Offene See, kein Fahrwasser und kein Verkehrstrennungsgebiet. Ein großer Frachter läuft auf Kollisionskurs entgegen. Du hast als Kurshalter Kurs und Geschwindigkeit beibehalten; er hat nicht reagiert und ist jetzt so nahe, dass sein Ausweichen allein den Zusammenstoß nicht mehr verhindern kann.`,'keep','',
    'KVR Regeln 17 a–d, 34 d',{extra:{v:{k:'power_big',phi:g.phi,var:0,near:1},opts:shuf(O.slice()),ans:O.slice(0,2),multi:true,prompt:'Was tust du jetzt?',
-    exp:`<p>Das andere Fahrzeug: <b>${T.power_big.n}</b>. Als Segelfahrzeug bist du gegenüber einem Maschinenfahrzeug Kurshalter (Regel 18 a iv) und hast richtig Kurs und Geschwindigkeit beibehalten (Regel 17 a i). Sobald klar wurde, dass er nicht ausweicht, durftest du selbst handeln (Regel 17 a ii). Jetzt, wo sein Manöver allein nicht mehr reicht, <b>musst</b> du das Manöver ausführen, das am besten zur Vermeidung beiträgt (Regel 17 b) – in der Regel kräftig weg von seinem Bug, nicht vor ihm herüber. Zugleich gibst du mindestens fünf kurze, rasch aufeinanderfolgende Töne als Zweifelsignal (Regel 34 d), nachts auf Wunsch ergänzt durch fünf kurze Lichtblitze. Seine Ausweichpflicht bleibt bestehen (Regel 17 d). Das Verbot, für ein Fahrzeug an der eigenen Backbordseite nach Backbord zu drehen (Regel 17 c), gilt nur für Kurshalter, die Maschinenfahrzeuge sind – für dich als Segler nicht, auch wenn es oft so gelernt wird.</p><p class="ref">KVR Regeln 17, 18 a iv, 34 d</p>`}});}
+    exp:`<p>Das andere Fahrzeug: <b>${T.power_big.n}</b>. Als Segelfahrzeug bist du gegenüber einem Maschinenfahrzeug Kurshalter (Regel 18 a iv) und hast richtig Kurs und Geschwindigkeit beibehalten (Regel 17 a i). Sobald klar wurde, dass er nicht ausweicht, durftest du selbst handeln (Regel 17 a ii). Jetzt, wo sein Manöver allein nicht mehr reicht, <b>musst</b> du das Manöver ausführen, das am besten zur Vermeidung beiträgt (Regel 17 b) – in der Regel kräftig weg von seinem Bug, nicht vor ihm herüber. Zugleich gibst du mindestens fünf kurze, rasch aufeinanderfolgende Töne als Zweifelsignal (Regel 34 d), nachts auf Wunsch ergänzt durch mindestens fünf kurze, rasch aufeinander folgende Lichtblitze. Seine Ausweichpflicht bleibt bestehen (Regel 17 d). Das Verbot, für ein Fahrzeug an der eigenen Backbordseite nach Backbord zu drehen (Regel 17 c), gilt nur für Kurshalter, die Maschinenfahrzeuge sind – für dich als Segler nicht, auch wenn es oft so gelernt wird.</p><p class="ref">KVR Regeln 17, 18 a iv, 34 d</p>`}});}
  if(c=='weiss'){const g=geom([15,70],b=>n180(b+180+rnd(-50,50)),ph=>true);if(!g)return genDec(night);
   const q=multiQ(['Kollisionsgefahr annehmen','Peilung weiter beobachten','Aus dem einen Licht keine Schlüsse ziehen'],['Das ist ein Ankerlieger – keine Gefahr','Ohne Seitenlichter keine Kollisionsgefahr','Er muss ausweichen – du hältst Kurs'],pick([2,3]),5);
   return mkDec(night,'wl',g,`${OWN.sail} Offene See, nachts. Ein einzelnes weißes Licht dicht über dem Wasser${pr}`,'keep','','KVR Regel 7',{extra:Object.assign({prompt:'Was gilt?',
@@ -613,14 +618,14 @@ function genDec(night){
  }
  if(c=='headon'){
   const g=geom([.3,2.5],()=>n180(180+rnd(-2.5,2.5)),ph=>Math.abs(ph)<5);if(!g)return genDec(night);
-  return mkDec(night,pick(['power_small','power_big']),g,`${own} Ein Fahrzeug recht voraus${pr}`,['stb14','give'],'Zwei Maschinenfahrzeuge auf entgegengesetzten Kursen: Nachts siehst du die Topplichter in Linie und beide Seitenlichter. Beide ändern den Kurs nach Steuerbord und passieren Backbord an Backbord (Regel 14). Beide sind damit ausweichpflichtig – beide Antworten sind richtig und gehören angekreuzt.','KVR Regel 14');
+  return mkDec(night,pick(['power_small','power_big']),g,`${own} Ein Fahrzeug recht voraus${pr}`,['stb14','give'],'Zwei Maschinenfahrzeuge auf entgegengesetzten Kursen: Nachts siehst du das Topplicht bzw. die Topplichter in Linie über beiden Seitenlichtern. Beide ändern den Kurs nach Steuerbord und passieren Backbord an Backbord (Regel 14). Beide sind damit ausweichpflichtig – beide Antworten sind richtig und gehören angekreuzt.','KVR Regel 14');
  }
  if(c=='sailx'){const sc=pick(['A','B','C']);
   for(let i=0;i<150;i++){
    const g=geom([10,80],()=>rnd(0,360),ph=>Math.abs(ph)<=105);if(!g)continue;
    const W=sc=='C'?rnd(40,140):rnd(-140,-40),wo=n180(W-g.H);if(Math.abs(wo)<45||Math.abs(wo)>165)continue;
    const p=[Math.sin(g.b*R),Math.cos(g.b*R)],w=[Math.sin(W*R),Math.cos(W*R)],othLuv=p[0]*w[0]+p[1]*w[1]>0;
-   if((sc!='B')!=othLuv)continue;
+   if((sc!='B')!=othLuv)continue;if((Math.sign(g.b)==Math.sign(W))!=othLuv)continue; // Luv/Lee eindeutig: Peilungsseite = Windseite
    const why=sc=='A'?'Du hast Wind von Backbord und siehst einen Segler in Luv, dessen Windseite du nicht sicher erkennst: Dann musst du ausweichen (Regel 12 a iii).'
     :sc=='B'?'Der andere steht in Lee. Seine Windseite musst du gar nicht kennen: Hat er Wind von Steuerbord, weichst du als Fahrzeug mit Wind von Backbord aus (Regel 12 a i); hat er Wind von Backbord wie du, stehst du luvwärts und weichst aus (Regel 12 a ii). In jedem Fall du.'
     :'Der andere steht in Luv. Seine Windseite musst du gar nicht kennen: Hat er Wind von Backbord, weicht er dir aus (Regel 12 a i); hat er Wind von Steuerbord wie du, steht er luvwärts und weicht aus (Regel 12 a ii). Du bist Kurshalter (Regel 17).';
@@ -633,6 +638,7 @@ function genDec(night){
    const g=geom([10,80],()=>rnd(0,360),ph=>Math.abs(ph)<=105);if(!g)continue;
    const W=pick([rnd(40,140),rnd(-140,-40)]),wo=n180(W-g.H);if(Math.abs(wo)<45||Math.abs(wo)>165)continue;
    const ourStb=W>0,othStb=wo>0,p=[Math.sin(g.b*R),Math.cos(g.b*R)],w=[Math.sin(W*R),Math.cos(W*R)],othLuv=p[0]*w[0]+p[1]*w[1]>0;
+   if((Math.sign(g.b)==Math.sign(W))!=othLuv)continue; // Luv/Lee eindeutig
    let a,why;
    if(ourStb!=othStb){a=ourStb?'keep':'give';why=`Ihr habt den Wind von verschiedenen Seiten. Wer den Wind von Backbord hat, weicht aus (Regel 12 a i). Du hast ihn von ${ourStb?'Steuerbord – der andere muss ausweichen, du bist Kurshalter (Regel 17)':'Backbord – du weichst aus'}.`}
    else{a=othLuv?'keep':'give';why=`Ihr habt den Wind von derselben Seite (${ourStb?'Steuerbord':'Backbord'}). Dann weicht das luvwärtige Fahrzeug dem leewärtigen aus (Regel 12 a ii). ${othLuv?'Der andere steht in Luv – er weicht aus, du hältst Kurs.':'Du stehst in Luv – du weichst aus.'}`}
@@ -640,7 +646,7 @@ function genDec(night){
   }
   return genDec(night);
  }
- const g=geom([12,80],()=>rnd(0,360),ph=>Math.abs(ph)<=105&&Math.abs(ph)>8);if(!g)return genDec(night);
+ const g=geom([20,80],()=>rnd(0,360),ph=>Math.abs(ph)<=105&&Math.abs(ph)>20); // deutlich kreuzend, nicht nahe der Begegnungslage (Regel 14 c)if(!g)return genDec(night);
  const sit=`${own} Offene See. Ein Fahrzeug${pr}`;
  if(c=='power'){const k=pick(['power_small','power_big']);
   if(!motor)return mkDec(night,k,g,sit,'keep','Ein Maschinenfahrzeug in Fahrt muss einem Segelfahrzeug ausweichen (Regel 18 a iv). Du bist Kurshalter: Kurs und Geschwindigkeit beibehalten (Regel 17 a i). Handelt der andere nicht, darfst du selbst manövrieren und musst es, wenn es sonst knallt (Regel 17 a ii, b).','KVR Regeln 17, 18 a');
@@ -704,7 +710,7 @@ function genVtg(night){
 const S34=[
  {p:'K',m:'Ich ändere meinen Kurs nach Steuerbord',r:'Regel 34 a',w:'ein Maschinenfahrzeug in Sicht, das gerade manövriert'},
  {p:'KK',m:'Ich ändere meinen Kurs nach Backbord',r:'Regel 34 a',w:'ein Maschinenfahrzeug in Sicht, das gerade manövriert'},
- {p:'KKK',m:'Ich arbeite mit der Maschine rückwärts',r:'Regel 34 a',w:'ein Maschinenfahrzeug in Sicht, das gerade manövriert'},
+ {p:'KKK',m:'Ich arbeite rückwärts',r:'Regel 34 a',w:'ein Maschinenfahrzeug in Sicht, das gerade manövriert'},
  {p:'KKKKK',m:'Zweifel: Ich verstehe deine Absicht nicht bzw. zweifle, dass du genug zum Ausweichen tust',r:'Regel 34 d',w:'jedes Fahrzeug, das sich einem anderen in Sicht nähert'},
  {p:'LLK',m:'Ich will dich an deiner Steuerbordseite überholen',r:'Regel 34 c i',w:'ein Fahrzeug im engen Fahrwasser, das nur mit Mitwirkung des Vorausfahrenden überholen kann'},
  {p:'LLKK',m:'Ich will dich an deiner Backbordseite überholen',r:'Regel 34 c i',w:'ein Fahrzeug im engen Fahrwasser, das nur mit Mitwirkung des Vorausfahrenden überholen kann'},
@@ -724,11 +730,15 @@ const S35=[
  {p:'KLK',m:['Ankerlieger, der ein sich näherndes Fahrzeug warnt'],r:'Regel 35 g',x:'Kurz–lang–kurz darf ein Ankerlieger zusätzlich geben.'}
 ];
 const ALL35=[...new Set(S35.flatMap(s=>s.m))];
-const NOT_T=['Knallsignale in Abständen von etwa einer Minute','Anhaltendes Ertönen eines Nebelsignalgeräts','Rote Sternsignale, einzeln in kurzen Abständen','SOS (··· ——— ···) durch Licht oder Schall','„Mayday“ über Sprechfunk','Flaggensignal NC','Viereckige Flagge mit einem Ball darüber oder darunter','Flammensignal, z. B. brennende Teertonne','Rote Fallschirmrakete oder rote Handfackel','Orangefarbener Rauch','Langsames Heben und Senken der seitlich ausgestreckten Arme','DSC-Notalarm (UKW-Kanal 70)','Signal einer Seenotfunkbake (EPIRB)'];
+const NOT_T=['Knallsignale in Abständen von etwa einer Minute','Anhaltendes Ertönen eines Nebelsignalgeräts','Rote Sternsignale, einzeln in kurzen Abständen','SOS (··· ——— ···) durch Licht oder Schall','„Mayday“ über Sprechfunk','Flaggensignal NC','Viereckige Flagge mit einem Ball darüber oder darunter','Flammensignal, z. B. brennende Teertonne','Rote Fallschirmrakete oder rote Handfackel','Orangefarbener Rauch','Langsames Heben und Senken der seitlich ausgestreckten Arme','DSC-Notalarm (UKW-Kanal 70)','Signal einer Seenotfunkboje (EPIRB)'];
 const NOT_F=['Fünf kurze Töne','Weiße Sternsignale','Ein langer Ton alle zwei Minuten','Blaues Funkellicht','Flagge „A“','Schwenken einer weißen Flagge','Lang–kurz–kurz alle zwei Minuten','Grünes Funkellicht'];
 const nota=p=>p.split('').map(c=>({K:'·',L:'—',B:'Glocke 5 s',G:'Gong 5 s',S:'Schlag',' ':' ','|':'  …  ',',':'  '}[c])).join(' ').replace(/Schlag Schlag Schlag/g,'3 Schläge');
 function genFog(night){
- const c=pick(['s34','s35','s35','r19a','r19d','r19d','r19e','not','not']);
+ const c=pick(['s34','s35','s35','own35','r19a','r19d','r19d','r19e','not','not']);
+ if(c=='own35'){const sl=Math.random()<.5,T1=sl?'Lang–kurz–kurz (ein langer, zwei kurze Töne) mindestens alle 2 Minuten':'Ein langer Ton mindestens alle 2 Minuten (bei Fahrt durchs Wasser)',T2='Ein anderes kräftiges Schallsignal mindestens alle 2 Minuten (weil unter 12 m)';
+  const F=[sl?'Ein langer Ton mindestens alle 2 Minuten':'Lang–kurz–kurz mindestens alle 2 Minuten','Glocke etwa 5 s mindestens jede Minute','Kein Signal – Sportboote sind von Nebelsignalen befreit','Fünf kurze Töne jede Minute'];
+  return mkQ({cat:'fog',kind:'plain',fog:1,chart:'none',night,prompt:'Welches Schallsignal gibst du selbst?',sit:`${sl?OWN.sail:OWN.motor} Dichter Nebel, du bist in Fahrt${sl?'':' und machst Fahrt durchs Wasser'}.`,opts:shuf([T1,T2,...shuf(F).slice(0,2)]),ans:[T1,T2],multi:true,
+   exp:`<p>${sl?'Ein Segelfahrzeug gibt lang–kurz–kurz (Regel 35 c)':'Ein Maschinenfahrzeug mit Fahrt durchs Wasser gibt einen langen Ton (Regel 35 a)'}, mindestens alle 2 Minuten. Unter 12 m Länge braucht man diese Signale nicht zu geben, muss dann aber mindestens alle 2 Minuten ein anderes kräftiges Schallsignal geben (Regel 35 j). Eine Glocke ist erst ab 20 m Pflicht (Regel 33 a, 35 i).</p><p class="ref">KVR Regel 35 a, c, i, j</p>`});}
  if(c=='s34'){const s=pick(S34),o=shuf([s,...shuf(S34.filter(x=>x!=s)).slice(0,3)]).map(x=>x.m);
   return mkQ({cat:'fog',kind:'plain',chart:'none',night,sound:s.p,prompt:'Was bedeutet dieses Signal?',sit:'Klare Sicht. Du hörst dieses Pfeifensignal eines anderen Fahrzeugs.',opts:o,ans:s.m,
    exp:`<p>${nota(s.p)} = <b>${s.m}</b>. Wer es gibt: ${s.w}. Kurzer Ton etwa 1 s, langer Ton 4–6 s (Regel 32). ${['K','KK','KKK'].includes(s.p)?'Darf durch ebenso viele Lichtblitze ergänzt werden (Regel 34 b).':s.p=='KKKKK'?'Darf durch mindestens fünf kurze, schnelle Lichtblitze ergänzt werden (Regel 34 d).':''}</p><p class="ref">KVR ${s.r}</p>`});}
@@ -801,14 +811,14 @@ function genVesK(night,pool){const k=pick(pool),t=T[k],mk=pick(Object.values(MK)
 
 /* ================= Nord-Ostsee-Kanal ================= */
 Object.assign(T,{
- nok_ff:{n:'Freifahrer, Verkehrsgruppe 1, 2 oder 3',nok:1,night:1,hull:'big',L:()=>[...BIG(),RD('Y',25,19.5)],dk:'nok_ff',dn:'Freifahrer',r:'SeeSchStrO Anlage II.1 Nr. 13',d:'Zusätzlich ein gelbes Rundumlicht mindestens 1,50 m senkrecht unter dem vorderen Topplicht. Am Tage Flagge „N“, ab Verkehrsgruppe 2 mit Zahlenwimpel darunter.'},
- nok_ff1:{n:'Freifahrer, Verkehrsgruppe 1',nok:1,dayOnly:1,hull:'big',L:()=>BIG(),day:[{s:'flagN',l:25,h:20}],dk:'nok_ff1',dn:'Freifahrer, Verkehrsgruppe 1',r:'SeeSchStrO Anlage II.1 Nr. 13',d:'Am Tage Flagge „N“ allein; nachts ein gelbes Rundumlicht unter dem vorderen Topplicht.'},
- nok_ff2:{n:'Freifahrer, Verkehrsgruppe 2',nok:1,dayOnly:1,hull:'big',L:()=>BIG(),day:[{s:'flagN',l:25,h:20},{s:'pen2',l:25,h:16.6}],dk:'nok_ff2',dn:'Freifahrer, Verkehrsgruppe 2',r:'SeeSchStrO Anlage II.1 Nr. 13',d:'Am Tage Flagge „N“ mit Zahlenwimpel „2“ darunter; nachts ein gelbes Rundumlicht unter dem vorderen Topplicht.'},
- nok_ff3:{n:'Freifahrer, Verkehrsgruppe 3',nok:1,dayOnly:1,hull:'big',L:()=>BIG(),day:[{s:'flagN',l:25,h:20},{s:'pen3',l:25,h:16.6}],dk:'nok_ff3',dn:'Freifahrer, Verkehrsgruppe 3',r:'SeeSchStrO Anlage II.1 Nr. 13',d:'Am Tage Flagge „N“ mit Zahlenwimpel „3“ darunter; nachts ein gelbes Rundumlicht unter dem vorderen Topplicht.'},
- nok_ff4:{n:'Freifahrer, Verkehrsgruppe 4',nok:1,hull:'big',L:()=>[...BIG(),RD('Y',25,19.5),RD('G',25,17,6)],day:[{s:'flagN',l:25,h:20},{s:'pen4',l:25,h:16.6},{s:'cyl',l:25,h:18,t:6}],dk:'nok_ff4',dn:'Freifahrer, Verkehrsgruppe 4',r:'SeeSchStrO Anlage II.1 Nr. 13',d:'Nachts das gelbe Rundumlicht unter dem vorderen Topplicht und zusätzlich ein grünes Rundumlicht; am Tage Flagge „N“ mit Zahlenwimpel „4“ und ein schwarzer Zylinder – an der Steuerbordrah oder gut sichtbar an Steuerbord.'},
- nok_l12:{n:'Fahrzeug mit Seelotsen, Verkehrsgruppe 1 oder 2',nok:1,dayOnly:1,hull:'big',L:()=>BIG(),day:[{s:'flagH',l:25,h:20}],dk:'nok_l12',dn:'Fahrzeug mit Seelotsen, Verkehrsgruppe 1 oder 2',r:'SeeSchStrO Anlage II.1 Nr. 12',d:'Am Tage Flagge „H“; nachts keine zusätzliche Kennzeichnung. Verkehrsgruppe 3 hat gar keine.'},
- nok_l4:{n:'Fahrzeug mit Seelotsen, Verkehrsgruppe 4',nok:1,hull:'big',L:()=>[...BIG(),RD('G',25,18,6)],day:[{s:'cyl',l:25,h:18,t:6}],dk:'nok_l4',dn:'Fahrzeug mit Seelotsen, Verkehrsgruppe 4',r:'SeeSchStrO Anlage II.1 Nr. 12',d:'Nachts ein grünes Rundumlicht, am Tage ein schwarzer Zylinder – an der Steuerbordrah oder gut sichtbar an Steuerbord.'},
- nok_l56:{n:'Fahrzeug mit Seelotsen, Verkehrsgruppe 5 oder 6',nok:1,hull:'big',L:()=>[...BIG(),RD('G',25,19,6),RD('G',25,17,6)],day:[{s:'cyl',l:25,h:19.5,t:6},{s:'ball',l:25,h:16.5,t:6}],dk:'nok_l56',dn:'Fahrzeug mit Seelotsen, Verkehrsgruppe 5 oder 6',r:'SeeSchStrO Anlage II.1 Nr. 12',d:'Nachts zwei grüne Rundumlichter übereinander, am Tage ein schwarzer Zylinder über einem schwarzen Ball – an der Steuerbordrah oder gut sichtbar an Steuerbord.'}
+ nok_ff:{n:'Freifahrer, Verkehrsgruppe 1, 2 oder 3',nok:1,night:1,hull:'big',L:()=>[...BIG(),RD('Y',30,19.5)],dk:'nok_ff',dn:'Freifahrer',r:'SeeSchStrO Anlage II.1 Nr. 13',d:'Zusätzlich ein gelbes Rundumlicht mindestens 1,50 m senkrecht unter dem vorderen Topplicht. Am Tage Flagge „N“, ab Verkehrsgruppe 2 mit Zahlenwimpel darunter.'},
+ nok_ff1:{n:'Freifahrer, Verkehrsgruppe 1',nok:1,dayOnly:1,hull:'big',L:()=>BIG(),day:[{s:'flagN',l:30,h:20}],dk:'nok_ff1',dn:'Freifahrer, Verkehrsgruppe 1',r:'SeeSchStrO Anlage II.1 Nr. 13',d:'Am Tage Flagge „N“ allein; nachts ein gelbes Rundumlicht unter dem vorderen Topplicht.'},
+ nok_ff2:{n:'Freifahrer, Verkehrsgruppe 2',nok:1,dayOnly:1,hull:'big',L:()=>BIG(),day:[{s:'flagN',l:30,h:20},{s:'pen2',l:30,h:16.6}],dk:'nok_ff2',dn:'Freifahrer, Verkehrsgruppe 2',r:'SeeSchStrO Anlage II.1 Nr. 13',d:'Am Tage Flagge „N“ mit Zahlenwimpel „2“ darunter; nachts ein gelbes Rundumlicht unter dem vorderen Topplicht.'},
+ nok_ff3:{n:'Freifahrer, Verkehrsgruppe 3',nok:1,dayOnly:1,hull:'big',L:()=>BIG(),day:[{s:'flagN',l:30,h:20},{s:'pen3',l:30,h:16.6}],dk:'nok_ff3',dn:'Freifahrer, Verkehrsgruppe 3',r:'SeeSchStrO Anlage II.1 Nr. 13',d:'Am Tage Flagge „N“ mit Zahlenwimpel „3“ darunter; nachts ein gelbes Rundumlicht unter dem vorderen Topplicht.'},
+ nok_ff4:{n:'Freifahrer, Verkehrsgruppe 4',nok:1,hull:'big',L:()=>[...BIG(),RD('Y',30,19.5),RD('G',30,17,6)],day:[{s:'flagN',l:30,h:20},{s:'pen4',l:30,h:16.6},{s:'cyl',l:30,h:18,t:6}],dk:'nok_ff4',dn:'Freifahrer, Verkehrsgruppe 4',r:'SeeSchStrO Anlage II.1 Nr. 13',d:'Nachts das gelbe Rundumlicht unter dem vorderen Topplicht und zusätzlich ein grünes Rundumlicht; am Tage Flagge „N“ mit Zahlenwimpel „4“ und ein schwarzer Zylinder – an der Steuerbordrah oder gut sichtbar an Steuerbord.'},
+ nok_l12:{n:'Fahrzeug mit Seelotsen, Verkehrsgruppe 1 oder 2',nok:1,dayOnly:1,hull:'big',L:()=>BIG(),day:[{s:'flagH',l:30,h:20}],dk:'nok_l12',dn:'Fahrzeug mit Seelotsen, Verkehrsgruppe 1 oder 2',r:'SeeSchStrO Anlage II.1 Nr. 12',d:'Am Tage Flagge „H“; nachts keine zusätzliche Kennzeichnung. Verkehrsgruppe 3 hat gar keine.'},
+ nok_l4:{n:'Fahrzeug mit Seelotsen, Verkehrsgruppe 4',nok:1,hull:'big',L:()=>[...BIG(),RD('G',30,18,6)],day:[{s:'cyl',l:30,h:18,t:6}],dk:'nok_l4',dn:'Fahrzeug mit Seelotsen, Verkehrsgruppe 4',r:'SeeSchStrO Anlage II.1 Nr. 12',d:'Nachts ein grünes Rundumlicht, am Tage ein schwarzer Zylinder – an der Steuerbordrah oder gut sichtbar an Steuerbord.'},
+ nok_l56:{n:'Fahrzeug mit Seelotsen, Verkehrsgruppe 5 oder 6',nok:1,hull:'big',L:()=>[...BIG(),RD('G',30,19,6),RD('G',30,17,6)],day:[{s:'cyl',l:30,h:19.5,t:6},{s:'ball',l:30,h:16.5,t:6}],dk:'nok_l56',dn:'Fahrzeug mit Seelotsen, Verkehrsgruppe 5 oder 6',r:'SeeSchStrO Anlage II.1 Nr. 12',d:'Nachts zwei grüne Rundumlichter übereinander, am Tage ein schwarzer Zylinder über einem schwarzen Ball – an der Steuerbordrah oder gut sichtbar an Steuerbord.'}
 });
 /* Signalmasten: [Farbe, Kennung U=unterbrochen I=Gleichtakt F=Funkel, dx, dy] */
 const NSIG={
@@ -1472,11 +1482,12 @@ function drawVessel(night,tt){
   for(let rr=0;rr<rows;rr++){const top=h1-1.6-rr*3;for(let i=0;i<n;i++){const A=lerp3(a,b,(i+.28)/n),B=lerp3(a,b,(i+.72)/n);poly([[...A,top-.9],[...B,top-.9],[...B,top],[...A,top]],'#2b3540')}}};
  // Masthöhen und Lichter (nachts) vorab
  // Signale hängen an senkrechten Flaggleinen, die von einer waagerechten Spiere am Mast bis an Deck laufen – nicht direkt am Mast
- const HH={ball:.3,coneU:.3,coneD:.3,cyl:.6,dia:.6,hour:.6},isFl=q=>/^(flag|pen)/.test(q),hh=q=>HH[q]??(/^pen/.test(q)?.4:/^flag[NHG]/.test(q)?.6:.5);
- const TY=t.hull=='big'?3:t.hull=='tiny'?1:1.8,dayS=day.filter(q=>q.s!='none').map(q=>Object.assign({},q,t.hull!='sail'&&Math.abs(q.t||0)<=1?{t:TY}:{})),grpS={},rig=[];
+ const HH={ball:.3,coneU:.3,coneD:.3,cyl:.6,dia:.6,hour:.6},isFl=q=>/^(flag|pen)/.test(q),hh=q=>HH[q]??(/^pen/.test(q)?.4:/^flag[NH]/.test(q)?.6:.5);
+ const TY=-(t.hull=='big'?5:t.hull=='tiny'?1:2), // an der Backbord-Rahnock (Signalflaggen backbords)
+ dayS=day.filter(q=>q.s!='none').map(q=>Object.assign({},q,t.hull!='sail'&&Math.abs(q.t||0)<=1?{t:TY}:{})),grpS={},rig=[];
  if(t.hull!='sail'){for(const q of dayS){const key=q.l+'/'+q.t;(grpS[key]=grpS[key]||[]).push(q)}
   for(const g of Object.values(grpS)){g.sort((a,b)=>b.h-a.h); // dicht übereinander: Signalkörper 1,5 m Abstand (KVR Anlage I Nr. 6 b), Flaggen und Wimpel unmittelbar untereinander
-   for(let i=1;i<g.length;i++){const gap=isFl(g[i-1].s)&&isFl(g[i].s)?.25:1.5;g[i].h=g[i-1].h-hh(g[i-1].s)-gap-hh(g[i].s)}
+   for(let i=1;i<g.length;i++){const gap=isFl(g[i-1].s)&&isFl(g[i].s)?.4:1.5;g[i].h=g[i-1].h-hh(g[i-1].s)-gap-hh(g[i].s)}
    rig.push({l:g[0].l,t:g[0].t,yt:g[0].h+hh(g[0].s)+(isFl(g[0].s)?.05:.3)})} // ganz vorgeheißt: oberes Signal dicht unter der Spiere, Leine ohne Lose
  }
  const ms={};for(const x of [...L,...dayS]){if(t.hull=='sail'||t.hull=='plane'||x.k=='deck')continue;const key=Math.round(x.l);ms[key]=Math.max(ms[key]||0,x.h+1)}for(const g of rig){const key=Math.round(g.l);ms[key]=Math.max(ms[key]||0,g.yt+1)}
@@ -1532,8 +1543,8 @@ function drawVessel(night,tt){
   for(const g of rig){const h0=hulls.find(h=>g.l>=h.l0&&g.l<=h.l1);let foot=h0?h0.fb:1;if(h0)for(const sp2 of h0.sup)if(g.l>=sp2[0]&&g.l<=sp2[1]&&Math.abs(g.t-(h0.t||0))<=h0.b*.4)foot=Math.max(foot,sp2[2]);
    push(dep(g.l,g.t)+2.5*EPS,()=>{const a=P(g.l,0,g.yt),b=P(g.l,g.t,g.yt),c=P(g.l,g.t,foot);ctx.strokeStyle='#2a2f35';ctx.lineWidth=Math.max(1.2/VZ,KS(g.l,0)*.1);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();
     ctx.strokeStyle='#3a3f45';ctx.lineWidth=1/VZ;ctx.beginPath();ctx.moveTo(...b);ctx.lineTo(...c);ctx.stroke()})}
-  ds2=dayS.map(q=>{const p=P(q.l,q.t||0,q.h);return {s:q,x:p[0],y:p[1],z:Math.max(1.2,KS(q.l,q.t||0)*.3)}});
-  const FL10={flagN:1,flagH:1,flagG:1,pen2:1,pen3:1,pen4:1},drawSig=d=>shape(d.s.s,d.x,d.y,d.z*(FL10[d.s.s]?2.22:isFl(d.s.s)?1.7:1)); // Size 10: Flagge 1,2 m, Wimpel 0,8 × 1,8 m
+  ds2=dayS.map(q=>{const p=P(q.l,q.t||0,q.h);return {s:q,x:p[0],y:p[1],z:Math.max(1.2/VZ,KS(q.l,q.t||0)*.3),zr:KS(q.l,q.t||0)*.3}});
+  const FL10={flagN:1,flagH:1,pen2:1,pen3:1,pen4:1},drawSig=d=>shape(d.s.s,d.x,d.y,d.z*(FL10[d.s.s]?2.22:isFl(d.s.s)?1.7:1)); // Size 10: Flagge 1,2 m, Wimpel 0,8 × 1,8 m
   if(t.hull!='sail')for(const d of ds2)push(dep(d.s.l,d.s.t||0)+3*EPS,()=>drawSig(d));
   else Q._drawSig=drawSig;
  }
@@ -1551,7 +1562,7 @@ function drawVessel(night,tt){
   if(!night&&Q._drawSig){for(const d of ds2)Q._drawSig(d);Q._drawSig=null}
  }
  // Fernglas auf die oberste Signalgruppe richten (beim langen Schleppverband: der Schlepper)
- if(!night){if(ds2.length){const top=ds2.reduce((a,d)=>d.s.h>a.s.h?d:a),grp=ds2.filter(d=>Math.abs(d.s.l-top.s.l)<2),ys=grp.map(d=>d.y);Q._sig={x:grp.reduce((a,d)=>a+d.x,0)/grp.length,y:(Math.min(...ys)+Math.max(...ys))/2,z:top.z,gh:Math.max(...ys)-Math.min(...ys)+top.z*4}}if(heel)ctx.restore();return}
+ if(!night){if(ds2.length){const top=ds2.reduce((a,d)=>d.s.h>a.s.h?d:a),grp=ds2.filter(d=>Math.abs(d.s.l-top.s.l)<2),ys=grp.map(d=>d.y);Q._sig={x:grp.reduce((a,d)=>a+d.x,0)/grp.length,y:(Math.min(...ys)+Math.max(...ys))/2,z:top.zr,gh:Math.max(...ys)-Math.min(...ys)+top.zr*4}}if(heel)ctx.restore();return}
  HZL();for(const p of lp){if(p.x.k=='deck'){glow(p.px,p.py,'#e8dcb0',r*.4);continue}glow(p.px,p.py,COL[p.x.c],r);refl(p.px,p.wy+4,COL[p.x.c],H*.3,.5)}
 }
 const shadeCol=(c,f)=>{const n=parseInt(c.slice(1),16);return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*f).toString(16).padStart(2,'0')).join('')};
@@ -1665,7 +1676,7 @@ function frame(now){
   if(Q.kind=='ves'&&Q.v&&Q.v.near)drawNearShip(Q.night,tt);
   else if(Q.kind=='ves'){const vb=vesBino(),nk=Q.cat=='nok',nokT=()=>{ctx.translate(W*.41,HY());ctx.scale(.5,.5);ctx.translate(-W/2,-HY())};VZ=1;
    if(vb){ // Fernglas: ganze Szene (Himmel, Kimm, Kanal) um die Signalkörper vergrößern, nicht nur das Fahrzeug
-    let sx=nk?W*.41+.5*(Q._sig.x-W/2):Q._sig.x,sy=nk?HY()+.5*(Q._sig.y-HY()):Q._sig.y,sz=Q._sig.z*(nk?.5:1),f=nk?.5:1,vb=Q._vb,bw=vb?(vb.x1-vb.x0)*f:1e9,bh=vb?(vb.y1-vb.y0)*f:1e9,Z0=Math.max(2,Math.min(20/sz,H*.7/(Q._sig.gh*f||1))),Zf=Math.min(W*.8/bw,H*.8/bh); // Ball mindestens 40 px; passt das ganze Fahrzeug mit Ball ab 24 px ins Bild, wird es ganz gezeigt
+    let sx=nk?W*.41+.5*(Q._sig.x-W/2):Q._sig.x,sy=nk?HY()+.5*(Q._sig.y-HY()):Q._sig.y,sz=Q._sig.z*(nk?.5:1),f=nk?.5:1,vb=Q._vb,bw=vb?(vb.x1-vb.x0)*f:1e9,bh=vb?(vb.y1-vb.y0)*f:1e9,Z0=Math.max(2,Math.min(20/sz,H*.7/(Q._sig.gh*f||1),40)),Zf=Math.min(W*.8/bw,H*.8/bh); // Ball mindestens 40 px; passt das ganze Fahrzeug mit Ball ab 24 px ins Bild, wird es ganz gezeigt
     let Z=Z0;if(Zf>=Z0*.8){Z=Math.min(Zf,Z0*1.6);sx=(nk?W*.41+.5*((vb.x0+vb.x1)/2-W/2):(vb.x0+vb.x1)/2);sy=(nk?HY()+.5*((vb.y0+vb.y1)/2-HY()):(vb.y0+vb.y1)/2)}VZ=Z*(nk?.5:1);
     ctx.save();ctx.translate(W/2,H*.5);ctx.scale(Z,Z);ctx.translate(-sx,-sy);scene(Q.night,Q.fog);if(nk&&Q.nokv&&!Q.fog)drawVP(Q.night,tt,Q.nokv);if(nk){ctx.save();nokT()}drawVessel(Q.night,tt);if(nk)ctx.restore();ctx.restore()}
    else{if(nk){ctx.save();nokT()}drawVessel(Q.night,tt);if(nk)ctx.restore()}}
