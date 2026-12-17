@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.2
+KVR-Trainer 1.9.3
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.2</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.3</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.2 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.3 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -263,6 +263,7 @@ const T={
  sub:{n:'U-Boot der Marine in Überwasserfahrt',hull:'sub',night:1,L:()=>[M(1,8.6),FL('Y',1,9.6,.62),...SD(3,6.4,2),ST(-5,6.4)],r:'KVR Regel 1 c und e; Sondervorschriften für Fahrzeuge der Bundeswehr (Nachrichten für Seefahrer)',d:'Die Lichter eines Maschinenfahrzeugs, aber zusammengedrängt am Turm: ein Topplicht, Hecklicht hinten am Turm. Kann es nicht sicher erkannt werden, zeigt es zusätzlich mindestens 0,9 m über dem Topplicht ein gelbes Rundum-Licht mit 90 bis 105 Blitzen pro Minute. Achtung Verwechslung: Luftkissenfahrzeuge zeigen gelbes Funkellicht mit 120 oder mehr pro Minute.'},
  sub_d:{n:'U-Boot der Marine in Überwasserfahrt',hull:'sub',dayOnly:1,L:()=>[M(1,8.6),...SD(3,6.4,2),ST(-5,6.4)],day:[{s:'none',l:0,h:0}],dk:'sub_d',dn:'U-Boot in Überwasserfahrt',r:'KVR Regel 1 c und e',d:'Am Tage keine besonderen Signalkörper – erkennbar am flachen Rumpf mit Turm.'},
  wig:{n:'Bodeneffektfahrzeug bei Start, Landung oder oberflächennahem Flug',hull:'plane',night:1,L:()=>[M(1,4.2),FL('R',-2,2.4),...SD(0,3.4,7.5),ST(-6,4.6)],r:'KVR Regel 3 m, 18 f, 23 c, 31',d:'Lichter eines Maschinenfahrzeugs, dazu bei Start, Landung und oberflächennahem Flug ein rotes Rundum-Funkellicht hoher Intensität. In dieser Betriebsart muss es sich von allen Fahrzeugen gut klar halten und darf deren Manöver nicht behindern; fährt es auf dem Wasser, gilt es als Maschinenfahrzeug. Achtung Verwechslung: Luftkissenfahrzeuge zeigen ein gelbes Funkellicht.'},
+ wl:{n:'Kleinfahrzeug mit einzelnem weißem Licht',hull:'tiny',hid:1,night:1,L:()=>[RD('W',0,1.1)],r:'KVR Regel 7, 23 d ii, 25 d',d:'Ein einzelnes weißes Licht dicht über dem Wasser: Maschinenfahrzeug unter 7 m bis 7 kn, Segelfahrzeug unter 7 m oder Ruderboot mit Lampe – oder ein Ankerlieger. Art und Kurs sind daran nicht zu erkennen.'},
  seaplane:{n:'Wasserflugzeug auf dem Wasser',hull:'plane',L:()=>[M(1,4.2),...SD(0,3.4,7.5),ST(-6,4.6)],day:[{s:'none',l:0,h:0}],dk:'seaplane',dn:'Wasserflugzeug auf dem Wasser',r:'KVR Regel 18 e, Regel 31',d:'Kann es die vorgeschriebenen Lichter nicht führen, führt es Lichter, die ihnen so nahe wie möglich kommen: Topplicht, Seitenlichter an den Flügelspitzen, Hecklicht. Es muss sich in der Regel von allen Fahrzeugen gut klar halten und darf deren Manöver nicht behindern; besteht Kollisionsgefahr, gelten die Ausweichregeln.'},
  ferry_free:{n:'Freifahrende Fähre in Fahrt (NOK, Trave, Warnow)',sss:1,night:1,hull:'ferry',L:()=>[M(4,10),...SD(0,7,4.5),ST(-16,4),ISO('iso',0,12),ISO('isoSF',15,4,4.5),ISO('isoSA',-15,4,4.5),ISO('isoPF',15,4,-4.5),ISO('isoPA',-15,4,-4.5)],r:'SeeSchStrO Anlage II Nr. 5.2',d:'Gelbe Gleichtaktlichter: eines im Topp und je eines vorn und hinten an jeder Seite; die Ecklichter sind nur von außen zu sehen (im Spiel: vordere Ecken von vorn bis etwas achterlicher als querab, hintere von achtern bis etwas vorlicher als querab). Dazu die Lichter nach den KVR.'},
  ferry:{n:'Nicht freifahrende Fähre in Fahrt',sss:1,night:1,hull:'small',L:()=>[...SMALL(),RD('G',-4,14),RD('W',-4,12.5)],r:'SeeSchStrO Anlage II Nr. 5.1',d:'Grün über Weiß rundum zusätzlich zu den KVR-Lichtern.'},
@@ -337,16 +338,29 @@ const mmText=()=>{const a=[];
 const multiQ=(trueP,falseP,nT,total)=>{const t=shuf(trueP).slice(0,nT),f=shuf(falseP).slice(0,total-t.length);return {opts:shuf([...t,...f]),ans:t,multi:true}};
 
 /* ================= Fahrzeuge erkennen ================= */
-function vesPool(night){const sss=cats.has('sss');return Object.keys(T).filter(k=>{const t=T[k];if(t.nok||t.sss&&!sss)return false;
+function vesPool(night){const sss=cats.has('sss');return Object.keys(T).filter(k=>{const t=T[k];if(t.nok||t.hid||t.sss&&!sss)return false;
  if(night)return !t.dayOnly; return dayOf(t,0).length&&!t.night})}
 const lab=(k,a)=>T[k].n+(a?' · '+ASP[a].lb:'');
 function genVes(night){
  const pool=vesPool(night);
- if(Math.random()<.05){ // Fahrzeuge unter Ruder (KVR Regel 25 d ii) – nur als Wissensfrage: ein einzelnes weißes Licht verrät weder Art noch Seite
+ const kq=Math.random()<.12?pick(['row','tow','small']):'';
+ if(kq=='row'){ // Fahrzeuge unter Ruder (KVR Regel 25 d ii) – nur als Wissensfrage: ein einzelnes weißes Licht verrät weder Art noch Seite
   const q=multiQ(['Eine weiße Lampe bereithalten und rechtzeitig zeigen','Seitenlichter und Hecklicht wie ein Segelfahrzeug'],
    ['Topplicht, Seitenlichter und Hecklicht wie ein Maschinenfahrzeug','Ein gelbes Rundum-Funkellicht','Gar keine – Ruderboote sind befreit','Rot über Grün an einer Stange'],2,5);
   return mkQ(Object.assign({cat:'ves',kind:'plain',night:true,prompt:'Welche Lichter muss oder darf ein Ruderboot in Fahrt nachts führen?',sit:'Ein Ruderboot ist nach Sonnenuntergang auf See unterwegs.',
    exp:'<p>Ein Fahrzeug unter Ruder darf die Lichter eines Segelfahrzeugs führen. Andernfalls muss es eine elektrische Lampe oder eine angezündete Laterne mit weißem Licht gebrauchsfertig zur Hand haben und so rechtzeitig zeigen, dass ein Zusammenstoß verhütet wird. Von einem anderen Fahrzeug aus siehst du also oft nur kurz ein einzelnes weißes Licht dicht über dem Wasser. Ein Ruderboot ist in den Ausweichregeln nicht bevorrechtigt – Regel 18 nennt es nicht.</p><p class="ref">KVR Regel 25 d ii, 18</p>'},q));}
+ if(kq=='tow'){ // Schleppen durch ein Fahrzeug, das normalerweise nicht schleppt (KVR Regel 24 h, i)
+  const q=multiQ(['Du darfst ohne Schlepplichter schleppen','Du musst die Schleppleine anleuchten','Das Motorboot muss sich beleuchten oder erkennbar machen'],
+   ['Ohne Schlepplichter darfst du nicht schleppen','Die Ausnahme gilt für jedes Schleppen','Du führst Rot über Rot statt der Schlepplichter','Das geschleppte Boot braucht kein Licht'],pick([2,3]),5);
+  return mkQ(Object.assign({cat:'ves',kind:'plain',night:true,prompt:'Was gilt?',sit:'Nachts: Du schleppst mit deiner Segelyacht unter Maschine ein Motorboot mit Motorschaden, das Hilfe braucht. Schlepplichter hast du nicht an Bord.',
+   exp:'<p>Ein Fahrzeug, das normalerweise nicht schleppt, braucht die Schlepplichter nicht zu führen, wenn es ein Fahrzeug in Not oder mit sonstigem Hilfsbedarf schleppt und die Lichter aus triftigem Grund nicht führen kann. Es muss dann alle nach Regel 36 zulässigen Maßnahmen treffen, um die Schleppverbindung kenntlich zu machen – vor allem die Schleppleine anleuchten. Kann das geschleppte Fahrzeug seine Lichter nicht führen, muss es alles tun, um sich zu beleuchten oder seine Anwesenheit erkennbar zu machen. Für planmäßiges Schleppen gilt die Ausnahme nicht.</p><p class="ref">KVR Regel 24 h, i; Regel 36</p>'},q));}
+ if(kq=='small'){if(Math.random()<.5){
+   const q=multiQ(['Ein weißes Rundumlicht','Seitenlichter zusätzlich, wenn möglich'],['Topplicht, Seitenlichter, Hecklicht – immer','Eine weiße Lampe zur Hand genügt','Gar keine Lichter unter 7 m'],2,5);
+   return mkQ(Object.assign({cat:'ves',kind:'plain',night:true,prompt:'Welche Lichter genügen?',sit:'Ein Motorboot von 5 m Länge, das höchstens 6 kn läuft, ist nachts in Fahrt.',
+    exp:'<p>Ein Maschinenfahrzeug unter 7 m, das höchstens 7 Knoten läuft, darf statt der Lichter nach Regel 23 a ein weißes Rundumlicht führen; Seitenlichter führt es zusätzlich, wenn das möglich ist. Für dich heißt das: Ein einzelnes weißes Licht kann ein fahrendes Boot sein.</p><p class="ref">KVR Regel 23 d ii</p>'},q));}
+  const q=multiQ(['Wenn möglich Seitenlichter und Hecklicht','Sonst eine weiße Lampe zeigen'],['Ein weißes Rundumlicht genügt immer','Gar keine Lichter unter 7 m','Topplicht und Seitenlichter'],2,5);
+  return mkQ(Object.assign({cat:'ves',kind:'plain',night:true,prompt:'Welche Lichter muss die Jolle führen?',sit:'Eine Segeljolle von 5 m Länge segelt nachts.',
+   exp:'<p>Ein Segelfahrzeug unter 7 m soll nach Möglichkeit die Lichter nach Regel 25 a oder b führen – Seitenlichter und Hecklicht, auch in einer Dreifarbenlaterne. Kann es das nicht, muss es eine elektrische Lampe oder eine angezündete Laterne mit weißem Licht gebrauchsfertig zur Hand haben und rechtzeitig zeigen, um einen Zusammenstoß zu verhüten.</p><p class="ref">KVR Regel 25 d i</p>'},q));}
  if(!night){
   const k=pick(pool),t=T[k],v=t.vars?Math.floor(Math.random()*t.vars):0,phi=pick([rnd(30,100),rnd(-100,-30),rnd(-30,30)]);
   const keys=[...new Set(pool.map(x=>T[x].dk))].filter(x=>x!=t.dk);
@@ -378,7 +392,7 @@ function genVes(night){
 /* ================= Seezeichen erkennen ================= */
 function genMark(night){
  const keys=Object.keys(MK).filter(k=>!(night&&MK[k].day)),k=pick(keys),m=MK[k],ch=m.ch?m.ch():null;
- const vp=Object.keys(T).filter(x=>!T[x].nok&&(cats.has('sss')||!T[x].sss)&&(night?!T[x].dayOnly:dayOf(T[x],0).length&&!T[x].night)),vl=night?T[pick(vp)].n:T[pick(vp)].dn;
+ const vp=Object.keys(T).filter(x=>!T[x].nok&&!T[x].hid&&(cats.has('sss')||!T[x].sss)&&(night?!T[x].dayOnly:dayOf(T[x],0).length&&!T[x].night)),vl=night?T[pick(vp)].n:T[pick(vp)].dn;
  const opts=shuf([m.n,...shuf(keys.filter(x=>x!=k)).slice(0,2).map(x=>MK[x].n),vl]);
  return mkQ({cat:'mark',kind:'mark',chart:'mark',night,m:{k,ch},b:rnd(-20,20),prompt:'Was ist das?',sit:night?'Nachts ein Licht in Sicht – beobachte es ein paar Sekunden.':'Voraus etwas in Sicht.',
   opts,ans:m.n,exp:`<p><b>${m.n}</b>${ch?` – Kennung hier: <b>${ch.lb}</b>`:''}. ${m.d}</p><p class="ref">${m.r}</p>`});
@@ -566,13 +580,17 @@ const NIMP_NOT='<p><b>Warum hier nicht „Sichere Durchfahrt nicht behindern“?
 const OWN={sail:'Du: Segelyacht 11 m unter Segel, Maschine aus.',motor:'Du: Motorboot 10 m – ein Maschinenfahrzeug.'};
 function genDec(night){
  const motor=Math.random()<.45,own=motor?OWN.motor:OWN.sail,pr=', Peilung steht, Abstand nimmt ab.';
- const c=pick(motor?['power','power','headon','sailother','privileged','cbd','over']:night?['power','privileged','cbd','over','sailx','sailx','plane','last','wig','mass']:['power','privileged','cbd','over','sail','sail','sailx','plane','last','mass']);
+ const c=pick(motor?['power','power','headon','sailother','privileged','cbd','over']:night?['power','privileged','cbd','over','sailx','sailx','plane','last','wig','mass','weiss']:['power','privileged','cbd','over','sail','sail','sailx','plane','last','mass']);
  if(c=='last'){ // Manöver des letzten Augenblicks: du bist Kurshalter und hast dich richtig verhalten, der Frachter weicht nicht aus
   const g=geom([2,35],b=>n180(b+180+rnd(-35,35)),ph=>Math.abs(ph)<70);if(!g)return genDec(night);
   const O=['Das Manöver ausführen, das jetzt am besten zur Vermeidung des Zusammenstoßes beiträgt','Mindestens fünf kurze, rasch aufeinanderfolgende Töne geben','Kurs und Geschwindigkeit beibehalten – er ist ausweichpflichtig','Vor seinem Bug auf die andere Seite kreuzen'];
   return mkDec(night,'power_big',g,`${OWN.sail} Offene See, kein Fahrwasser und kein Verkehrstrennungsgebiet. Ein großer Frachter läuft auf Kollisionskurs entgegen. Du hast als Kurshalter Kurs und Geschwindigkeit beibehalten; er hat nicht reagiert und ist jetzt so nahe, dass sein Ausweichen allein den Zusammenstoß nicht mehr verhindern kann.`,'keep','',
    'KVR Regeln 17 a–d, 34 d',{extra:{v:{k:'power_big',phi:g.phi,var:0,near:1},opts:shuf(O.slice()),ans:O.slice(0,2),multi:true,prompt:'Was tust du jetzt?',
     exp:`<p>Das andere Fahrzeug: <b>${T.power_big.n}</b>. Als Segelfahrzeug bist du gegenüber einem Maschinenfahrzeug Kurshalter (Regel 18 a iv) und hast richtig Kurs und Geschwindigkeit beibehalten (Regel 17 a i). Sobald klar wurde, dass er nicht ausweicht, durftest du selbst handeln (Regel 17 a ii). Jetzt, wo sein Manöver allein nicht mehr reicht, <b>musst</b> du das Manöver ausführen, das am besten zur Vermeidung beiträgt (Regel 17 b) – in der Regel kräftig weg von seinem Bug, nicht vor ihm herüber. Zugleich gibst du mindestens fünf kurze, rasch aufeinanderfolgende Töne als Zweifelsignal (Regel 34 d), nachts auf Wunsch ergänzt durch fünf kurze Lichtblitze. Seine Ausweichpflicht bleibt bestehen (Regel 17 d). Das Verbot, für ein Fahrzeug an der eigenen Backbordseite nach Backbord zu drehen (Regel 17 c), gilt nur für Kurshalter, die Maschinenfahrzeuge sind – für dich als Segler nicht, auch wenn es oft so gelernt wird.</p><p class="ref">KVR Regeln 17, 18 a iv, 34 d</p>`}});}
+ if(c=='weiss'){const g=geom([15,70],b=>n180(b+180+rnd(-50,50)),ph=>true);if(!g)return genDec(night);
+  const q=multiQ(['Im Zweifel Kollisionsgefahr annehmen','Peilung weiter beobachten','Aus dem einen Licht keine Schlüsse ziehen'],['Das ist ein Ankerlieger – keine Gefahr','Ohne Seitenlichter keine Kollisionsgefahr','Er muss ausweichen – du hältst Kurs'],pick([2,3]),5);
+  return mkDec(night,'wl',g,`${OWN.sail} Offene See, nachts. Ein einzelnes weißes Licht dicht über dem Wasser${pr}`,'keep','','KVR Regel 7',{extra:Object.assign({prompt:'Was gilt?',
+   exp:`<p>Ein einzelnes weißes Licht dicht über dem Wasser kann ein Maschinenfahrzeug unter 7 m bis 7 kn sein (Regel 23 d ii), ein Segelfahrzeug unter 7 m oder ein Ruderboot mit Lampe (Regel 25 d) – oder ein Ankerlieger. Art und Kurs sind nicht zu erkennen, also auch nicht, wer ausweichpflichtig ist. Jedes Fahrzeug muss mit allen verfügbaren Mitteln feststellen, ob die Möglichkeit der Gefahr eines Zusammenstoßes besteht; im Zweifel ist sie anzunehmen. Aus unzulänglichen Informationen dürfen keine Schlüsse gezogen werden. Ändert sich die Kompasspeilung eines sich nähernden Fahrzeugs nicht merklich, ist Gefahr anzunehmen – hier steht die Peilung, der Abstand nimmt ab.</p><p class="ref">KVR Regel 7 a, c, d; 23 d ii; 25 d</p>`},q)});}
  if(c=='wig'){const g=geom([10,60],b=>n180(b+180+rnd(-40,40)),ph=>Math.abs(ph)<80);if(!g)return genDec(night);
   return mkDec(night,'wig',g,`${OWN.sail} Offene See, nachts. Ein Fahrzeug mit diesen Lichtern kommt schnell näher${pr}`,'keep','Das rote Rundum-Funkellicht zusätzlich zu den Lichtern eines Maschinenfahrzeugs zeigt ein Bodeneffektfahrzeug bei Start, Landung oder oberflächennahem Flug (Regel 23 c). In dieser Betriebsart muss es sich von allen Fahrzeugen gut klar halten und darf deren Manöver nicht behindern (Regel 18 f i). Du behältst Kurs und Geschwindigkeit bei, beobachtest und handelst notfalls selbst (Regel 17 a ii, b). Fährt es auf dem Wasser, gilt es als Maschinenfahrzeug (Regel 18 f ii) und führt das rote Funkellicht nicht mehr.','KVR Regeln 3 m, 17, 18 f, 23 c');}
  if(c=='mass'){const g=geom([20,70],b=>b>0?rnd(200,250):rnd(110,160),ph=>Math.abs(ph)<90);if(!g)return genDec(night);
