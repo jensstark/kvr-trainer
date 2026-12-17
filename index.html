@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.13
+KVR-Trainer 1.9.14
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.13</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.14</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.13 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.14 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -236,7 +236,7 @@ const T={
  power_small:{n:'Maschinenfahrzeug unter 50 m',hull:'small',L:()=>SMALL(),r:'Regel 23 a',d:'Ein Topplicht vorn, Seitenlichter, Hecklicht. Ein zweites Topplicht ist unter 50 m Länge nicht vorgeschrieben.'},
  power_big:{n:'Maschinenfahrzeug, wahrscheinlich 50 m oder länger',hull:'big',L:()=>BIG(),r:'Regel 23 a',d:'Zwei Topplichter, das achtere höher als das vordere, dazu Seitenlichter und Hecklicht. Aus der Stellung der Topplichter liest man den Kurs ab.'},
  sail:{n:'Segelfahrzeug',hull:'sail',vars:3,L:v=>v==0?[...SD(3,1.6,1.7),ST(-5.5,1.4)]:v==1?[{k:'G',c:'G',l:.5,t:.35,h:15.6},{k:'R',c:'R',l:.5,t:-.35,h:15.6},{k:'stern',c:'W',l:.2,t:0,h:15.6}]:[RD('R',.5,16.6),RD('G',.5,15.2),...SD(3,1.6,1.7),ST(-5.5,1.4)],r:'Regel 25',d:'Nur Seitenlichter und Hecklicht, kein Topplicht. Unter 20 m auch als Dreifarbenlaterne im Masttopp; wahlweise zusätzlich Rot über Grün rundum (nie zusammen mit der Dreifarbenlaterne).'},
- motorsail:{n:'Segelfahrzeug unter Maschine',hull:'sail',L:()=>[M(.5,9),...SD(3,1.6,1.7),ST(-5.5,1.4)],day:[{s:'coneD',l:3.2,h:9}],dk:'motorsail',dn:'Segelfahrzeug, das zugleich mit Maschine fährt',r:'Regel 25 e, 23',d:'Es gilt als Maschinenfahrzeug: nachts Topplicht, Seitenlichter, Hecklicht. Am Tage vorn ein Kegel mit der Spitze nach unten.'},
+ motorsail:{n:'Segelfahrzeug unter Maschine',hull:'sail',L:()=>[M(.5,9),...SD(3,1.6,1.7),ST(-5.5,1.4)],day:[{s:'coneD',l:2.3,h:9}],dk:'motorsail',dn:'Segelfahrzeug, das zugleich mit Maschine fährt',r:'Regel 25 e, 23',d:'Es gilt als Maschinenfahrzeug: nachts Topplicht, Seitenlichter, Hecklicht. Am Tage vorn ein Kegel mit der Spitze nach unten.'},
  tow:{n:'Schleppverband, Schlepplänge bis 200 m',hull:'tow',L:()=>[M(6,13),M(6,11),...SD(2,6,4),ST(-12,4),TW(-12,5.6),...SD(-52,3,6),ST(-90,3)],r:'Regel 24 a, e',d:'Schlepper: zwei Topplichter senkrecht übereinander, Seitenlichter, Hecklicht und darüber das gelbe Schlepplicht. Anhang: Seitenlichter und Hecklicht.'},
  tow_long:{n:'Schleppverband, Schlepplänge über 200 m',hull:'towlong',L:()=>[M(6,15),M(6,13),M(6,11),...SD(2,6,4),ST(-12,4),TW(-12,5.6),...SD(-224,3,6),ST(-262,3)],day:[{s:'dia',l:6,h:9},{s:'dia',l:-241,h:6}],dk:'towlong',dn:'Schleppverband über 200 m',r:'Regel 24 a, e',d:'Nachts drei Topplichter senkrecht übereinander statt zwei. Am Tage je ein Rhombus auf Schlepper und Anhang – also zwei Rhomben, wenn beide in Sicht sind.'},
  push:{n:'Schubverband (nicht starr verbunden)',hull:'push',L:()=>[M(3,13),M(3,11),...SD(0,6,4),ST(-10,4),...SD(68,4,7)],r:'Regel 24 c, f',d:'Schubschiff: zwei Topplichter übereinander, Seitenlichter, Hecklicht – aber kein gelbes Schlepplicht. Das geschobene Fahrzeug führt vorn Seitenlichter.'},
