@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.9
+KVR-Trainer 1.9.10
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.9</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.10</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.9 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.10 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -961,9 +961,9 @@ function genNok(night){
  if(c=='achtung'){const west=Math.random()<.5,o=['Einen langen Ton','Zwei lange Töne','Einen kurzen Ton','Lang – kurz – kurz – kurz'];
   return mkN({kind:'plain',C:nokC(west),prompt:'Welches Achtungssignal gibst du?',sit:`Du legst mit deinem Sportboot im NOK von einer Liegestelle ab und fährst ${west?'westwärts (Richtung Brunsbüttel)':'ostwärts (Richtung Kiel)'}.`,opts:o,ans:o[west?0:1],
    exp:'<p>Auf dem NOK geben westwärts fahrende Fahrzeuge als Achtungssignal einen langen Ton, ostwärts fahrende zwei lange Töne – sonst auf Seeschifffahrtsstraßen nur einen langen Ton. Dasselbe Muster gilt für die Schallsignale bei verminderter Sicht an Stellen mit Tafel B.1.</p><p class="ref">SeeSchStrO Anlage II Nr. 1.2 und 3.1</p>'});}
- if(c=='snd'){if(Math.random()<.5){const T2=['Ich vermindere meine Geschwindigkeit','Ich will anlegen'],F2=['Ich will links ausweichen','Achtungssignal eines ostwärts fahrenden Fahrzeugs','Ich will nach Steuerbord ausweichen'];
-   return mkN({kind:'plain',sound:'LKKK',prompt:'Was kann das bedeuten?',sit:'Auf dem NOK gibt ein Fahrzeug vor dir dieses Signal.',opts:shuf([...T2,...F2]),ans:T2,multi:true,
-    exp:'<p>Lang–kurz–kurz–kurz ist auf dem NOK das Warnsignal „Ich vermindere meine Geschwindigkeit“ und ebenso „Ich will anlegen“ – beides wenn sich ein anderes Fahrzeug nähert.</p><p class="ref">SeeSchStrO Anlage II Nr. 2.3 und 2.4</p>'});}
+ if(c=='snd'){if(Math.random()<.5){const two=Math.random()<.5,A=two?'Ich vermindere meine Geschwindigkeit':'Ich will anlegen',o=shuf(['Ich vermindere meine Geschwindigkeit','Ich will anlegen','Ich will links ausweichen','Achtungssignal eines ostwärts fahrenden Fahrzeugs']);
+   return mkN({kind:'plain',sound:two?'LKKK,LKKK':'LKKK',prompt:'Was bedeutet das?',sit:'Auf dem NOK gibt ein Fahrzeug vor dir dieses Signal, während du dich näherst.',opts:o,ans:A,
+    exp:`<p><b>${A}.</b> Auf dem NOK heißt <b>zweimal</b> lang–kurz–kurz–kurz „Ich vermindere meine Geschwindigkeit“, <b>einmal</b> lang–kurz–kurz–kurz „Ich will anlegen“ (in einem Hafen oder an einer Umschlagstelle) – beides, wenn sich ein anderes Fahrzeug nähert.</p><p class="ref">SeeSchStrO Anlage II.2 Nr. 2.3 und 2.4</p>`});}
   const o=['Mit demselben Signal antworten','Fünf kurze Töne geben','Einen langen Ton geben','Nichts – es geht nur die Verkehrszentrale an'];
   return mkN({kind:'plain',sound:'L,KK,KK',prompt:'Was tust du?',sit:'Du: Sportboot auf dem NOK. Ein Gegenkommer gibt dieses Signal.',opts:o,ans:o[0],
    exp:'<p>Lang – kurz-kurz – kurz-kurz heißt „Ich will links ausweichen“: ausnahmsweise Begegnung Steuerbord an Steuerbord. Auf dem NOK hat der Gegenkommer zur Bestätigung mit demselben Signal zu antworten.</p><p class="ref">SeeSchStrO § 24 Abs. 3, Anlage II Nr. 5.1</p>'});}
