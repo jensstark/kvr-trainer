@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.14
+KVR-Trainer 1.9.15
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.14</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.15</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.14 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.15 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1142,8 +1142,14 @@ function drawVP(night,tt,vv){
  const lockPoly=k=>{const a=k.a,b=k.b,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux,w=k.w/2;return [[a[0]+nx*w,a[1]+ny*w],[b[0]+nx*w,b[1]+ny*w],[b[0]-nx*w,b[1]-ny*w],[a[0]-nx*w,a[1]-ny*w]]};
  // Hintergrund: Gebäude, Schornsteine, Kräne (fern zuerst)
  const items=[];
- for(const b of D.blds)items.push({f:pr.fw(b),draw:()=>{const s=pr.P([b[0],b[1]],0);if(s[2]<10)return;const w=Math.max(2,pr.F*Math.max(b[2],b[3])/s[2]),h=pr.F*b[4]/s[2],x=s[0]-w/2,y=s[1]-h;ctx.fillStyle=night?'#070a0e':b[5];ctx.fillRect(x,y,w,h);ctx.fillStyle=night?'#05080b':'rgba(0,0,0,.25)';ctx.fillRect(x,y,w,Math.max(1,h*.06));
-  const r=Math.max(1,Math.round(b[4]/4)),c=Math.max(1,Math.round(Math.max(b[2],b[3])/6));if(w>6&&h>6)for(let i=0;i<r;i++)for(let k=0;k<c;k++){if(night&&((i*3+k+b[0])%4==0))continue;ctx.fillStyle=night?'rgba(255,200,120,.6)':'rgba(30,40,50,.35)';ctx.fillRect(x+w*(.08+k*.86/c),y+h*(.12+i*.82/r),w*.45/c,h*.35/r)}}});
+ for(const b of D.blds)items.push({f:pr.fw(b),draw:()=>{if(pr.fw(b)<10)return; // Gebäude als Quader in Zentralperspektive, Fenster auf den Wänden
+  const x0=b[0]-b[2]/2,x1=b[0]+b[2]/2,y0=b[1]-b[3]/2,y1=b[1]+b[3]/2,C=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+  const E=C.map((p,i)=>[p,C[(i+1)%4]]).map(e=>({e,f:pr.fw([(e[0][0]+e[1][0])/2,(e[0][1]+e[1][1])/2])})).sort((u,w)=>w.f-u.f);
+  for(const {e} of E){const ax=Math.abs(e[0][1]-e[1][1])<.01;vpWall(e[0],e[1],0,b[4],night?'#070a0e':shadeCol(b[5].length==7?b[5]:'#888888',ax?.9:1),pr);vpWall(e[0],e[1],b[4]*.94,b[4],night?'#05080b':'rgba(0,0,0,.25)',pr);
+   const len=Math.hypot(e[1][0]-e[0][0],e[1][1]-e[0][1]),c=Math.max(1,Math.round(len/6)),r=Math.max(1,Math.round(b[4]/4));
+   const s0=pr.P(e[0],0),s1=pr.P(e[1],0);if(Math.abs(s1[0]-s0[0])<6||pr.F*b[4]/Math.max(s0[2],1)<6)continue;
+   for(let i=0;i<r;i++)for(let k=0;k<c;k++){if(night&&((i*3+k+b[0])%4==0))continue;const f0=(k+.25)/c,f1=(k+.7)/c,A=[e[0][0]+(e[1][0]-e[0][0])*f0,e[0][1]+(e[1][1]-e[0][1])*f0],B=[e[0][0]+(e[1][0]-e[0][0])*f1,e[0][1]+(e[1][1]-e[0][1])*f1],z1=b[4]*(1-(.12+i*.82/r)),z0=z1-b[4]*.35/r;
+    vpWall(A,B,z0,z1,night?'rgba(255,200,120,.6)':'rgba(30,40,50,.35)',pr)}}}});
  for(const c of D.chim)items.push({f:pr.fw(c),draw:()=>{const s=pr.P(c,0);if(s[2]<10)return;const w=Math.max(2,pr.F*4/s[2]),h=pr.F*c[2]/s[2];ctx.fillStyle=night?'#070a0e':'#9a9a96';ctx.fillRect(s[0]-w/2,s[1]-h,w,h);if(night)glow(s[0],s[1]-h,'#ff3b30',1.5*sc,.8);else{ctx.fillStyle='rgba(235,238,240,.7)';ctx.beginPath();ctx.ellipse(s[0]+w*3,s[1]-h-w*1.5,w*3.5,w*1.2,-.2,0,7);ctx.fill()}}});
  for(const c of D.cranes)items.push({f:pr.fw(c),draw:()=>{const s=pr.P(c,0);if(s[2]<10)return;const h=pr.F*c[2]/s[2];ctx.strokeStyle=night?'#0b0f13':'#c0392b';ctx.lineWidth=Math.max(1.2,1.8*sc);ctx.beginPath();ctx.moveTo(s[0],s[1]);ctx.lineTo(s[0],s[1]-h);ctx.lineTo(s[0]+h*.7,s[1]-h*.92);ctx.moveTo(s[0],s[1]-h);ctx.lineTo(s[0]-h*.2,s[1]-h*.95);ctx.stroke()}});
  items.sort((a,b)=>b.f-a.f).forEach(i=>i.draw());
@@ -1375,12 +1381,12 @@ function hud(){
   ctx.fillStyle='rgba(232,238,240,.85)';ctx.fillText('Wind',cx-14,cy+r+18)}
 }
 function shape(s,x,y,z,c='#111'){if(s=='none')return;
- if(c=='#111'&&(s=='ball'||s=='cyl')){ctx.save();if(s=='ball'){const g=ctx.createRadialGradient(x-z*.35,y-z*.35,z*.1,x,y,z);g.addColorStop(0,'#5a5f66');g.addColorStop(.5,'#1c1f23');g.addColorStop(1,'#08090a');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,z,0,7);ctx.fill()}else{const g=ctx.createLinearGradient(x-z*.8,0,x+z*.8,0);g.addColorStop(0,'#08090a');g.addColorStop(.35,'#4a4f56');g.addColorStop(1,'#0b0c0d');ctx.fillStyle=g;ctx.fillRect(x-z*.8,y-z*1.4,z*1.6,z*2.8);ctx.fillStyle='#2e3238';ctx.beginPath();ctx.ellipse(x,y-z*1.4,z*.8,z*.2,0,0,7);ctx.fill()}ctx.restore();return}
+ if(c=='#111'&&(s=='ball'||s=='cyl')){ctx.save();if(s=='ball'){const g=ctx.createRadialGradient(x-z*.35,y-z*.35,z*.1,x,y,z);g.addColorStop(0,'#5a5f66');g.addColorStop(.5,'#1c1f23');g.addColorStop(1,'#08090a');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,z,0,7);ctx.fill()}else{const g=ctx.createLinearGradient(x-z,0,x+z,0);g.addColorStop(0,'#08090a');g.addColorStop(.35,'#4a4f56');g.addColorStop(1,'#0b0c0d');ctx.fillStyle=g;ctx.fillRect(x-z,y-z*2,z*2,z*4);ctx.fillStyle='#2e3238';ctx.beginPath();ctx.ellipse(x,y-z*2,z,z*.25,0,0,7);ctx.fill()}ctx.restore();return}
  ctx.fillStyle=c;ctx.beginPath();
  if(s=='ball')ctx.arc(x,y,z,0,7);
- else if(s=='dia'){ctx.moveTo(x,y-z*1.3);ctx.lineTo(x+z,y);ctx.lineTo(x,y+z*1.3);ctx.lineTo(x-z,y)}
- else if(s=='cyl')ctx.rect(x-z*.7,y-z*1.3,z*1.4,z*2.6);
- else if(s=='hour'){ctx.moveTo(x-z,y-z*1.2);ctx.lineTo(x+z,y-z*1.2);ctx.lineTo(x,y);ctx.lineTo(x+z,y+z*1.2);ctx.lineTo(x-z,y+z*1.2);ctx.lineTo(x,y)}
+ else if(s=='dia'){ctx.moveTo(x,y-z*2);ctx.lineTo(x+z,y);ctx.lineTo(x,y+z*2);ctx.lineTo(x-z,y)} // KVR Anlage I Nr. 6: Zylinder 0,6 × 1,2 m, Rhombus aus zwei Kegeln 0,6 × 0,6 m
+ else if(s=='cyl')ctx.rect(x-z,y-z*2,z*2,z*4);
+ else if(s=='hour'){ctx.moveTo(x-z,y-z*2);ctx.lineTo(x+z,y-z*2);ctx.lineTo(x,y);ctx.lineTo(x+z,y+z*2);ctx.lineTo(x-z,y+z*2);ctx.lineTo(x,y)}
  else if(s=='coneD'){ctx.moveTo(x-z,y-z);ctx.lineTo(x+z,y-z);ctx.lineTo(x,y+z)}
  else if(s=='coneU'){ctx.moveTo(x-z,y+z);ctx.lineTo(x+z,y+z);ctx.lineTo(x,y-z)}
  else if(s=='flagB'){ctx.fillStyle='#d62a1e';ctx.moveTo(x,y-z);ctx.lineTo(x+z*2.6,y-z);ctx.lineTo(x+z*1.8,y);ctx.lineTo(x+z*2.6,y+z);ctx.lineTo(x,y+z)}
@@ -1430,85 +1436,102 @@ function drawVessel(night,tt){
  const v=Q.v,t=T[v.k],L=t.L(v.var),hulls=HULL[t.hull],phi=v.phi*R,day=dayOf(t,v.var);
  const lmin=Math.min(...hulls.map(h=>h.l0)),lmax=Math.max(...hulls.map(h=>h.l1));
  const span=lmax-lmin,hmax=Math.max(t.hull=='plane'?9:18,...L.map(x=>x.h),...day.map(x=>x.h+3));
- const k=Math.min(W*.55/span,H*.36/hmax)*(v.near?2.7:1),cx=W/2-(lmin+lmax)/2*Math.sin(phi)*k,base=HY()+H*(v.near?.3:.07); // near: sehr nah, füllt das Bild
- const X=(l,tt2)=>cx+k*(-tt2*Math.cos(phi)+l*Math.sin(phi)),Y=h=>base-k*h;
+ // Zentralperspektive: Auge 2,5 m über Wasser, Bildwinkel 50°, Horizont bei HY(). Abstand so, dass das Fahrzeug etwa wie bisher das Bild füllt.
+ const cf=Math.cos(phi),sf=Math.sin(phi),EYE=2.5,FF=(W/2)/Math.tan(25*R),k=Math.min(W*.55/span,H*.36/hmax),DD=FF/k;
+ const lc=(lmin+lmax)/2,uc=lc*sf,wc=lc*cf;
+ const UW=(l,tq)=>[l*sf-tq*cf-uc,DD-(l*cf+tq*sf)+wc]; // seitlich, Entfernung
+ const P=(l,tq,h)=>{const [u,w]=UW(l,tq),ww=Math.max(w,1);return [W/2+FF*u/ww,HY()+FF*(EYE-h)/ww]};
+ const KS=(l,tq)=>FF/Math.max(UW(l,tq)[1],1); // Pixel je Meter an dieser Stelle
+ const camL=uc*sf+(DD+wc)*cf,camT=-uc*cf+(DD+wc)*sf; // Standort des Betrachters in Schiffskoordinaten
+ const faces=(n0,n1,m0,m1)=>n0*(camL-m0)+n1*(camT-m1)>0;
+ const lum=(n0,n1,m0,m1)=>{const a=camL-m0,b=camT-m1,d=Math.hypot(a,b)||1;return .78+.22*(n0*a+n1*b)/d};
+ const base=HY()+FF*EYE/DD;
+ const poly=(pts,fill)=>{ctx.fillStyle=fill;ctx.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();ctx.fill();if(fill[0]=='#'){ctx.strokeStyle=fill;ctx.lineWidth=.7/VZ;ctx.stroke()}}; // Kante mitziehen: keine hellen Fugen zwischen Flächen
+ const lerp3=(a,b,f)=>a.map((x,i)=>x+(b[i]-x)*f);
+ // Umriss für den Fernglas-Ausschnitt
+ {const pts=hulls.flatMap(h=>[[h.l0,(h.t||0)-h.b/2],[h.l0,(h.t||0)+h.b/2],[h.l1,(h.t||0)-h.b/2],[h.l1,(h.t||0)+h.b/2]]),lo=pts.map(p=>P(p[0],p[1],0)),hi=pts.map(p=>P(p[0],p[1],hmax));
+  Q._vb={x0:Math.min(...lo.map(p=>p[0])),x1:Math.max(...lo.map(p=>p[0])),y0:Math.min(...hi.map(p=>p[1])),y1:Math.max(...lo.map(p=>p[1]))+2}}
  const NS=NSF();
  const heel=!night&&t.hull=='sail'&&v.boom!==0;
  // Tiefe: je größer, desto näher am Betrachter. Gezeichnet wird von fern nach nah (Maleralgorithmus).
- const cf=Math.cos(phi),sf=Math.sin(phi),dep=(l,tq)=>l*cf+tq*sf,EPS=1e-3;
+ const dep=(l,tq)=>l*cf+tq*sf,EPS=1e-3;
  const isS=t.hull=='sail'||t.hull=='tiny';
  const way=!['anchor','anchor_small','aground','fish_still','nuc_still','dredge','divers'].includes(v.k),sp=isS?.6:1;
- const mastW=Math.max(1.5/VZ,k*(t.hull=='big'?.5:.25));
- // Aufbauten als Quader: nur die dem Betrachter zugewandten Flächen, Fenster in der Verkürzung der jeweiligen Fläche
- const boxFaces=(l0,l1,w,tc)=>{const F=[];
-  if(cf>.02)F.push({a:X(l1,tc+w),b:X(l1,tc-w),len:2*w,front:1,lit:cf});if(cf<-.02)F.push({a:X(l0,tc-w),b:X(l0,tc+w),len:2*w,front:1,lit:-cf});
-  if(sf>.02)F.push({a:X(l0,tc+w),b:X(l1,tc+w),len:l1-l0,front:0,lit:sf});if(sf<-.02)F.push({a:X(l1,tc-w),b:X(l0,tc-w),len:l1-l0,front:0,lit:-sf});return F};
+ const mastW=(l,tq)=>Math.max(1.5/VZ,KS(l,tq)*(t.hull=='big'?.35:.2));
+ // Quader (Aufbau, Container, Schornstein): nur die dem Betrachter zugewandten Flächen
+ const box=(l0,l1,t0,t1,h0,h1,col,deco)=>{const F=[[[l1,t0],[l1,t1],1,0],[[l0,t1],[l0,t0],-1,0],[[l0,t0],[l1,t0],0,-1],[[l1,t1],[l0,t1],0,1]].filter(f=>faces(f[2],f[3],(f[0][0]+f[1][0])/2,(f[0][1]+f[1][1])/2));
+  F.sort((a,b)=>dep((a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2)-dep((b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2));
+  for(const [a,b,n0,n1] of F){poly([[...a,h0],[...b,h0],[...b,h1],[...a,h1]],night?NS:shadeCol(col,lum(n0,n1,(a[0]+b[0])/2,(a[1]+b[1])/2)));if(deco&&!night)deco(a,b)}
+  if(EYE>h1)poly([[l0,t0,h1],[l1,t0,h1],[l1,t1,h1],[l0,t1,h1]],night?NS:shadeCol(col,.9))};
+ // Fensterreihen auf einer Aufbaufläche
+ const windows=(a,b,h1,sh)=>{const len=Math.hypot(b[0]-a[0],b[1]-a[1]),pa=P(a[0],a[1],h1),pb=P(b[0],b[1],h1);if(Math.abs(pb[0]-pa[0])<3)return;
+  poly([[...a,h1-.7],[...b,h1-.7],[...b,h1],[...a,h1]],'#1c252e');
+  const rows=sh>8?3:1,n=Math.max(1,Math.round(len/2.2));
+  for(let rr=0;rr<rows;rr++){const top=h1-1.6-rr*3;for(let i=0;i<n;i++){const A=lerp3(a,b,(i+.28)/n),B=lerp3(a,b,(i+.72)/n);poly([[...A,top-.9],[...B,top-.9],[...B,top],[...A,top]],'#2b3540')}}};
  // Masthöhen und Lichter (nachts) vorab
  const ms={};for(const x of [...L,...day]){if(t.hull=='sail'||t.hull=='plane'||x.k=='deck')continue;const key=Math.round(x.l);ms[key]=Math.max(ms[key]||0,x.h+1)}
  const r=Math.max(2.4,Math.min(6,W*.0045));
- let lp=[];if(night){lp=visible(L,v.phi,tt).map(x=>({x,px:X(x.l,x.t),py:Y(x.h)}));
+ let lp=[];if(night){lp=visible(L,v.phi,tt).map(x=>{const p=P(x.l,x.t,x.h);return {x,px:p[0],py:p[1],wy:P(x.l,x.t,0)[1]}});
   lp.sort((a,b)=>b.py-a.py);const gap=r*4;
   for(let i=0;i<lp.length;i++)for(let j=0;j<i;j++){const a=lp[i],b=lp[j];if(a.x.k=='deck'||b.x.k=='deck')continue;if(Math.abs(a.px-b.px)<r*1.3&&a.py<=b.py&&b.py-a.py<gap)a.py=b.py-gap}}
  const items=[],push=(d,f)=>items.push({d,f,i:items.length});
- if(t.hull=='plane')drawPlane(X,Y,k,night?NS:null);
+ if(t.hull=='plane'){let _w=DD;const X=(l,tq)=>{const [u,w]=UW(l,tq);_w=Math.max(w,1);return W/2+FF*u/_w},Y=h=>HY()+FF*(EYE-h)/_w;drawPlane(X,Y,k,night?NS:null)}
  else{
-  // 1. Kielwasser aller Rümpfe zuerst – es liegt auf dem Wasser
-  if(!night)for(const h of hulls){const o=h.t||0,ln=h.l1-h.l0,xs=X(h.l0,o),wb=Math.abs(h.b/2*cf)*k;
-   if(way&&(h.sup.length||isS)){const L2=k*ln*.7*sp,ex=xs-sf*L2,ey=base+2-cf*k*ln*.06,wd=Math.max(2,k*(h.b*.35+ln*.05)*(.3+.7*Math.abs(cf)));
-    const g=ctx.createLinearGradient(xs,base,ex,ey);g.addColorStop(0,'rgba(255,255,255,.3)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;
-    ctx.beginPath();ctx.moveTo(xs,base-1);ctx.quadraticCurveTo((xs+ex)/2,base+wd*.1-cf*k*ln*.05,ex,ey-wd*.35);ctx.lineTo(ex,ey+wd*.35);ctx.quadraticCurveTo((xs+ex)/2,base+wd*.5,xs,base+Math.max(2,k*.8));ctx.closePath();ctx.fill();
-    for(let i=1;i<12;i++){const f=i/12,px=xs+(ex-xs)*f+Math.sin(i*7.3)*wd*.15,py=base+1+(ey-base-1)*f+Math.cos(i*3.1)*wd*.2*f;ctx.fillStyle=`rgba(255,255,255,${.3*(1-f)})`;ctx.beginPath();ctx.ellipse(px,py,Math.max(1.5,k*ln*.02),Math.max(.8,k*.25),0,0,7);ctx.fill()}
-    ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1/VZ;for(const sgn of [-1,1]){ctx.beginPath();ctx.moveTo(xs,base+1);ctx.quadraticCurveTo((xs+ex)/2,base+sgn*wd*.6,ex,ey+sgn*wd*.9);ctx.stroke()}}}
-  // 2. Rümpfe, Aufbauten, Container, Schornsteine als Einzelteile mit Tiefe
-  for(const h of hulls){const o=h.t||0,ln=h.l1-h.l0,xs=X(h.l0,o),xb=X(h.l1,o),wb=Math.abs(h.b/2*cf)*k,dir=Math.sign(xb-xs)||1,fbB=h.fb*(h.sup.length||isS?1.3:1.12);
-   const hp=()=>{ctx.beginPath();if(Math.abs(xb-xs)>wb*1.2){const sx=xs-dir*wb,bx=xb+dir*wb*.6;ctx.moveTo(sx,base);ctx.lineTo(sx,Y(h.fb));ctx.quadraticCurveTo((sx+bx)/2,Y(h.fb*.93),bx+dir*k*ln*.035,Y(fbB));ctx.lineTo(bx-dir*k*ln*.05,base);ctx.closePath()}
-    else{const c=(xs+xb)/2,hw=Math.abs(xb-xs)/2+wb;ctx.moveTo(c-hw*.8,base);ctx.lineTo(c-hw,Y(h.fb*1.15));ctx.quadraticCurveTo(c,Y(h.fb*1.05),c+hw,Y(h.fb*1.15));ctx.lineTo(c+hw*.8,base);ctx.closePath()}};
-   const ex=[xs-wb-k*ln*.05,xb+wb+k*ln*.05,xs+wb+k*ln*.05,xb-wb-k*ln*.05],a=Math.min(...ex),z=Math.max(...ex);
-   const dBody=Math.min(dep(h.l0,o-h.b/2),dep(h.l0,o+h.b/2),dep(h.l1,o-h.b/2),dep(h.l1,o+h.b/2));
-   push(dBody,()=>{
-    ctx.fillStyle=night?NS:v.dark||t.hull=='sub'?'#2b3035':isS?'#f1f1ee':'#33393f';hp();ctx.fill();
-    if(!night&&t.hull!='sub'){ctx.save();hp();ctx.clip();if(isS){ctx.fillStyle=v.dark?'#20262b':'#1f4f8a';ctx.fillRect(a,Y(h.fb*.42),z-a,k*h.fb*.14)}else{ctx.fillStyle='#8b2b22';ctx.fillRect(a,Y(h.fb*.25),z-a,k*h.fb*.25+1);ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(a,Y(h.fb*1.4),z-a,k*h.fb*.12)}ctx.restore()}
-    if(!night){ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.ellipse((xs+xb)/2,base+1,Math.abs(xb-xs)/2+wb,Math.max(1.5/VZ,k*(t.hull=='big'?.5:.25)),0,0,7);ctx.fill();
-     if(way){const bxw=xb+Math.sign(xb-xs||1)*(wb*.6+k*ln*.03),bw=Math.max(2.5,k*ln*.04*sp+wb*.5),bh=Math.max(1.2,k*h.fb*.14*sp);
-      ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.ellipse(bxw,base,bw,bh,0,Math.PI,2*Math.PI);ctx.fill();
-      ctx.fillStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.ellipse(bxw,base+bh*.3,bw*1.5,bh*.4,0,0,7);ctx.fill()}}});
+  // 1. Kielwasser auf der Wasserfläche (perspektivisch)
+  if(!night&&way)for(const h of hulls){if(!(h.sup.length||isS))continue;const o=h.t||0,ln=h.l1-h.l0,L2=ln*.8*sp+20;
+   for(let i=0;i<10;i++){const s0=L2*i/10,s1=L2*(i+1)/10,w0=h.b*.45+s0*.12,w1=h.b*.45+s1*.12;if(Math.min(UW(h.l0-s1,o-w1)[1],UW(h.l0-s1,o+w1)[1])<DD*.4)break;poly([[h.l0-s0,o-w0,0],[h.l0-s1,o-w1,0],[h.l0-s1,o+w1,0],[h.l0-s0,o+w0,0]],`rgba(255,255,255,${(.3*(1-i/10)).toFixed(3)})`)}}
+  // 2. Rümpfe (3D-Umriss mit Sprung zum Bug), Aufbauten, Container, Schornsteine
+  for(const h of hulls){const o=h.t||0,b=h.b/2,ln=h.l1-h.l0,ls=h.l1-Math.min(ln*.3,h.b*1.3),rise=h.sup.length||isS?.3:.12;
+   const outline=ins=>{const a0=h.l0+ins*ln*.01,a1=h.l1-ins*ln*.035,l2=Math.min(ls,a1-.1),p=[[a0,o-b],[l2,o-b]];
+    for(let i=1;i<=4;i++){const f=i/4;p.push([l2+(a1-l2)*f,o-b*Math.sqrt(1-f*f)])}for(let i=3;i>=1;i--){const f=i/4;p.push([l2+(a1-l2)*f,o+b*Math.sqrt(1-f*f)])}p.push([l2,o+b],[a0,o+b]);return p};
+   const hd=l=>h.fb*(1+rise*Math.max(0,(l-ls)/(h.l1-ls))**2);
+   const dk=outline(0).map(p=>[p[0],p[1],hd(p[0])]),wl=outline(1).map(p=>[p[0],p[1],0]);
+   const dNear=Math.max(...dk.map(p=>dep(p[0],p[1])));
+   const hullCol=night?NS:v.dark||t.hull=='sub'?'#2b3035':isS?'#f1f1ee':'#33393f';
+   const bands=night||t.hull=='sub'||v.dark?[[0,1,hullCol]]:isS?[[0,.55,hullCol],[.55,.72,'#1f4f8a'],[.72,1,hullCol]]:[[0,.25,'#8b2b22'],[.25,1,hullCol]];
+   push(dNear+EPS,()=>{
+    // Schaum an der Wasserlinie, Bugwelle
+    if(!night){poly(outline(1).map(p=>[p[0]+(p[0]-(h.l0+h.l1)/2)*.04,o+(p[1]-o)*1.25,0]),'rgba(255,255,255,.45)');
+     if(way){const lb=h.l1-ln*.035,rl=ln*.05*sp+b*.6,rt=b*1.3*sp+.5,e=[];for(let i=0;i<=16;i++){const a=i/16*Math.PI*2;e.push([lb+Math.cos(a)*rl,o+Math.sin(a)*rt,0])}poly(e,'rgba(255,255,255,.6)')}}
+    const fc=[];for(let i=0;i<dk.length;i++){const j=(i+1)%dk.length,D0=dk[i],D1=dk[j],dl=D1[0]-D0[0],dt=D1[1]-D0[1],m0=(D0[0]+D1[0])/2,m1=(D0[1]+D1[1])/2;
+     if(Math.hypot(dl,dt)<1e-6||!faces(dt,-dl,m0,m1))continue;fc.push({i,j,d:dep(m0,m1),L:lum(dt/Math.hypot(dl,dt),-dl/Math.hypot(dl,dt),m0,m1)})}
+    fc.sort((a,b)=>a.d-b.d);
+    for(const f of fc)for(const [f0,f1,c] of bands){const A=lerp3(wl[f.i],dk[f.i],f0),B=lerp3(wl[f.j],dk[f.j],f0),C=lerp3(wl[f.j],dk[f.j],f1),Dq=lerp3(wl[f.i],dk[f.i],f1);poly([A,B,C,Dq],night?NS:shadeCol(c,f.L))}
+    if(EYE>Math.min(...dk.map(p=>p[2])))poly(dk,night?NS:isS?'#d9d4c4':'#4f565c')});
    // Container als Quader je Bucht (zwei Lagen)
    if(v.k=='power_big'&&ln>80){const cc=['#b5473a','#2f6c8f','#d09a2c','#5c7f4a','#8a8f96'];let ci=0;
-    for(let l=-30;l<46;l+=6.4){const c0=ci++,l0=l;push(dep(l0+3,o)+EPS,()=>{for(const f of boxFaces(l0,l0+6,h.b*.42,o)){const fa=Math.min(f.a,f.b),fz=Math.max(f.a,f.b);
-     for(let rr=0;rr<2;rr++){ctx.fillStyle=night?NS:f.front?cc[(c0*7+rr*3)%5]:shadeCol(cc[(c0*7+rr*3)%5],.82);ctx.fillRect(fa,Y(h.fb+(rr+1)*2.6),fz-fa+(night?.5:-.3),k*2.5)}}})}}
-   for(const s of h.sup){const sh=s[2]-h.fb;
-    push(dep((s[0]+s[1])/2,o)+EPS,()=>{for(const f of boxFaces(s[0],s[1],h.b*.4,o)){const a2=Math.min(f.a,f.b),z2=Math.max(f.a,f.b);ctx.fillStyle=night?NS:t.hull=='sub'?(f.front?'#3a4046':'#33393f'):(f.front?'#ecebe6':'#dcdbd5');ctx.fillRect(a2,Y(s[2]),z2-a2+.5,k*sh);
-     if(!night&&!isS&&sh>3&&t.hull!='sub'&&z2-a2>1.5){ctx.fillStyle='#1c252e';ctx.fillRect(a2,Y(s[2]),z2-a2,Math.max(1,k*.7));ctx.fillStyle='#2b3540';
-      const rows=sh>8?3:1,n=Math.max(1,Math.round(f.len/2.2)),cw=(f.b-f.a)/n;for(let rr=0;rr<rows;rr++)for(let w2=0;w2<n;w2++){const x0=f.a+cw*(w2+.28),ww=cw*.44;if(Math.abs(ww)<.6)continue;ctx.fillRect(Math.min(x0,x0+ww),Y(s[2]-1.6-rr*3),Math.abs(ww),Math.max(1.2,k*.9))}}}});
+    for(let l=-30;l<46;l+=6.4){const c0=ci++,l0=l;push(dep(l0+3,o),()=>{for(let rr=0;rr<2;rr++)box(l0,l0+6,o-b*.84,o+b*.84,h.fb+rr*2.6,h.fb+rr*2.6+2.5,cc[(c0*7+rr*3)%5])})}}
+   for(const s of h.sup){const sh=s[2]-h.fb,tw=b*.8;
+    push(dep((s[0]+s[1])/2,o),()=>box(s[0],s[1],o-tw,o+tw,h.fb,s[2],t.hull=='sub'?'#3a4046':'#ecebe6',!isS&&sh>3&&t.hull!='sub'?(a,c)=>windows([...a],[...c],s[2],sh):null));
     if(!isS&&sh>3&&t.hull!='sub'&&(t.hull=='big'||t.hull=='small')){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25;
-     push(dep(fl+fw2,o)+2*EPS,()=>{for(const f of boxFaces(fl,fl+fw2*2,fw2,o)){const fa=Math.min(f.a,f.b),fz=Math.max(f.a,f.b);ctx.fillStyle=night?NS:f.front?'#4a5056':'#3f454b';ctx.fillRect(fa,Y(s[2]+fh),fz-fa+.5,k*fh+1);if(!night){ctx.fillStyle=f.front?'#b5473a':'#9e3d32';ctx.fillRect(fa,Y(s[2]+fh),fz-fa+.5,k*fh*.3)}}})}}
+     push(dep(fl+fw2,o)+EPS,()=>{box(fl,fl+fw2*2,o-fw2,o+fw2,s[2],s[2]+fh*.7,'#4a5056');box(fl,fl+fw2*2,o-fw2,o+fw2,s[2]+fh*.7,s[2]+fh,'#b5473a')})}}
   }
-  // 3. Leinen und Fanggerät auf dem Wasser – mit ihrer Tiefe, damit sie hinter dem Rumpf verschwinden können
-  const line=(pts)=>{ctx.strokeStyle=night?NS:'#222';ctx.lineWidth=1.5/VZ;ctx.beginPath();ctx.moveTo(...pts[0]);if(pts.length==3)ctx.quadraticCurveTo(...pts[1],...pts[2]);else ctx.lineTo(...pts[1]);ctx.stroke()};
-  if(!night&&(t.hull=='tow'||t.hull=='towlong')){const e2=t.hull=='tow'?-48:-220;push(dep((e2-12)/2,0),()=>line([[X(-12,0),Y(2.5)],[X((e2-12)/2,0),Y(-.5)],[X(e2,0),Y(3)]]))}
-  if(!night&&['trawl','trawl_big'].includes(v.k)){const l0=v.k=='trawl'?-14:-55;push(dep(l0-20,0),()=>line([[X(l0,0),Y(2)],[X(l0-40,0),Y(-1)]]))}
-  if(!night&&['fish_gear','fish','fish_still'].includes(v.k)){const L2=v.k=='fish_gear'?45:18;push(dep(2,(3+L2)/2),()=>{line([[X(2,3),Y(1)],[X(2,L2),Y(-.3)]]);for(let i=1;i<=4;i++){ctx.fillStyle='#f2c200';ctx.beginPath();ctx.arc(X(2,3+(L2-3)*i/4),Y(-.1),Math.max(2/VZ,k*.3),0,7);ctx.fill()}})}
+  // 3. Leinen und Fanggerät auf dem Wasser – mit ihrer Tiefe
+  const line=pts=>{ctx.strokeStyle=night?NS:'#222';ctx.lineWidth=1.5/VZ;ctx.beginPath();const q=pts.map(p=>P(...p));ctx.moveTo(...q[0]);if(q.length==3)ctx.quadraticCurveTo(...q[1],...q[2]);else ctx.lineTo(...q[1]);ctx.stroke()};
+  if(!night&&(t.hull=='tow'||t.hull=='towlong')){const e2=t.hull=='tow'?-48:-220;push(dep((e2-12)/2,0),()=>line([[-12,0,2.5],[(e2-12)/2,0,-.5],[e2,0,3]]))}
+  if(!night&&['trawl','trawl_big'].includes(v.k)){const l0=v.k=='trawl'?-14:-55;push(dep(l0-20,0),()=>line([[l0,0,2],[l0-40,0,-1]]))}
+  if(!night&&['fish_gear','fish','fish_still'].includes(v.k)){const L2=v.k=='fish_gear'?45:18;push(dep(2,(3+L2)/2),()=>{line([[2,3,1],[2,L2,-.3]]);for(let i=1;i<=4;i++){const tq=3+(L2-3)*i/4,p=P(2,tq,.1);ctx.fillStyle='#f2c200';ctx.beginPath();ctx.arc(p[0],p[1],Math.max(2/VZ,KS(2,tq)*.3),0,7);ctx.fill()}})}
   // 4. Masten: Fuß auf dem Dach, wenn der Mast in einem Aufbau steht
-  for(const l in ms){const h0=hulls.find(h=>l>=h.l0&&l<=h.l1);let yt=Y(ms[l]);const xm=X(+l,0);for(const p of lp)if(Math.abs(p.px-xm)<r*1.3)yt=Math.min(yt,p.py-r);
+  for(const l in ms){const h0=hulls.find(h=>l>=h.l0&&l<=h.l1),to=h0?h0.t||0:0;const pt=P(+l,to,ms[l]);let yt=pt[1];const xm=pt[0];for(const p of lp)if(Math.abs(p.px-xm)<r*1.3)yt=Math.min(yt,p.py-r);
    let foot=h0?h0.fb:2;if(h0)for(const s of h0.sup)if(+l>=s[0]&&+l<=s[1])foot=Math.max(foot,s[2]);
-   push(dep(+l,h0?h0.t||0:0)+2*EPS,()=>{ctx.strokeStyle=night?NS:'#2a2f35';ctx.lineWidth=mastW;ctx.beginPath();ctx.moveTo(xm,Y(foot));ctx.lineTo(xm,yt);ctx.stroke()})}
+   push(dep(+l,to)+2*EPS,()=>{ctx.strokeStyle=night?NS:'#2a2f35';ctx.lineWidth=mastW(+l,to);ctx.beginPath();ctx.moveTo(...P(+l,to,foot));ctx.lineTo(xm,yt);ctx.stroke()})}
  }
- // 5. Signalkörper am Tage in echter Größe (Durchmesser 0,6 m, KVR Anlage I Nr. 6); zum Erkennen gibt es das Fernglas
- let ds2=[];const z=Math.max(1.2,k*.3);
+ // 5. Signalkörper am Tage in echter Größe (KVR Anlage I Nr. 6: Ball 0,6 m, Kegel 0,6 × 0,6 m, Zylinder 0,6 × 1,2 m, Rhombus 0,6 × 1,2 m); zum Erkennen gibt es das Fernglas
+ let ds2=[];
  if(!night){
-  // Signalkörper übereinander: deutlicher Abstand (KVR: mind. 1,5 m), sonst verschmelzen Ball und Zylinder
-  const EXT={ball:1,cyl:1.4,dia:1.3,coneU:1,coneD:1,hour:1.2};ds2=day.map(s=>({s,x:X(s.l,s.t||0),y:Y(s.h)})).sort((a,b)=>b.y-a.y);
-  for(let i=1;i<ds2.length;i++){const a=ds2[i];for(let j=0;j<i;j++){const b=ds2[j];if(Math.abs(a.x-b.x)<z*1.5){const need=((EXT[a.s.s]||1)+(EXT[b.s.s]||1)+.45)*z;if(b.y-a.y<need)a.y=b.y-need}}}
-  const drawSig=d=>{const s=d.s;ctx.strokeStyle='#2a2f35';if(Math.abs(s.t||0)>1){ctx.lineWidth=2/VZ;ctx.beginPath();ctx.moveTo(X(s.l,0),d.y-(Y(s.h)-Y(s.h+1.6)));ctx.lineTo(d.x,d.y-(Y(s.h)-Y(s.h+1.6)));ctx.stroke()}
-   else{const top=Math.min(...ds2.filter(e=>Math.abs(e.x-d.x)<z*1.5).map(e=>e.y));const mt=ms[s.l]!=null?Y(ms[s.l]):d.y;if(top<mt-1){ctx.lineWidth=mastW;ctx.beginPath();ctx.moveTo(d.x,mt);ctx.lineTo(d.x,top-z);ctx.stroke()}}
-   shape(s.s,d.x,d.y,z*(/^flag/.test(s.s)?1.7:1))};
+  const EXT={ball:1,cyl:2,dia:2,coneU:1,coneD:1,hour:2};ds2=day.map(s=>{const p=P(s.l,s.t||0,s.h);return {s,x:p[0],y:p[1],y0:p[1],z:Math.max(1.2,KS(s.l,s.t||0)*.3)}}).sort((a,b)=>b.y-a.y);
+  for(let i=1;i<ds2.length;i++){const a=ds2[i];for(let j=0;j<i;j++){const b=ds2[j];if(Math.abs(a.x-b.x)<a.z*1.5){const need=((EXT[a.s.s]||1)*a.z+(EXT[b.s.s]||1)*b.z+.45*a.z);if(b.y-a.y<need)a.y=b.y-need}}}
+  const drawSig=d=>{const s=d.s,dy=d.y-d.y0;ctx.strokeStyle='#2a2f35';
+   if(Math.abs(s.t||0)>1){const p0=P(s.l,0,s.h+1.6),p1=P(s.l,s.t,s.h+1.6);ctx.lineWidth=2/VZ;ctx.beginPath();ctx.moveTo(p0[0],p0[1]+dy);ctx.lineTo(p1[0],p1[1]+dy);ctx.stroke()}
+   else{const top=Math.min(...ds2.filter(e=>Math.abs(e.x-d.x)<d.z*1.5).map(e=>e.y));const mt=ms[s.l]!=null?P(s.l,0,ms[s.l])[1]:d.y;if(top<mt-1){ctx.lineWidth=mastW(s.l,0);ctx.beginPath();ctx.moveTo(d.x,mt);ctx.lineTo(d.x,top-d.z);ctx.stroke()}}
+   shape(s.s,d.x,d.y,d.z*(/^flag/.test(s.s)?1.7:1))};
   if(t.hull!='sail')for(const d of ds2)push(dep(d.s.l,d.s.t||0)+3*EPS,()=>drawSig(d));
   else Q._drawSig=drawSig;
  }
  items.sort((a,b)=>a.d-b.d||a.i-b.i);for(const it of items)it.f();
  // 6. Rigg der Segler (Krängung), Fock und Großsegel nach Tiefe
- if(heel){const sd=v.boom??1,dx=X(-4.6,sd*2.4)-X(-4.6,0),ang=Math.sign(dx||1)*(v.dark?4:6)*Math.abs(cf)*R,px=X(0,0),py=Y(1);ctx.save();ctx.translate(px,py);ctx.rotate(ang);ctx.translate(-px,-py)}
- if(t.hull=='sail'){const sd=v.boom??1,P=(l,tq,h)=>[X(l,tq),Y(h)];
+ if(heel){const sd=v.boom??1,dx=P(-4.6,sd*2.4,2)[0]-P(-4.6,0,2)[0],ang=Math.sign(dx||1)*(v.dark?4:6)*Math.abs(cf)*R,[px,py]=P(0,0,1);ctx.save();ctx.translate(px,py);ctx.rotate(ang);ctx.translate(-px,-py)}
+ if(t.hull=='sail'){const sd=v.boom??1;
   const sails=[[P(.5,0,15.6),P(.5,0,2.2),P(-4.6,sd*2.4,2.3)],[P(.5,0,13.5),P(5.4,0,1.4),P(1.4,sd*1.3,1.7)]],mastLine=()=>{ctx.strokeStyle=night?NS:'#444';ctx.lineWidth=2/VZ;ctx.beginPath();ctx.moveTo(...P(.5,0,1.2));ctx.lineTo(...P(.5,0,16));ctx.stroke()};
   const drawSail=([A,B,Cc],si)=>{ctx.fillStyle=night?NS:v.dark?'#3a4148':'#fbfaf5';ctx.strokeStyle=night?NS:v.dark?'#2b3035':'#9aa';ctx.lineWidth=1/VZ;
    const m=[(A[0]+Cc[0])/2,(A[1]+Cc[1])/2],cp=[m[0]+(m[0]-B[0])*.22,m[1]+(m[1]-B[1])*.08],fm=[(B[0]+Cc[0])/2,(B[1]+Cc[1])/2+Math.abs(Cc[0]-B[0])*.05];
@@ -1519,8 +1542,8 @@ function drawVessel(night,tt){
   if(!night&&Q._drawSig){for(const d of ds2)Q._drawSig(d);Q._drawSig=null}
  }
  // Fernglas auf die oberste Signalgruppe richten (beim langen Schleppverband: der Schlepper)
- if(!night){if(ds2.length){const top=ds2.reduce((a,d)=>d.s.h>a.s.h?d:a),grp=ds2.filter(d=>Math.abs(d.s.l-top.s.l)<2),ys=grp.map(d=>d.y);Q._sig={x:grp.reduce((a,d)=>a+d.x,0)/grp.length,y:(Math.min(...ys)+Math.max(...ys))/2,z}}if(heel)ctx.restore();return}
- HZL();for(const p of lp){if(p.x.k=='deck'){glow(p.px,p.py,'#e8dcb0',r*.4);continue}glow(p.px,p.py,COL[p.x.c],r);refl(p.px,base+4,COL[p.x.c],H*.3,.5)}
+ if(!night){if(ds2.length){const top=ds2.reduce((a,d)=>d.s.h>a.s.h?d:a),grp=ds2.filter(d=>Math.abs(d.s.l-top.s.l)<2),ys=grp.map(d=>d.y);Q._sig={x:grp.reduce((a,d)=>a+d.x,0)/grp.length,y:(Math.min(...ys)+Math.max(...ys))/2,z:top.z,gh:Math.max(...ys)-Math.min(...ys)+top.z*4}}if(heel)ctx.restore();return}
+ HZL();for(const p of lp){if(p.x.k=='deck'){glow(p.px,p.py,'#e8dcb0',r*.4);continue}glow(p.px,p.py,COL[p.x.c],r);refl(p.px,p.wy+4,COL[p.x.c],H*.3,.5)}
 }
 const shadeCol=(c,f)=>{const n=parseInt(c.slice(1),16);return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*f).toString(16).padStart(2,'0')).join('')};
 const BC={R:'#d42a20',G:'#138a3e',B:'#151515',Y:'#f2c200',W:'#f4f4f0',U:'#1f4fbf'};
@@ -1633,7 +1656,8 @@ function frame(now){
   if(Q.kind=='ves'&&Q.v&&Q.v.near)drawNearShip(Q.night,tt);
   else if(Q.kind=='ves'){const vb=vesBino(),nk=Q.cat=='nok',nokT=()=>{ctx.translate(W*.41,HY());ctx.scale(.5,.5);ctx.translate(-W/2,-HY())};VZ=1;
    if(vb){ // Fernglas: ganze Szene (Himmel, Kimm, Kanal) um die Signalkörper vergrößern, nicht nur das Fahrzeug
-    const sx=nk?W*.41+.5*(Q._sig.x-W/2):Q._sig.x,sy=nk?HY()+.5*(Q._sig.y-HY()):Q._sig.y,sz=Q._sig.z*(nk?.5:1),Z=Math.max(2,Math.min(7,14/sz));VZ=Z*(nk?.5:1);
+    let sx=nk?W*.41+.5*(Q._sig.x-W/2):Q._sig.x,sy=nk?HY()+.5*(Q._sig.y-HY()):Q._sig.y,sz=Q._sig.z*(nk?.5:1),f=nk?.5:1,vb=Q._vb,bw=vb?(vb.x1-vb.x0)*f:1e9,bh=vb?(vb.y1-vb.y0)*f:1e9,Z0=Math.max(2,Math.min(15/sz,H*.7/(Q._sig.gh*f||1))),Zf=Math.min(W*.8/bw,H*.8/bh); // Ball mindestens 30 px; passt das ganze Fahrzeug mit Ball ab 24 px ins Bild, wird es ganz gezeigt
+    let Z=Z0;if(Zf>=Z0*.8){Z=Math.min(Zf,Z0*1.6);sx=(nk?W*.41+.5*((vb.x0+vb.x1)/2-W/2):(vb.x0+vb.x1)/2);sy=(nk?HY()+.5*((vb.y0+vb.y1)/2-HY()):(vb.y0+vb.y1)/2)}VZ=Z*(nk?.5:1);
     ctx.save();ctx.translate(W/2,H*.5);ctx.scale(Z,Z);ctx.translate(-sx,-sy);scene(Q.night,Q.fog);if(nk&&Q.nokv&&!Q.fog)drawVP(Q.night,tt,Q.nokv);if(nk){ctx.save();nokT()}drawVessel(Q.night,tt);if(nk)ctx.restore();ctx.restore()}
    else{if(nk){ctx.save();nokT()}drawVessel(Q.night,tt);if(nk)ctx.restore()}}
   else if(Q.kind=='mark'){if(bino)drawMark(Q.night,tt);else{const d=Q.rev?105/Q.rev.sc:700,F=(W/2)/Math.tan(25*R);drawMark(Q.night,tt,W/2,HY()+F*2/d,Math.max(4,F*5.5/d))}}
