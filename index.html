@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.12
+KVR-Trainer 1.9.13
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.12</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.13</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.12 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.13 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -271,10 +271,10 @@ const T={
 };
 const dayOf=(t,v)=>typeof t.day=='function'?t.day(v):(t.day||[]);
 const ASP={vorn:{lb:'von vorn',r:[-1.5,1.5]},stb:{lb:'Steuerbordseite',r:[35,100]},bb:{lb:'Backbordseite',r:[-100,-35]},ach:{lb:'von achtern',r:[150,210]}};
-const visible=(L,phi,tt)=>L.filter(x=>{const a=Math.abs(phi);
+const visible=(L,phi,tt)=>{phi=((phi+180)%360+360)%360-180;return L.filter(x=>{const a=Math.abs(phi);
  if(x.k=='mast')return a<=112.5; if(x.k=='G')return phi>=-3&&phi<=112.5; if(x.k=='R')return phi<=3&&phi>=-112.5;
  if(x.k=='stern')return a>=112.5; if(x.k=='flash'){const p=x.p||.5;return tt==null||(tt%p)<p/2}
- if(x.k.startsWith('iso')&&x.k!='iso'){const sd=x.k[3]=='S'?phi>=-3:phi<=3,fw2=x.k[4]=='F'?a<=112.5:a>=67.5;return sd&&fw2&&(tt==null||(tt%2)<1)} if(x.k=='iso')return tt==null||(tt%2)<1; return true});
+ if(x.k.startsWith('iso')&&x.k!='iso'){const sd=x.k[3]=='S'?(phi>=-3||a>=177):(phi<=3||a>=177),fw2=x.k[4]=='F'?a<=112.5:a>=67.5;return sd&&fw2&&(tt==null||(tt%2)<1)} if(x.k=='iso')return tt==null||(tt%2)<1; return true})};
 const sig=(L,phi)=>{const v=visible(L,phi).slice().sort((a,b)=>b.h-a.h);return v.map(x=>x.c+(x.k=='flash'?'~':x.k.startsWith('iso')?'=':'')+(x.k=='round'&&Math.abs((x.t||0)*Math.cos(phi*R))>1.5?'s':'')).join('')+':'+v.length};
 
 /* ================= Seezeichen ================= */
@@ -1384,15 +1384,15 @@ function shape(s,x,y,z,c='#111'){if(s=='none')return;
  else if(s=='coneD'){ctx.moveTo(x-z,y-z);ctx.lineTo(x+z,y-z);ctx.lineTo(x,y+z)}
  else if(s=='coneU'){ctx.moveTo(x-z,y+z);ctx.lineTo(x+z,y+z);ctx.lineTo(x,y-z)}
  else if(s=='flagB'){ctx.fillStyle='#d62a1e';ctx.moveTo(x,y-z);ctx.lineTo(x+z*2.6,y-z);ctx.lineTo(x+z*1.8,y);ctx.lineTo(x+z*2.6,y+z);ctx.lineTo(x,y+z)}
- else if(s=='flagN'){ctx.closePath();const w=z*2.4,h=z*1.8;for(let i=0;i<4;i++)for(let j=0;j<4;j++){ctx.fillStyle=(i+j)%2?'#fff':'#1f3fa8';ctx.fillRect(x+i*w/4,y-z+j*h/4,w/4+.5,h/4+.5)}ctx.strokeStyle='#999';ctx.lineWidth=1;ctx.strokeRect(x,y-z,w,h);ctx.beginPath()}
- else if(s=='flagH'){ctx.closePath();ctx.fillStyle='#fff';ctx.fillRect(x,y-z,z*1.2,z*1.8);ctx.fillStyle='#d62a1e';ctx.fillRect(x+z*1.2,y-z,z*1.2,z*1.8);ctx.strokeStyle='#999';ctx.lineWidth=1;ctx.strokeRect(x,y-z,z*2.4,z*1.8);ctx.beginPath()}
+ else if(s=='flagN'){ctx.closePath();const w=z*2.4,h=z*1.8;for(let i=0;i<4;i++)for(let j=0;j<4;j++){ctx.fillStyle=(i+j)%2?'#fff':'#1f3fa8';ctx.fillRect(x+i*w/4,y-z+j*h/4,w/4+.5,h/4+.5)}ctx.strokeStyle='#999';ctx.lineWidth=1/VZ;ctx.strokeRect(x,y-z,w,h);ctx.beginPath()}
+ else if(s=='flagH'){ctx.closePath();ctx.fillStyle='#fff';ctx.fillRect(x,y-z,z*1.2,z*1.8);ctx.fillStyle='#d62a1e';ctx.fillRect(x+z*1.2,y-z,z*1.2,z*1.8);ctx.strokeStyle='#999';ctx.lineWidth=1/VZ;ctx.strokeRect(x,y-z,z*2.4,z*1.8);ctx.beginPath()}
  else if(s.startsWith('pen')){ctx.closePath();const L=z*2.6,h=z*1.4,pth=()=>{ctx.beginPath();ctx.moveTo(x,y-h/2);ctx.lineTo(x+L,y-h*.15);ctx.lineTo(x+L,y+h*.15);ctx.lineTo(x,y+h/2);ctx.closePath()};ctx.save();pth();ctx.clip();
   if(s=='pen2'){ctx.fillStyle='#1f3fa8';ctx.fillRect(x,y-h,L,2*h);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+L*.33,y,h*.26,0,7);ctx.fill()}
   else if(s=='pen3'){for(const [c,a] of [['#d62a1e',0],['#fff',1],['#1f3fa8',2]]){ctx.fillStyle=c;ctx.fillRect(x+a*L/3,y-h,L/3+.5,2*h)}}
   else{ctx.fillStyle='#d62a1e';ctx.fillRect(x,y-h,L,2*h);ctx.fillStyle='#fff';ctx.fillRect(x+L*.28,y-h,L*.12,2*h);ctx.fillRect(x,y-h*.08,L,h*.16)}
-  ctx.restore();ctx.strokeStyle='#999';ctx.lineWidth=1;pth();ctx.stroke();ctx.beginPath()}
+  ctx.restore();ctx.strokeStyle='#999';ctx.lineWidth=1/VZ;pth();ctx.stroke();ctx.beginPath()}
  else if(s=='flagG'){ctx.fillStyle='#1d8a3a';ctx.rect(x,y-z,z*2.4,z*1.8)}
- else if(s=='flagA'){ctx.closePath();ctx.fillStyle='#fff';ctx.fillRect(x,y-z*1.4,z*1.3,z*2.8);ctx.strokeStyle='#999';ctx.strokeRect(x,y-z*1.4,z*1.3,z*2.8);ctx.fillStyle='#1f3fa8';ctx.beginPath();ctx.moveTo(x+z*1.3,y-z*1.4);ctx.lineTo(x+z*2.8,y-z*1.4);ctx.lineTo(x+z*2,y);ctx.lineTo(x+z*2.8,y+z*1.4);ctx.lineTo(x+z*1.3,y+z*1.4)}
+ else if(s=='flagA'){ctx.closePath();ctx.fillStyle='#fff';ctx.fillRect(x,y-z*1.4,z*1.3,z*2.8);ctx.strokeStyle='#999';ctx.lineWidth=1/VZ;ctx.strokeRect(x,y-z*1.4,z*1.3,z*2.8);ctx.fillStyle='#1f3fa8';ctx.beginPath();ctx.moveTo(x+z*1.3,y-z*1.4);ctx.lineTo(x+z*2.8,y-z*1.4);ctx.lineTo(x+z*2,y);ctx.lineTo(x+z*2.8,y+z*1.4);ctx.lineTo(x+z*1.3,y+z*1.4)}
  ctx.closePath();ctx.fill();
 }
 function drawPlane(X,Y,k,ns){const c1=ns||'#e8e8e4',c2=ns||'#c23b2e',c3=ns||'#3a4046',ln=(a,b,w,c)=>{ctx.strokeStyle=c;ctx.lineWidth=Math.max(1,w);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()},P=(l,t,h)=>[X(l,t),Y(h)];
@@ -1434,68 +1434,95 @@ function drawVessel(night,tt){
  const X=(l,tt2)=>cx+k*(-tt2*Math.cos(phi)+l*Math.sin(phi)),Y=h=>base-k*h;
  const NS=NSF();
  const heel=!night&&t.hull=='sail'&&v.boom!==0;
- {
-  const isS=t.hull=='sail'||t.hull=='tiny';
-  if(t.hull=='plane')drawPlane(X,Y,k,night?NS:null);
-  else for(const h of hulls){const o=h.t||0,ln=h.l1-h.l0,xs=X(h.l0,o),xb=X(h.l1,o),wb=Math.abs(h.b/2*Math.cos(phi))*k,dir=Math.sign(xb-xs)||1,fbB=h.fb*(h.sup.length||isS?1.3:1.12);
-   const hp=()=>{ctx.beginPath();if(Math.abs(xb-xs)>wb*1.2){const sx=xs-dir*wb,bx=xb+dir*wb*.6;ctx.moveTo(sx,base);ctx.lineTo(sx,Y(h.fb));ctx.quadraticCurveTo((sx+bx)/2,Y(h.fb*.93),bx+dir*k*ln*.035,Y(fbB));ctx.lineTo(bx-dir*k*ln*.05,base);ctx.closePath()}
-    else{const c=(xs+xb)/2,hw=Math.max(wb,Math.abs(xb-xs)/2+wb*.3);ctx.moveTo(c-hw*.72,base);ctx.lineTo(c-hw,Y(h.fb*1.15));ctx.quadraticCurveTo(c,Y(h.fb*1.05),c+hw,Y(h.fb*1.15));ctx.lineTo(c+hw*.72,base);ctx.closePath()}};
-   const ex=[xs-wb-k*ln*.05,xb+wb+k*ln*.05,xs+wb+k*ln*.05,xb-wb-k*ln*.05],a=Math.min(...ex),z=Math.max(...ex);
-   if(!night){const way=!['anchor','anchor_small','aground','fish_still','nuc_still','dredge','divers'].includes(v.k),sp=isS?.6:1,sf=Math.sin(phi),cf=Math.cos(phi);
-    if(way&&(h.sup.length||isS)){const L2=k*ln*.7*sp,ex=xs-sf*L2,ey=base+2-cf*k*ln*.06,wd=Math.max(2,k*(h.b*.35+ln*.05)*(.3+.7*Math.abs(cf)));
-     const g=ctx.createLinearGradient(xs,base,ex,ey);g.addColorStop(0,'rgba(255,255,255,.3)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;
-     ctx.beginPath();ctx.moveTo(xs-wb*cf*.0,base-1);ctx.quadraticCurveTo((xs+ex)/2,base+wd*.1-cf*k*ln*.05,ex,ey-wd*.35);ctx.lineTo(ex,ey+wd*.35);ctx.quadraticCurveTo((xs+ex)/2,base+wd*.5,xs,base+Math.max(2,k*.8));ctx.closePath();ctx.fill();
-     for(let i=1;i<12;i++){const f=i/12,px=xs+(ex-xs)*f+Math.sin(i*7.3)*wd*.15,py=base+1+(ey-base-1)*f+Math.cos(i*3.1)*wd*.2*f;ctx.fillStyle=`rgba(255,255,255,${.3*(1-f)})`;ctx.beginPath();ctx.ellipse(px,py,Math.max(1.5,k*ln*.02),Math.max(.8,k*.25),0,0,7);ctx.fill()}
-     ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1/VZ;for(const sgn of [-1,1]){ctx.beginPath();ctx.moveTo(xs,base+1);ctx.quadraticCurveTo((xs+ex)/2,base+sgn*wd*.6,ex,ey+sgn*wd*.9);ctx.stroke()}}
-   }
-   ctx.fillStyle=night?NS:v.dark||t.hull=='sub'?'#2b3035':isS?'#f1f1ee':'#33393f';hp();ctx.fill();
-   if(!night&&t.hull!='sub'){ctx.save();hp();ctx.clip();if(isS){ctx.fillStyle=v.dark?'#20262b':'#1f4f8a';ctx.fillRect(a,Y(h.fb*.42),z-a,k*h.fb*.14)}else{ctx.fillStyle='#8b2b22';ctx.fillRect(a,Y(h.fb*.25),z-a,k*h.fb*.25+1);ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(a,Y(h.fb*1.4),z-a,k*h.fb*.12)}ctx.restore()}
-   if(v.k=='power_big'&&h.l1-h.l0>80){const cc=['#b5473a','#2f6c8f','#d09a2c','#5c7f4a','#8a8f96'];let ci=0;for(let l=-30;l<46;l+=6.4){const q=[X(l,h.b*.42+o),X(l,-h.b*.42+o),X(l+6,h.b*.42+o),X(l+6,-h.b*.42+o)],a3=Math.min(...q),z3=Math.max(...q);for(let r=0;r<2;r++){ctx.fillStyle=night?NS:cc[(ci*7+r*3)%5];ctx.fillRect(a3,Y(h.fb+(r+1)*2.6),z3-a3-(night?0:.6),k*2.5)}ci++}}
-   // Aufbauten als Quader: nur die dem Betrachter zugewandten Flächen, Fenster in der Verkürzung der jeweiligen Fläche
-   const boxFaces=(l0,l1,w,tc)=>{const cf=Math.cos(phi),sf=Math.sin(phi),F=[];
-    if(cf>.02)F.push({a:X(l1,tc+w),b:X(l1,tc-w),len:2*w,front:1,lit:cf});if(cf<-.02)F.push({a:X(l0,tc-w),b:X(l0,tc+w),len:2*w,front:1,lit:-cf});
-    if(sf>.02)F.push({a:X(l0,tc+w),b:X(l1,tc+w),len:l1-l0,front:0,lit:sf});if(sf<-.02)F.push({a:X(l1,tc-w),b:X(l0,tc-w),len:l1-l0,front:0,lit:-sf});return F};
-   for(const s of h.sup){const sh=s[2]-h.fb,F=boxFaces(s[0],s[1],h.b*.4,o);
-    for(const f of F){const a2=Math.min(f.a,f.b),z2=Math.max(f.a,f.b);ctx.fillStyle=night?NS:t.hull=='sub'?(f.front?'#3a4046':'#33393f'):(f.front?'#ecebe6':'#dcdbd5');ctx.fillRect(a2,Y(s[2]),z2-a2+.5,k*sh);
-     if(!night&&!isS&&sh>3&&t.hull!='sub'&&z2-a2>1.5){ctx.fillStyle='#1c252e';ctx.fillRect(a2,Y(s[2]),z2-a2,Math.max(1,k*.7));ctx.fillStyle='#2b3540';
-      const rows=sh>8?3:1,n=Math.max(1,Math.round(f.len/2.2)),cw=(f.b-f.a)/n;for(let r=0;r<rows;r++)for(let w2=0;w2<n;w2++){const x0=f.a+cw*(w2+.28),ww=cw*.44;if(Math.abs(ww)<.6)continue;ctx.fillRect(Math.min(x0,x0+ww),Y(s[2]-1.6-r*3),Math.abs(ww),Math.max(1.2,k*.9))}}}
-    if(!night&&!isS&&sh>3&&t.hull!='sub'&&(t.hull=='big'||t.hull=='small')){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25;
-     for(const f of boxFaces(fl,fl+fw2*2,fw2,o)){const fa=Math.min(f.a,f.b),fz=Math.max(f.a,f.b);ctx.fillStyle=f.front?'#4a5056':'#3f454b';ctx.fillRect(fa,Y(s[2]+fh),fz-fa+.5,k*fh+1);ctx.fillStyle=f.front?'#b5473a':'#9e3d32';ctx.fillRect(fa,Y(s[2]+fh),fz-fa+.5,k*fh*.3)}}
-    if(night&&(t.hull=='big'||t.hull=='small')){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25,fq=[X(fl,fw2+o),X(fl,-fw2+o),X(fl+fw2*2,fw2+o),X(fl+fw2*2,-fw2+o)],fa=Math.min(...fq),fz=Math.max(...fq);ctx.fillStyle=NS;ctx.fillRect(fa,Y(s[2]+fh),fz-fa,k*fh)}}
-   if(!night){const way=!['anchor','anchor_small','aground','fish_still','nuc_still','dredge','divers'].includes(v.k),sp=isS?.6:1,sf=Math.sin(phi),cf=Math.cos(phi);
-    ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.ellipse((xs+xb)/2,base+1,Math.abs(xb-xs)/2+wb,Math.max(1.5/VZ,k*(t.hull=='big'?.5:.25)),0,0,7);ctx.fill();
-    if(way){const bxw=xb+Math.sign(xb-xs||1)*(wb*.6+k*ln*.03),bw=Math.max(2.5,k*ln*.04*sp+wb*.5),bh=Math.max(1.2,k*h.fb*.14*sp);
-     ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.ellipse(bxw,base,bw,bh,0,Math.PI,2*Math.PI);ctx.fill();
-     ctx.fillStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.ellipse(bxw,base+bh*.3,bw*1.5,bh*.4,0,0,7);ctx.fill()}}}
-  ctx.strokeStyle=night?NS:'#222';ctx.lineWidth=1.5/VZ;
-  if(!night&&(t.hull=='tow'||t.hull=='towlong')){const e2=t.hull=='tow'?-48:-220;ctx.beginPath();ctx.moveTo(X(-12,0),Y(2.5));ctx.quadraticCurveTo(X((e2-12)/2,0),Y(-.5),X(e2,0),Y(3));ctx.stroke()}
-  if(!night&&['trawl','trawl_big'].includes(v.k)){const l0=v.k=='trawl'?-14:-55;ctx.beginPath();ctx.moveTo(X(l0,0),Y(2));ctx.lineTo(X(l0-40,0),Y(-1));ctx.stroke()}
-  if(!night&&['fish_gear','fish','fish_still'].includes(v.k)){const L2=v.k=='fish_gear'?45:18;ctx.beginPath();ctx.moveTo(X(2,3),Y(1));ctx.lineTo(X(2,L2),Y(-.3));ctx.stroke();for(let i=1;i<=4;i++){ctx.fillStyle='#f2c200';ctx.beginPath();ctx.arc(X(2,3+(L2-3)*i/4),Y(-.1),Math.max(2,k*.6),0,7);ctx.fill()}}
-  if(heel){const sd=v.boom??1,dx=X(-4.6,sd*2.4)-X(-4.6,0),ang=Math.sign(dx||1)*(v.dark?4:6)*Math.abs(Math.cos(phi))*R,px=X(0,0),py=Y(1);ctx.save();ctx.translate(px,py);ctx.rotate(ang);ctx.translate(-px,-py)}
-  if(t.hull=='sail'){const sd=v.boom??1,P=(l,tq,h)=>[X(l,tq),Y(h)];
-   ctx.strokeStyle=night?NS:'#444';ctx.lineWidth=2/VZ;ctx.beginPath();ctx.moveTo(...P(.5,0,1.2));ctx.lineTo(...P(.5,0,16));ctx.stroke();
-   {ctx.fillStyle=night?NS:v.dark?'#3a4148':'#fbfaf5';ctx.strokeStyle=night?NS:v.dark?'#2b3035':'#9aa';ctx.lineWidth=1/VZ;
-    [[P(.5,0,15.6),P(.5,0,2.2),P(-4.6,sd*2.4,2.3)],[P(.5,0,13.5),P(5.4,0,1.4),P(1.4,sd*1.3,1.7)]].forEach(([A,B,Cc],si)=>{const m=[(A[0]+Cc[0])/2,(A[1]+Cc[1])/2],cp=[m[0]+(m[0]-B[0])*.22,m[1]+(m[1]-B[1])*.08],fm=[(B[0]+Cc[0])/2,(B[1]+Cc[1])/2+Math.abs(Cc[0]-B[0])*.05];
-     ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.quadraticCurveTo(...fm,...Cc);ctx.quadraticCurveTo(...cp,...A);ctx.closePath();ctx.fill();ctx.stroke();
-     if(!night&&!v.dark&&si==0){ctx.strokeStyle='rgba(0,0,0,.14)';for(let i=1;i<4;i++){const f=i/4,p1=[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f],u=1-f,p2=[u*u*A[0]+2*u*f*cp[0]+f*f*Cc[0],u*u*A[1]+2*u*f*cp[1]+f*f*Cc[1]];ctx.beginPath();ctx.moveTo(...p1);ctx.lineTo(...p2);ctx.stroke()}ctx.strokeStyle='#666';ctx.lineWidth=1.5/VZ;ctx.beginPath();ctx.moveTo(...B);ctx.lineTo(...Cc);ctx.stroke();ctx.lineWidth=1/VZ;ctx.strokeStyle=v.dark?'#2b3035':'#9aa'}})}
-  }
- }
+ // Tiefe: je größer, desto näher am Betrachter. Gezeichnet wird von fern nach nah (Maleralgorithmus).
+ const cf=Math.cos(phi),sf=Math.sin(phi),dep=(l,tq)=>l*cf+tq*sf,EPS=1e-3;
+ const isS=t.hull=='sail'||t.hull=='tiny';
+ const way=!['anchor','anchor_small','aground','fish_still','nuc_still','dredge','divers'].includes(v.k),sp=isS?.6:1;
+ const mastW=Math.max(1.5/VZ,k*(t.hull=='big'?.5:.25));
+ // Aufbauten als Quader: nur die dem Betrachter zugewandten Flächen, Fenster in der Verkürzung der jeweiligen Fläche
+ const boxFaces=(l0,l1,w,tc)=>{const F=[];
+  if(cf>.02)F.push({a:X(l1,tc+w),b:X(l1,tc-w),len:2*w,front:1,lit:cf});if(cf<-.02)F.push({a:X(l0,tc-w),b:X(l0,tc+w),len:2*w,front:1,lit:-cf});
+  if(sf>.02)F.push({a:X(l0,tc+w),b:X(l1,tc+w),len:l1-l0,front:0,lit:sf});if(sf<-.02)F.push({a:X(l1,tc-w),b:X(l0,tc-w),len:l1-l0,front:0,lit:-sf});return F};
+ // Masthöhen und Lichter (nachts) vorab
  const ms={};for(const x of [...L,...day]){if(t.hull=='sail'||t.hull=='plane'||x.k=='deck')continue;const key=Math.round(x.l);ms[key]=Math.max(ms[key]||0,x.h+1)}
  const r=Math.max(2.4,Math.min(6,W*.0045));
  let lp=[];if(night){lp=visible(L,v.phi,tt).map(x=>({x,px:X(x.l,x.t),py:Y(x.h)}));
   lp.sort((a,b)=>b.py-a.py);const gap=r*4;
   for(let i=0;i<lp.length;i++)for(let j=0;j<i;j++){const a=lp[i],b=lp[j];if(a.x.k=='deck'||b.x.k=='deck')continue;if(Math.abs(a.px-b.px)<r*1.3&&a.py<=b.py&&b.py-a.py<gap)a.py=b.py-gap}}
- ctx.strokeStyle=night?NS:'#2a2f35';ctx.lineWidth=Math.max(1.5/VZ,k*(t.hull=='big'?.5:.25));
- for(const l in ms){const h0=hulls.find(h=>l>=h.l0&&l<=h.l1);let yt=Y(ms[l]);const xm=X(+l,0);for(const p of lp)if(Math.abs(p.px-xm)<r*1.3)yt=Math.min(yt,p.py-r);ctx.beginPath();ctx.moveTo(xm,Y(h0?h0.fb:2));ctx.lineTo(xm,yt);ctx.stroke()}
- if(!night){const z=Math.max(1.2,k*.3); // Signalkörper in echter Größe (Durchmesser 0,6 m, KVR Anlage I Nr. 6); zum Erkennen gibt es das Fernglas
-  // Signalkörper übereinander: auf dem Schirm deutlicher Abstand (KVR: mind. 1,5 m), sonst verschmelzen Ball und Zylinder
-  const EXT={ball:1,cyl:1.4,dia:1.3,coneU:1,coneD:1,hour:1.2},ds2=day.map(s=>({s,x:X(s.l,s.t||0),y:Y(s.h)})).sort((a,b)=>b.y-a.y);
+ const items=[],push=(d,f)=>items.push({d,f,i:items.length});
+ if(t.hull=='plane')drawPlane(X,Y,k,night?NS:null);
+ else{
+  // 1. Kielwasser aller Rümpfe zuerst – es liegt auf dem Wasser
+  if(!night)for(const h of hulls){const o=h.t||0,ln=h.l1-h.l0,xs=X(h.l0,o),wb=Math.abs(h.b/2*cf)*k;
+   if(way&&(h.sup.length||isS)){const L2=k*ln*.7*sp,ex=xs-sf*L2,ey=base+2-cf*k*ln*.06,wd=Math.max(2,k*(h.b*.35+ln*.05)*(.3+.7*Math.abs(cf)));
+    const g=ctx.createLinearGradient(xs,base,ex,ey);g.addColorStop(0,'rgba(255,255,255,.3)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;
+    ctx.beginPath();ctx.moveTo(xs,base-1);ctx.quadraticCurveTo((xs+ex)/2,base+wd*.1-cf*k*ln*.05,ex,ey-wd*.35);ctx.lineTo(ex,ey+wd*.35);ctx.quadraticCurveTo((xs+ex)/2,base+wd*.5,xs,base+Math.max(2,k*.8));ctx.closePath();ctx.fill();
+    for(let i=1;i<12;i++){const f=i/12,px=xs+(ex-xs)*f+Math.sin(i*7.3)*wd*.15,py=base+1+(ey-base-1)*f+Math.cos(i*3.1)*wd*.2*f;ctx.fillStyle=`rgba(255,255,255,${.3*(1-f)})`;ctx.beginPath();ctx.ellipse(px,py,Math.max(1.5,k*ln*.02),Math.max(.8,k*.25),0,0,7);ctx.fill()}
+    ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1/VZ;for(const sgn of [-1,1]){ctx.beginPath();ctx.moveTo(xs,base+1);ctx.quadraticCurveTo((xs+ex)/2,base+sgn*wd*.6,ex,ey+sgn*wd*.9);ctx.stroke()}}}
+  // 2. Rümpfe, Aufbauten, Container, Schornsteine als Einzelteile mit Tiefe
+  for(const h of hulls){const o=h.t||0,ln=h.l1-h.l0,xs=X(h.l0,o),xb=X(h.l1,o),wb=Math.abs(h.b/2*cf)*k,dir=Math.sign(xb-xs)||1,fbB=h.fb*(h.sup.length||isS?1.3:1.12);
+   const hp=()=>{ctx.beginPath();if(Math.abs(xb-xs)>wb*1.2){const sx=xs-dir*wb,bx=xb+dir*wb*.6;ctx.moveTo(sx,base);ctx.lineTo(sx,Y(h.fb));ctx.quadraticCurveTo((sx+bx)/2,Y(h.fb*.93),bx+dir*k*ln*.035,Y(fbB));ctx.lineTo(bx-dir*k*ln*.05,base);ctx.closePath()}
+    else{const c=(xs+xb)/2,hw=Math.abs(xb-xs)/2+wb;ctx.moveTo(c-hw*.8,base);ctx.lineTo(c-hw,Y(h.fb*1.15));ctx.quadraticCurveTo(c,Y(h.fb*1.05),c+hw,Y(h.fb*1.15));ctx.lineTo(c+hw*.8,base);ctx.closePath()}};
+   const ex=[xs-wb-k*ln*.05,xb+wb+k*ln*.05,xs+wb+k*ln*.05,xb-wb-k*ln*.05],a=Math.min(...ex),z=Math.max(...ex);
+   const dBody=Math.min(dep(h.l0,o-h.b/2),dep(h.l0,o+h.b/2),dep(h.l1,o-h.b/2),dep(h.l1,o+h.b/2));
+   push(dBody,()=>{
+    ctx.fillStyle=night?NS:v.dark||t.hull=='sub'?'#2b3035':isS?'#f1f1ee':'#33393f';hp();ctx.fill();
+    if(!night&&t.hull!='sub'){ctx.save();hp();ctx.clip();if(isS){ctx.fillStyle=v.dark?'#20262b':'#1f4f8a';ctx.fillRect(a,Y(h.fb*.42),z-a,k*h.fb*.14)}else{ctx.fillStyle='#8b2b22';ctx.fillRect(a,Y(h.fb*.25),z-a,k*h.fb*.25+1);ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(a,Y(h.fb*1.4),z-a,k*h.fb*.12)}ctx.restore()}
+    if(!night){ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.ellipse((xs+xb)/2,base+1,Math.abs(xb-xs)/2+wb,Math.max(1.5/VZ,k*(t.hull=='big'?.5:.25)),0,0,7);ctx.fill();
+     if(way){const bxw=xb+Math.sign(xb-xs||1)*(wb*.6+k*ln*.03),bw=Math.max(2.5,k*ln*.04*sp+wb*.5),bh=Math.max(1.2,k*h.fb*.14*sp);
+      ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.ellipse(bxw,base,bw,bh,0,Math.PI,2*Math.PI);ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.ellipse(bxw,base+bh*.3,bw*1.5,bh*.4,0,0,7);ctx.fill()}}});
+   // Container als Quader je Bucht (zwei Lagen)
+   if(v.k=='power_big'&&ln>80){const cc=['#b5473a','#2f6c8f','#d09a2c','#5c7f4a','#8a8f96'];let ci=0;
+    for(let l=-30;l<46;l+=6.4){const c0=ci++,l0=l;push(dep(l0+3,o)+EPS,()=>{for(const f of boxFaces(l0,l0+6,h.b*.42,o)){const fa=Math.min(f.a,f.b),fz=Math.max(f.a,f.b);
+     for(let rr=0;rr<2;rr++){ctx.fillStyle=night?NS:f.front?cc[(c0*7+rr*3)%5]:shadeCol(cc[(c0*7+rr*3)%5],.82);ctx.fillRect(fa,Y(h.fb+(rr+1)*2.6),fz-fa+(night?.5:-.3),k*2.5)}}})}}
+   for(const s of h.sup){const sh=s[2]-h.fb;
+    push(dep((s[0]+s[1])/2,o)+EPS,()=>{for(const f of boxFaces(s[0],s[1],h.b*.4,o)){const a2=Math.min(f.a,f.b),z2=Math.max(f.a,f.b);ctx.fillStyle=night?NS:t.hull=='sub'?(f.front?'#3a4046':'#33393f'):(f.front?'#ecebe6':'#dcdbd5');ctx.fillRect(a2,Y(s[2]),z2-a2+.5,k*sh);
+     if(!night&&!isS&&sh>3&&t.hull!='sub'&&z2-a2>1.5){ctx.fillStyle='#1c252e';ctx.fillRect(a2,Y(s[2]),z2-a2,Math.max(1,k*.7));ctx.fillStyle='#2b3540';
+      const rows=sh>8?3:1,n=Math.max(1,Math.round(f.len/2.2)),cw=(f.b-f.a)/n;for(let rr=0;rr<rows;rr++)for(let w2=0;w2<n;w2++){const x0=f.a+cw*(w2+.28),ww=cw*.44;if(Math.abs(ww)<.6)continue;ctx.fillRect(Math.min(x0,x0+ww),Y(s[2]-1.6-rr*3),Math.abs(ww),Math.max(1.2,k*.9))}}}});
+    if(!isS&&sh>3&&t.hull!='sub'&&(t.hull=='big'||t.hull=='small')){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25;
+     push(dep(fl+fw2,o)+2*EPS,()=>{for(const f of boxFaces(fl,fl+fw2*2,fw2,o)){const fa=Math.min(f.a,f.b),fz=Math.max(f.a,f.b);ctx.fillStyle=night?NS:f.front?'#4a5056':'#3f454b';ctx.fillRect(fa,Y(s[2]+fh),fz-fa+.5,k*fh+1);if(!night){ctx.fillStyle=f.front?'#b5473a':'#9e3d32';ctx.fillRect(fa,Y(s[2]+fh),fz-fa+.5,k*fh*.3)}}})}}
+  }
+  // 3. Leinen und Fanggerät auf dem Wasser – mit ihrer Tiefe, damit sie hinter dem Rumpf verschwinden können
+  const line=(pts)=>{ctx.strokeStyle=night?NS:'#222';ctx.lineWidth=1.5/VZ;ctx.beginPath();ctx.moveTo(...pts[0]);if(pts.length==3)ctx.quadraticCurveTo(...pts[1],...pts[2]);else ctx.lineTo(...pts[1]);ctx.stroke()};
+  if(!night&&(t.hull=='tow'||t.hull=='towlong')){const e2=t.hull=='tow'?-48:-220;push(dep((e2-12)/2,0),()=>line([[X(-12,0),Y(2.5)],[X((e2-12)/2,0),Y(-.5)],[X(e2,0),Y(3)]]))}
+  if(!night&&['trawl','trawl_big'].includes(v.k)){const l0=v.k=='trawl'?-14:-55;push(dep(l0-20,0),()=>line([[X(l0,0),Y(2)],[X(l0-40,0),Y(-1)]]))}
+  if(!night&&['fish_gear','fish','fish_still'].includes(v.k)){const L2=v.k=='fish_gear'?45:18;push(dep(2,(3+L2)/2),()=>{line([[X(2,3),Y(1)],[X(2,L2),Y(-.3)]]);for(let i=1;i<=4;i++){ctx.fillStyle='#f2c200';ctx.beginPath();ctx.arc(X(2,3+(L2-3)*i/4),Y(-.1),Math.max(2/VZ,k*.3),0,7);ctx.fill()}})}
+  // 4. Masten: Fuß auf dem Dach, wenn der Mast in einem Aufbau steht
+  for(const l in ms){const h0=hulls.find(h=>l>=h.l0&&l<=h.l1);let yt=Y(ms[l]);const xm=X(+l,0);for(const p of lp)if(Math.abs(p.px-xm)<r*1.3)yt=Math.min(yt,p.py-r);
+   let foot=h0?h0.fb:2;if(h0)for(const s of h0.sup)if(+l>=s[0]&&+l<=s[1])foot=Math.max(foot,s[2]);
+   push(dep(+l,h0?h0.t||0:0)+2*EPS,()=>{ctx.strokeStyle=night?NS:'#2a2f35';ctx.lineWidth=mastW;ctx.beginPath();ctx.moveTo(xm,Y(foot));ctx.lineTo(xm,yt);ctx.stroke()})}
+ }
+ // 5. Signalkörper am Tage in echter Größe (Durchmesser 0,6 m, KVR Anlage I Nr. 6); zum Erkennen gibt es das Fernglas
+ let ds2=[];const z=Math.max(1.2,k*.3);
+ if(!night){
+  // Signalkörper übereinander: deutlicher Abstand (KVR: mind. 1,5 m), sonst verschmelzen Ball und Zylinder
+  const EXT={ball:1,cyl:1.4,dia:1.3,coneU:1,coneD:1,hour:1.2};ds2=day.map(s=>({s,x:X(s.l,s.t||0),y:Y(s.h)})).sort((a,b)=>b.y-a.y);
   for(let i=1;i<ds2.length;i++){const a=ds2[i];for(let j=0;j<i;j++){const b=ds2[j];if(Math.abs(a.x-b.x)<z*1.5){const need=((EXT[a.s.s]||1)+(EXT[b.s.s]||1)+.45)*z;if(b.y-a.y<need)a.y=b.y-need}}}
-  for(const d of ds2){const s=d.s;if(Math.abs(s.t||0)>1){ctx.lineWidth=2/VZ;ctx.beginPath();ctx.moveTo(X(s.l,0),d.y-(Y(s.h)-Y(s.h+1.6)));ctx.lineTo(d.x,d.y-(Y(s.h)-Y(s.h+1.6)));ctx.stroke()}
-   else{const top=Math.min(...ds2.filter(e=>Math.abs(e.x-d.x)<z*1.5).map(e=>e.y));const mt=ms[s.l]!=null?Y(ms[s.l]):d.y;if(top<mt-1){ctx.lineWidth=Math.max(1.5/VZ,k*(t.hull=='big'?.5:.25));ctx.beginPath();ctx.moveTo(d.x,mt);ctx.lineTo(d.x,top-z);ctx.stroke()}}}
-  for(const d of ds2)shape(d.s.s,d.x,d.y,z*(/^flag/.test(d.s.s)?1.7:1));if(ds2.length){const ys=ds2.map(d=>d.y);Q._sig={x:ds2.reduce((a,d)=>a+d.x,0)/ds2.length,y:(Math.min(...ys)+Math.max(...ys))/2,z}}if(heel)ctx.restore();return}
+  const drawSig=d=>{const s=d.s;ctx.strokeStyle='#2a2f35';if(Math.abs(s.t||0)>1){ctx.lineWidth=2/VZ;ctx.beginPath();ctx.moveTo(X(s.l,0),d.y-(Y(s.h)-Y(s.h+1.6)));ctx.lineTo(d.x,d.y-(Y(s.h)-Y(s.h+1.6)));ctx.stroke()}
+   else{const top=Math.min(...ds2.filter(e=>Math.abs(e.x-d.x)<z*1.5).map(e=>e.y));const mt=ms[s.l]!=null?Y(ms[s.l]):d.y;if(top<mt-1){ctx.lineWidth=mastW;ctx.beginPath();ctx.moveTo(d.x,mt);ctx.lineTo(d.x,top-z);ctx.stroke()}}
+   shape(s.s,d.x,d.y,z*(/^flag/.test(s.s)?1.7:1))};
+  if(t.hull!='sail')for(const d of ds2)push(dep(d.s.l,d.s.t||0)+3*EPS,()=>drawSig(d));
+  else Q._drawSig=drawSig;
+ }
+ items.sort((a,b)=>a.d-b.d||a.i-b.i);for(const it of items)it.f();
+ // 6. Rigg der Segler (Krängung), Fock und Großsegel nach Tiefe
+ if(heel){const sd=v.boom??1,dx=X(-4.6,sd*2.4)-X(-4.6,0),ang=Math.sign(dx||1)*(v.dark?4:6)*Math.abs(cf)*R,px=X(0,0),py=Y(1);ctx.save();ctx.translate(px,py);ctx.rotate(ang);ctx.translate(-px,-py)}
+ if(t.hull=='sail'){const sd=v.boom??1,P=(l,tq,h)=>[X(l,tq),Y(h)];
+  const sails=[[P(.5,0,15.6),P(.5,0,2.2),P(-4.6,sd*2.4,2.3)],[P(.5,0,13.5),P(5.4,0,1.4),P(1.4,sd*1.3,1.7)]],mastLine=()=>{ctx.strokeStyle=night?NS:'#444';ctx.lineWidth=2/VZ;ctx.beginPath();ctx.moveTo(...P(.5,0,1.2));ctx.lineTo(...P(.5,0,16));ctx.stroke()};
+  const drawSail=([A,B,Cc],si)=>{ctx.fillStyle=night?NS:v.dark?'#3a4148':'#fbfaf5';ctx.strokeStyle=night?NS:v.dark?'#2b3035':'#9aa';ctx.lineWidth=1/VZ;
+   const m=[(A[0]+Cc[0])/2,(A[1]+Cc[1])/2],cp=[m[0]+(m[0]-B[0])*.22,m[1]+(m[1]-B[1])*.08],fm=[(B[0]+Cc[0])/2,(B[1]+Cc[1])/2+Math.abs(Cc[0]-B[0])*.05];
+   ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.quadraticCurveTo(...fm,...Cc);ctx.quadraticCurveTo(...cp,...A);ctx.closePath();ctx.fill();ctx.stroke();
+   if(!night&&!v.dark&&si==0){ctx.strokeStyle='rgba(0,0,0,.14)';for(let i=1;i<4;i++){const f=i/4,p1=[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f],u=1-f,p2=[u*u*A[0]+2*u*f*cp[0]+f*f*Cc[0],u*u*A[1]+2*u*f*cp[1]+f*f*Cc[1]];ctx.beginPath();ctx.moveTo(...p1);ctx.lineTo(...p2);ctx.stroke()}ctx.strokeStyle='#666';ctx.lineWidth=1.5/VZ;ctx.beginPath();ctx.moveTo(...B);ctx.lineTo(...Cc);ctx.stroke()}};
+  // von vorn: Großsegel hinten, Fock vorn; von achtern umgekehrt
+  if(cf>=0){mastLine();drawSail(sails[0],0);drawSail(sails[1],1)}else{drawSail(sails[1],1);mastLine();drawSail(sails[0],0)}
+  if(!night&&Q._drawSig){for(const d of ds2)Q._drawSig(d);Q._drawSig=null}
+ }
+ // Fernglas auf die oberste Signalgruppe richten (beim langen Schleppverband: der Schlepper)
+ if(!night){if(ds2.length){const top=ds2.reduce((a,d)=>d.s.h>a.s.h?d:a),grp=ds2.filter(d=>Math.abs(d.s.l-top.s.l)<2),ys=grp.map(d=>d.y);Q._sig={x:grp.reduce((a,d)=>a+d.x,0)/grp.length,y:(Math.min(...ys)+Math.max(...ys))/2,z}}if(heel)ctx.restore();return}
  HZL();for(const p of lp){if(p.x.k=='deck'){glow(p.px,p.py,'#e8dcb0',r*.4);continue}glow(p.px,p.py,COL[p.x.c],r);refl(p.px,base+4,COL[p.x.c],H*.3,.5)}
 }
+const shadeCol=(c,f)=>{const n=parseInt(c.slice(1),16);return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*f).toString(16).padStart(2,'0')).join('')};
 const BC={R:'#d42a20',G:'#138a3e',B:'#151515',Y:'#f2c200',W:'#f4f4f0',U:'#1f4fbf'};
 function lightAt(ch,tt){const P=ch.s.reduce((a,s)=>a+s[0],0);let tm=((tt%P)+P)%P;for(const s of ch.s){if(tm<s[0])return s[1];tm-=s[0]}return null}
 function drawMark(night,tt,x=W/2,base=HY()+H*.12,hb=H*.32,mk=Q.m){
@@ -1598,13 +1625,17 @@ function drawSign(night,x=W*.62,cy=HY()-H*.16,z=H*.1,base=HY()+H*.1,bg=true){
  ctx.textAlign='left';ctx.textBaseline='alphabetic';
 }
 function frame(now){
- if(W&&Q){const tt=(now-Q.t0)/1000;ctx.clearRect(0,0,W,H);scene(Q.night,Q.fog);
+ if(W&&Q){const tt=(now-Q.t0)/1000;VZ=1;ctx.clearRect(0,0,W,H);scene(Q.night,Q.fog);
   const nokSign=Q.cat=='nok'&&Q.kind=='sign';
   if(Q.cat=='nok'&&!Q.fog&&!nokSign&&!Q.lockv&&!Q.apprv&&!Q.vp){if(!Q.nokv)Q.nokv={d:'canal',o:[30,0],h:0,masts:[],km0:Math.round(rnd(3,96)),kmDir:pick([1,-1])};drawVP(Q.night,tt,Q.nokv)}
   if(Q.rev&&Q.rev.bg)drawRevBg(Q.night);
   if(Q.channel||Q.kind=='channel')drawVP(Q.night,tt);
   if(Q.kind=='ves'&&Q.v&&Q.v.near)drawNearShip(Q.night,tt);
-  else if(Q.kind=='ves'){const vb=vesBino();VZ=1;if(vb){const Z=Math.max(2,Math.min(7,14/Q._sig.z));VZ=Z;ctx.save();ctx.translate(W/2,H*.5);ctx.scale(Z,Z);ctx.translate(-Q._sig.x,-Q._sig.y)}else if(Q.cat=='nok'){ctx.save();ctx.translate(W*.41,HY());ctx.scale(.5,.5);ctx.translate(-W/2,-HY())}drawVessel(Q.night,tt);if(vb||Q.cat=='nok')ctx.restore()}
+  else if(Q.kind=='ves'){const vb=vesBino(),nk=Q.cat=='nok',nokT=()=>{ctx.translate(W*.41,HY());ctx.scale(.5,.5);ctx.translate(-W/2,-HY())};VZ=1;
+   if(vb){ // Fernglas: ganze Szene (Himmel, Kimm, Kanal) um die Signalkörper vergrößern, nicht nur das Fahrzeug
+    const sx=nk?W*.41+.5*(Q._sig.x-W/2):Q._sig.x,sy=nk?HY()+.5*(Q._sig.y-HY()):Q._sig.y,sz=Q._sig.z*(nk?.5:1),Z=Math.max(2,Math.min(7,14/sz));VZ=Z*(nk?.5:1);
+    ctx.save();ctx.translate(W/2,H*.5);ctx.scale(Z,Z);ctx.translate(-sx,-sy);scene(Q.night,Q.fog);if(nk&&Q.nokv&&!Q.fog)drawVP(Q.night,tt,Q.nokv);if(nk){ctx.save();nokT()}drawVessel(Q.night,tt);if(nk)ctx.restore();ctx.restore()}
+   else{if(nk){ctx.save();nokT()}drawVessel(Q.night,tt);if(nk)ctx.restore()}}
   else if(Q.kind=='mark'){if(bino)drawMark(Q.night,tt);else{const d=Q.rev?105/Q.rev.sc:700,F=(W/2)/Math.tan(25*R);drawMark(Q.night,tt,W/2,HY()+F*2/d,Math.max(4,F*5.5/d))}}
   else if(Q.kind=='lead')drawLead(Q.night,tt);
   else if(Q.kind=='range')drawRange(Q.night,tt);
