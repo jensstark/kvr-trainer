@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.8
+KVR-Trainer 1.9.9
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.8</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.9</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.8 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.9 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1449,9 +1449,16 @@ function drawVessel(night,tt){
    ctx.fillStyle=night?NS:v.dark||t.hull=='sub'?'#2b3035':isS?'#f1f1ee':'#33393f';hp();ctx.fill();
    if(!night&&t.hull!='sub'){ctx.save();hp();ctx.clip();if(isS){ctx.fillStyle=v.dark?'#20262b':'#1f4f8a';ctx.fillRect(a,Y(h.fb*.42),z-a,k*h.fb*.14)}else{ctx.fillStyle='#8b2b22';ctx.fillRect(a,Y(h.fb*.25),z-a,k*h.fb*.25+1);ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(a,Y(h.fb*1.4),z-a,k*h.fb*.12)}ctx.restore()}
    if(v.k=='power_big'&&h.l1-h.l0>80){const cc=['#b5473a','#2f6c8f','#d09a2c','#5c7f4a','#8a8f96'];let ci=0;for(let l=-30;l<46;l+=6.4){const q=[X(l,h.b*.42+o),X(l,-h.b*.42+o),X(l+6,h.b*.42+o),X(l+6,-h.b*.42+o)],a3=Math.min(...q),z3=Math.max(...q);for(let r=0;r<2;r++){ctx.fillStyle=night?NS:cc[(ci*7+r*3)%5];ctx.fillRect(a3,Y(h.fb+(r+1)*2.6),z3-a3-(night?0:.6),k*2.5)}ci++}}
-   for(const s of h.sup){const q=[X(s[0],h.b*.4+o),X(s[0],-h.b*.4+o),X(s[1],h.b*.4+o),X(s[1],-h.b*.4+o)];const a2=Math.min(...q),z2=Math.max(...q),sh=s[2]-h.fb;ctx.fillStyle=night?NS:t.hull=='sub'?'#3a4046':'#ecebe6';ctx.fillRect(a2,Y(s[2]),z2-a2,k*sh);
-    if(!night&&!isS&&sh>3&&t.hull!='sub'){ctx.fillStyle='#1c252e';ctx.fillRect(a2-k*.6,Y(s[2]),z2-a2+k*1.2,Math.max(1,k*.7));ctx.fillStyle='#2b3540';const rows=sh>8?3:1,st=Math.max(4,k*2.2);for(let r=0;r<rows;r++)for(let xx=a2+st*.4;xx<z2-st*.4;xx+=st)ctx.fillRect(xx,Y(s[2]-1.6-r*3),Math.max(1.5,k*1.1),Math.max(1.2,k*.9));
-     if(t.hull=='big'||t.hull=='small'){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25,fq=[X(fl,fw2+o),X(fl,-fw2+o),X(fl+fw2*2,fw2+o),X(fl+fw2*2,-fw2+o)],fa=Math.min(...fq),fz=Math.max(...fq);ctx.fillStyle='#4a5056';ctx.fillRect(fa,Y(s[2]+fh),fz-fa,k*fh+1);ctx.fillStyle='#b5473a';ctx.fillRect(fa,Y(s[2]+fh),fz-fa,k*fh*.3)}}
+   // Aufbauten als Quader: nur die dem Betrachter zugewandten Flächen, Fenster in der Verkürzung der jeweiligen Fläche
+   const boxFaces=(l0,l1,w,tc)=>{const cf=Math.cos(phi),sf=Math.sin(phi),F=[];
+    if(cf>.02)F.push({a:X(l1,tc+w),b:X(l1,tc-w),len:2*w,front:1,lit:cf});if(cf<-.02)F.push({a:X(l0,tc-w),b:X(l0,tc+w),len:2*w,front:1,lit:-cf});
+    if(sf>.02)F.push({a:X(l0,tc+w),b:X(l1,tc+w),len:l1-l0,front:0,lit:sf});if(sf<-.02)F.push({a:X(l1,tc-w),b:X(l0,tc-w),len:l1-l0,front:0,lit:-sf});return F};
+   for(const s of h.sup){const sh=s[2]-h.fb,F=boxFaces(s[0],s[1],h.b*.4,o);
+    for(const f of F){const a2=Math.min(f.a,f.b),z2=Math.max(f.a,f.b);ctx.fillStyle=night?NS:t.hull=='sub'?(f.front?'#3a4046':'#33393f'):(f.front?'#ecebe6':'#dcdbd5');ctx.fillRect(a2,Y(s[2]),z2-a2+.5,k*sh);
+     if(!night&&!isS&&sh>3&&t.hull!='sub'&&z2-a2>1.5){ctx.fillStyle='#1c252e';ctx.fillRect(a2,Y(s[2]),z2-a2,Math.max(1,k*.7));ctx.fillStyle='#2b3540';
+      const rows=sh>8?3:1,n=Math.max(1,Math.round(f.len/2.2)),cw=(f.b-f.a)/n;for(let r=0;r<rows;r++)for(let w2=0;w2<n;w2++){const x0=f.a+cw*(w2+.28),ww=cw*.44;if(Math.abs(ww)<.6)continue;ctx.fillRect(Math.min(x0,x0+ww),Y(s[2]-1.6-r*3),Math.abs(ww),Math.max(1.2,k*.9))}}}
+    if(!night&&!isS&&sh>3&&t.hull!='sub'&&(t.hull=='big'||t.hull=='small')){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25;
+     for(const f of boxFaces(fl,fl+fw2*2,fw2,o)){const fa=Math.min(f.a,f.b),fz=Math.max(f.a,f.b);ctx.fillStyle=f.front?'#4a5056':'#3f454b';ctx.fillRect(fa,Y(s[2]+fh),fz-fa+.5,k*fh+1);ctx.fillStyle=f.front?'#b5473a':'#9e3d32';ctx.fillRect(fa,Y(s[2]+fh),fz-fa+.5,k*fh*.3)}}
     if(night&&(t.hull=='big'||t.hull=='small')){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25,fq=[X(fl,fw2+o),X(fl,-fw2+o),X(fl+fw2*2,fw2+o),X(fl+fw2*2,-fw2+o)],fa=Math.min(...fq),fz=Math.max(...fq);ctx.fillStyle=NS;ctx.fillRect(fa,Y(s[2]+fh),fz-fa,k*fh)}}
    if(!night){const way=!['anchor','anchor_small','aground','fish_still','nuc_still','dredge','divers'].includes(v.k),sp=isS?.6:1,sf=Math.sin(phi),cf=Math.cos(phi);
     ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.ellipse((xs+xb)/2,base+1,Math.abs(xb-xs)/2+wb,Math.max(1.5,k*.5),0,0,7);ctx.fill();
