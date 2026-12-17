@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.20
+KVR-Trainer 1.9.21
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.20</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.21</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.20 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.21 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1477,7 +1477,8 @@ function drawVessel(night,tt){
  if(t.hull!='sail'){for(const q of dayS){const key=q.l+'/'+q.t;(grpS[key]=grpS[key]||[]).push(q)}
   for(const g of Object.values(grpS)){g.sort((a,b)=>b.h-a.h); // dicht übereinander: Signalkörper 1,5 m Abstand (KVR Anlage I Nr. 6 b), Flaggen und Wimpel unmittelbar untereinander
    for(let i=1;i<g.length;i++){const gap=isFl(g[i-1].s)&&isFl(g[i].s)?.25:1.5;g[i].h=g[i-1].h-hh(g[i-1].s)-gap-hh(g[i].s)}
-   rig.push({l:g[0].l,t:g[0].t,yt:g[0].h+hh(g[0].s)+.6})}}
+   rig.push({l:g[0].l,t:g[0].t,yt:g[0].h+hh(g[0].s)+(isFl(g[0].s)?.05:.3)})} // ganz vorgeheißt: oberes Signal dicht unter der Spiere, Leine ohne Lose
+ }
  const ms={};for(const x of [...L,...dayS]){if(t.hull=='sail'||t.hull=='plane'||x.k=='deck')continue;const key=Math.round(x.l);ms[key]=Math.max(ms[key]||0,x.h+1)}for(const g of rig){const key=Math.round(g.l);ms[key]=Math.max(ms[key]||0,g.yt+1)}
  const r=Math.max(2.4,Math.min(6,W*.0045));
  let lp=[];if(night){lp=visible(L,v.phi,tt).map(x=>{const p=P(x.l,x.t,x.h);return {x,px:p[0],py:p[1],wy:P(x.l,x.t,0)[1]}});
