@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 1.9.24
+KVR-Trainer 1.9.25
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.24</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 1.9.25</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -182,7 +182,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.24 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 1.9.25 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -507,7 +507,8 @@ function revRange(){
    sit:`${r.name}: Du läufst nachts ${L.from} auf der ${L.n} ein (${L.ofs?L.ch:`Unter- und Oberfeuer ${L.ch}`}, Leitlinie etwa ${deg(L.brg!=null?L.brg:lb)}).`,opts:CORR,ans,
    exp:`<p>${Math.abs(o)<=.1?'Ober- und Unterfeuer stehen senkrecht übereinander: Du bist auf der Richtlinie.':`Das Oberfeuer erscheint ${o<0?'links':'rechts'} vom Unterfeuer – du stehst ${o<0?'links (an Backbord)':'rechts (an Steuerbord)'} der Linie. Korrigiere nach ${o<0?'Steuerbord':'Backbord'}, bis beide übereinander stehen.`}${L.ofs?` Das Oberfeuer ist zugleich Sektorenfeuer: abseits der Linie zeigt es Grün (du stehst an Steuerbord der Linie) oder Rot (an Backbord)${oc!='W'?` – hier ${oc=='G'?'Grün':'Rot'}`:''}.`:''}</p><p class="ref">Richtfeuer; Leitlinie aus den Positionen von Unter- und Oberfeuer berechnet; ${revRef(r)}</p>`})}
  return null}
-const TSSR=[{n:'Terschelling–German Bight',Dl:72},{n:'German Bight Western Approach',Dl:89},{n:'Jade Approach',Dl:152}];
+// Verkehrsrichtungen nach OpenSeaMap (Einbahnwege): Terschelling–German Bight deutscher Teil östlich 6°21' E ≈ 076° (niederländischer Teil ≈ 072°), German Bight Western Approach ≈ 089°, Jade Approach ≈ 152°/332°
+const TSSR=[{n:'Terschelling–German Bight',Dl:76},{n:'German Bight Western Approach',Dl:89},{n:'Jade Approach',Dl:152}];
 
 /* ================= Seezeichen & Feuer nutzen ================= */
 function genPass(night){
@@ -664,7 +665,7 @@ function genVtg(night){
  const TS=pick(TSSR),TN=`„${TS.n}“`;
  if(c=='tsskeep'){const C=(TS.Dl+(Math.random()<.5?180:0))%360,g=geom([25,45],b=>b>0?rnd(250,290):rnd(70,110),ph=>Math.abs(ph)<100);if(!g)return genVtg(night);
   return mkDec(night,'power_small',g,`${OWN.sail} Du folgst einem Einbahnweg des Verkehrstrennungsgebiets ${TN} (Deutsche Bucht). Ein Maschinenfahrzeug quert das Gebiet; Peilung steht, Abstand nimmt ab.`,'keep','Regel 10 j schützt nur Maschinenfahrzeuge, die dem Einbahnweg folgen. Ein querendes Maschinenfahrzeug genießt diesen Schutz nicht; es gelten die normalen Regeln: Maschine weicht Segel (Regel 18 a iv). Du bist Kurshalter (Regel 17 a i) und beobachtest.','KVR Regeln 10 j, 18 a iv, 17',{cat:'vtg',extra:{C,chart:'tss',tss:{Dl:C,own:'keep',n:TS.n}}});}
- const Dl=c=='coast'?72:(TS.Dl+(Math.random()<.5?180:0))%360;
+ const Dl=c=='coast'?76:(TS.Dl+(Math.random()<.5?180:0))%360;
  if(c=='cross'){
   const perp=Dl+90,opts=[`Kurs ${deg(perp)} – rechtwinklig zur Verkehrsrichtung`,`Kurs ${deg(perp-40)} – kürzester Weg zu deinem Ziel`,`Kurs ${deg(Dl)} – erst mit dem Verkehr mitlaufen`,`Kurs ${deg(perp+35)} – Vorhalt gegen den Strom, damit der Kurs über Grund rechtwinklig wird`];
   return mkQ({cat:'vtg',kind:'plain',chart:'tss',tss:{Dl,own:'cross',n:TS.n},night,C:perp,prompt:'Mit welchem Kurs querst du?',sit:`Du musst das Verkehrstrennungsgebiet ${TN} queren (Verkehrsrichtungen ${deg(Dl)} und ${deg(Dl+180)}); dein Ziel liegt schräg voraus.`,opts:shuf(opts),ans:opts[0],
