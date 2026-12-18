@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.2.17
+KVR-Trainer 2.3.0
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.2.17</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.0</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -126,6 +126,11 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <h3>Eigenes Boot</h3>
  <div class="chips" id="owns">
   <label><input type="checkbox" value="stag" checked><span>Vorstag zeigen</span></label>
+ </div>
+ <h3>Fernglas-Ausschnitt</h3>
+ <div class="chips" id="insets">
+  <label><input type="radio" name="inset" value="1" checked><span>immer einblenden</span></label>
+  <label><input type="radio" name="inset" value="0"><span>nie einblenden</span></label>
  </div>
  <div class="setfoot"><button id="setok" class="setbtn">Fertig</button></div>
 </dialog>
@@ -188,7 +193,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.2.17 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.0 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -687,7 +692,7 @@ function genVtg(night){
  if(c=='cross'){
   const perp=Dl+90,opts=[`Kurs ${deg(perp)} – rechtwinklig zur Verkehrsrichtung`,`Kurs ${deg(perp-40)} – kürzester Weg zu deinem Ziel`,`Kurs ${deg(Dl)} – erst mit dem Verkehr mitlaufen`,`Kurs ${deg(perp+35)} – Vorhalt gegen den Strom, damit der Kurs über Grund rechtwinklig wird`];
   return mkQ({cat:'vtg',kind:'plain',chart:'tss',tss:{Dl,own:'cross',n:TS.n},night,C:perp,prompt:'Mit welchem Kurs querst du?',sit:`Du musst das Verkehrstrennungsgebiet ${TN} queren (Verkehrsrichtungen ${deg(Dl)} und ${deg(Dl+180)}); dein Ziel liegt schräg voraus.`,opts:shuf(opts),ans:opts[0],
-   exp:'<p>Queren möglichst vermeiden; wenn nötig, mit der <b>Vorausrichtung</b> (Kurs, nicht Kurs über Grund) möglichst rechtwinklig zur allgemeinen Verkehrsrichtung (Regel 10 c). So zeigst du dem Verkehr klar, dass du querst, und bist am kürzesten drin.</p><p class="ref">KVR Regel 10 c</p>'});
+   exp:'<p>Queren möglichst vermeiden; wenn nötig, mit der <b>Vorausrichtung</b> (Kurs, nicht Kurs über Grund) möglichst rechtwinklig zur allgemeinen Verkehrsrichtung (Regel 10 c). So zeigst du dem Verkehr klar, dass du querst, und bist am schnellsten aus dem VTG wieder heraus.</p><p class="ref">KVR Regel 10 c</p>'});
  }
  if(c=='lane'){
   const sA=side8(Dl+90),sB=side8(Dl-90),opts=[`Den Einbahnweg ${sA} der Trennzone`,`Den Einbahnweg ${sB} der Trennzone`,'Die Trennzone','Die Küstenverkehrszone'];
@@ -1456,7 +1461,7 @@ document.getElementById('play').onclick=()=>{if(Q&&Q.sound)playSeq(Q.sound)};
 document.getElementById('txt').onclick=()=>{if(Q&&Q.sound)document.getElementById('nota').textContent=nota(Q.sound)};
 
 /* ================= Zeichnen: Ansicht ================= */
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const cv=document.getElementById('cv');let ctx=cv.getContext('2d');const ctxMain=ctx,offCv=document.createElement('canvas'),offCtx=offCv.getContext('2d'); /* offCv: Fernglas-Ausschnitt wird unsichtbar gezeichnet und als Kreis eingeblendet */
 let W=0,H=0,stars=null;
 const COL={W:'#fffbe6',R:'#ff3b30',G:'#3dff8a',Y:'#ffd23f',B:'#4a86ff'};
 let sized=0;function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(sized&&Math.abs(r.width-W)<1&&cv.width==Math.round(W*d))return;sized=1;W=r.width;H=Math.round(Math.min(560,Math.max(260,W*.52)));cv.style.height=H+'px';cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
@@ -1482,6 +1487,8 @@ function scene(night,fog){
 }
 // Fernglas: Seezeichen werden vergrößert gezeigt – Maske aus zwei Okularkreisen und Symbol oben rechts
 let FOV=(()=>{try{const v=JSON.parse(localStorage.getItem('kvr-trainer-fov'));if(v&&typeof v=='object')return {b:v.b!==false,n:v.n!==false}}catch(e){}return {b:true,n:true}})();
+let INS_CS=0;
+let INSET=(()=>{try{const v=localStorage.getItem('kvr-trainer-inset');if(v==null){localStorage.setItem('kvr-trainer-inset','1');localStorage.setItem('kvr-trainer-bino','0');return true}return v!='0'}catch(e){return true}})(); /* Standard: Ausschnitt immer; beim ersten Start mit Ausschnitt Vollbild-Fernglas aus, damit der Ausschnitt zu sehen ist */
 let OWNSET=(()=>{try{const v=JSON.parse(localStorage.getItem('kvr-trainer-own'));if(v&&typeof v=='object')return {stag:v.stag!==false}}catch(e){}return {stag:true}})();
 let _bm=null,bino=(()=>{try{return localStorage.getItem('kvr-trainer-bino')!='0'}catch(e){return true}})();
 function binoSet(v){bino=v;if(typeof drawTop=='function'&&Q)drawTop(answered);try{localStorage.setItem('kvr-trainer-bino',v?'1':'0')}catch(e){}const b=document.getElementById('bino');b.setAttribute('aria-pressed',v);b.querySelector('span').textContent=v?'Fernglas an':'Fernglas aus'}
@@ -1983,7 +1990,15 @@ function drawSign(night,x=W*.62,cy=HY()-H*.16,z=H*.1,base=HY()+H*.1,bg=true){
  ctx.textAlign='left';ctx.textBaseline='alphabetic';
 }
 function frame(now){
- if(W&&Q){const tt=(now-Q.t0)/1000;VZ=1;ctx.clearRect(0,0,W,H);scene(Q.night,Q.fog);if(Q.hs&&!Q.fog)hhScene(Q.night,Q.hs); // Hamburg: Ufer und Feuer nach Lage
+ if(W&&Q){const tt=(now-Q.t0)/1000;
+  const bv0=Q.kind=='ves'&&!Q.night&&Q.v&&!(Q.v.near)&&Q._sig&&dayOf(T[Q.v.k],Q.v.var).some(s=>s.s!='none'),vp0=Q.kind=='nsig'&&Q.vp?(Q.vpv||VPV[Q.vp]):null,multi=vp0&&vp0.masts&&vp0.masts.length>1,noIns=Q.kind=='bridge'||Q.kind=='sign'&&Q.night||Q.kind=='mark'&&Q.night||multi,insK=INSET&&!bino&&!Q.fog&&!noIns&&(bv0||Q.kind=='mark'||Q.kind=='sign'||Q.kind=='nsig'),bSave=bino;if(INSET&&noIns)bino=true; /* ohne sinnvollen Ausschnitt: Vollbild-Fernglas wie bisher */
+  if(insK){const d=Math.min(devicePixelRatio||1,2);if(offCv.width!=cv.width||offCv.height!=cv.height){offCv.width=cv.width;offCv.height=cv.height}ctx=offCtx;ctx.setTransform(d,0,0,d,0,0);bino=true;INS_CS=Math.min(W,H)*.9;try{drawBody(tt)}catch(e){console.error(e)}INS_CS=0;bino=false;ctx=ctxMain} /* erst unsichtbar mit Fernglas zeichnen */
+  drawBody(tt);bino=bSave;
+  const bv=Q.kind=='ves'&&!Q.night&&Q.v&&dayOf(T[Q.v.k],Q.v.var).some(s=>s.s!='none'),bk=Q.kind=='mark'||Q.kind=='sign'||Q.kind=='bridge'||Q.kind=='nsig'||bv,nokSign=Q.cat=='nok'&&Q.kind=='sign';
+  if(bk&&(bino||INSET&&noIns))binoMask(Q.kind=='ves'?null:Q.kind=='mark'?null:Q.kind=='nsig'||nokSign?Q._bb:null);else if(Q.kind!='bridge')bow(Q.night,Q.vd?0:Q.b,Q.fog);if(insK)drawInset();{const bb=document.getElementById('bino'),sh=bk;if(bb.hidden==sh)bb.hidden=!sh}hud()}
+ requestAnimationFrame(frame);
+}
+function drawBody(tt){VZ=1;ctx.clearRect(0,0,W,H);scene(Q.night,Q.fog);if(Q.hs&&!Q.fog)hhScene(Q.night,Q.hs); // Hamburg: Ufer und Feuer nach Lage
  if(!Q.night&&!Q.fog&&Q.cat!='nok'&&(Q.hs||/Elbe|Brunsbüttel|Cuxhaven/.test(Q.sit||'')))drawTraffic(); // Verkehr im Hintergrund, nur am Tage
   const nokSign=Q.cat=='nok'&&Q.kind=='sign';
   if(Q.cat=='nok'&&!Q.fog&&!nokSign&&!Q.lockv&&!Q.apprv&&!Q.vp){if(!Q.nokv)Q.nokv={d:'canal',o:[30,0],h:0,masts:[],km0:Math.round(rnd(3,96)),kmDir:pick([1,-1])};drawVP(Q.night,tt,Q.nokv)}
@@ -1992,7 +2007,7 @@ function frame(now){
   if(Q.kind=='ves'&&Q.v&&Q.v.near)drawNearShip(Q.night,tt);
   else if(Q.kind=='ves'){const vb=vesBino(),nk=Q.cat=='nok';VZ=1;if(nk&&Q.vd==null){Q.vd=400;Q.vb=-9} // NOK: Gegenkommer etwa 400 m voraus auf seiner Steuerbordseite des 160 m breiten Kanals
    if(vb){ // Fernglas: ganze Szene (Himmel, Kimm, Kanal) um die Signalkörper vergrößern, nicht nur das Fahrzeug
-    let sx=Q._sig.x,sy=Q._sig.y,sz=Q._sig.z,vb=Q._vb,bw=vb?(vb.x1-vb.x0):1e9,bh=vb?(vb.y1-vb.y0):1e9,Z0=Math.max(2,Math.min(20/sz,H*.7/(Q._sig.gh||1),W*.75/(Q._sig.gw||1),40)),Zf=Math.min(W*.8/bw,H*.8/bh); // Ball mindestens 40 px; passt das ganze Fahrzeug mit Ball ab 24 px ins Bild, wird es ganz gezeigt
+    let sx=Q._sig.x,sy=Q._sig.y,sz=Q._sig.z,vb=Q._vb,bw=vb?(vb.x1-vb.x0):1e9,bh=vb?(vb.y1-vb.y0):1e9,WW=INS_CS||W,HH=INS_CS||H,Z0=Math.max(2,Math.min(20/sz,HH*.7/(Q._sig.gh||1),WW*.75/(Q._sig.gw||1),40)),Zf=Math.min(WW*.8/bw,HH*.8/bh); /* im Ausschnitt: Zoom so, dass alles in den Kreis passt */ // Ball mindestens 40 px; passt das ganze Fahrzeug mit Ball ab 24 px ins Bild, wird es ganz gezeigt
     let Z=Z0;if(Zf>=Z0*.8||Q._sig.hidden&&vb){Z=Q._sig.hidden?Math.max(1,Zf):Math.min(Zf,Z0*1.6);sx=(vb.x0+vb.x1)/2;sy=(vb.y0+vb.y1)/2}VZ=Z; // verdeckte Signale: ganzes Fahrzeug zeigen
     ctx.save();ctx.translate(W/2,H*.5);ctx.scale(Z,Z);ctx.translate(-sx,-sy);scene(Q.night,Q.fog);if(nk&&Q.nokv&&!Q.fog)drawVP(Q.night,tt,Q.nokv);if(Q.channel)drawVP(Q.night,tt);drawVessel(Q.night,tt);ctx.restore()}
    else drawVessel(Q.night,tt);
@@ -2012,10 +2027,16 @@ function frame(now){
    if(bino){const Z=Math.max(1,Math.min(40,H*.1/z0));VZ=Z;ctx.save();ctx.translate(W/2,H*.42);ctx.scale(Z,Z);ctx.translate(-x0,-c0);scene(Q.night,Q.fog);drawSign(Q.night,x0,c0,z0,b0);ctx.restore();VZ=1}
    else drawSign(Q.night,x0,c0,z0,b0)}
   else if(Q.kind=='nsig')drawNsig(Q.night,tt);
-  const bv=Q.kind=='ves'&&!Q.night&&Q.v&&dayOf(T[Q.v.k],Q.v.var).some(s=>s.s!='none'),bk=Q.kind=='mark'||Q.kind=='sign'||Q.kind=='bridge'||Q.kind=='nsig'||bv;
-  if(bk&&bino)binoMask(Q.kind=='ves'?null:Q.kind=='mark'?null:Q.kind=='nsig'||nokSign?Q._bb:null);else if(Q.kind!='bridge')bow(Q.night,Q.vd?0:Q.b,Q.fog);{const bb=document.getElementById('bino'),sh=bk;if(bb.hidden==sh)bb.hidden=!sh}hud()}
- requestAnimationFrame(frame);
 }
+function drawInset(){ /* Fernglas-Ausschnitt: Kreis mit der Fernglas-Ansicht, Seite mit der geringsten Überdeckung des Ziels, unter Knopf und Peilungszeile */
+ const k=Q.kind,nokS=Q.cat=='nok'&&k=='sign',cs=Math.min(W,H)*.9;let fy=k=='ves'?H*.5:k=='mark'?H*.6:nokS?HY()-H*.11:k=='sign'?H*.42:HY()-H*.12;fy=Math.max(cs/2,Math.min(H-cs/2,fy));const fx=W/2;
+ const R0=Math.max(44,Math.min(Math.min(W,H)*.28,(W/2-20)/2));
+ const box=k=='ves'&&Q._vb?Q._vb:{x0:(k=='sign'&&!nokS?W*.62:W/2)-W*.04,x1:(k=='sign'&&!nokS?W*.62:W/2)+W*.04,y0:HY()-H*.25,y1:HY()+H*.05};
+ const cand=[[R0+8,Math.min(H-R0-8,R0+28)],[W-R0-8,Math.min(H-R0-8,R0+50)]],ov=([x,y])=>Math.max(0,Math.min(x+R0,box.x1)-Math.max(x-R0,box.x0))*Math.max(0,Math.min(y+R0,box.y1)-Math.max(y-R0,box.y0));
+ const [cx,cy]=ov(cand[0])<=ov(cand[1])?cand[0]:cand[1],d=offCv.width/W;
+ ctx.save();ctx.beginPath();ctx.arc(cx,cy,R0,0,7);ctx.clip();ctx.fillStyle=Q.night?'#05080d':'#cfe0ea';ctx.fillRect(cx-R0,cy-R0,R0*2,R0*2);ctx.drawImage(offCv,(fx-cs/2)*d,(fy-cs/2)*d,cs*d,cs*d,cx-R0,cy-R0,R0*2,R0*2);ctx.restore();
+ ctx.strokeStyle='rgba(232,238,240,.85)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,R0,0,7);ctx.stroke();ctx.strokeStyle='rgba(10,16,22,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,R0+1.5,0,7);ctx.stroke();
+ const fs=Math.max(11,Math.round(R0*.13));ctx.font=`600 ${fs}px Barlow, sans-serif`;ctx.textAlign='center';const ty=cy+R0-fs*.6;ctx.fillStyle='rgba(10,16,22,.6)';const tw=ctx.measureText('Fernglas').width+12;ctx.fillRect(cx-tw/2,ty-fs,tw,fs*1.35);ctx.fillStyle='#e8eef0';ctx.fillText('Fernglas',cx,ty);ctx.textAlign='left'}
 
 /* ================= Seekarte ================= */
 function drawTop(rev){
@@ -2225,6 +2246,7 @@ function drawTop(rev){
 
 /* ================= Bedienung ================= */
 document.querySelectorAll('.seg button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m==mode);b.onclick=()=>{mode=b.dataset.m;try{localStorage.setItem('kvr-trainer-mode',mode)}catch(e){}document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x==b));next()}});
+document.querySelectorAll('#insets input').forEach(i=>{i.checked=(i.value=='1')==INSET;i.onchange=()=>{INSET=i.value=='1';try{localStorage.setItem('kvr-trainer-inset',INSET?'1':'0')}catch(e){}}});
 document.querySelectorAll('#owns input').forEach(i=>{i.checked=OWNSET[i.value];i.onchange=()=>{OWNSET[i.value]=i.checked;try{localStorage.setItem('kvr-trainer-own',JSON.stringify(OWNSET))}catch(e){}}});
 document.querySelectorAll('#fovs input').forEach(i=>{i.checked=FOV[i.value];i.onchange=()=>{FOV[i.value]=i.checked;try{localStorage.setItem('kvr-trainer-fov',JSON.stringify(FOV))}catch(e){}if(typeof drawTop=='function')drawTop(answered)}});
 document.querySelectorAll('#cats input').forEach(i=>{i.checked=cats.has(i.value)});
