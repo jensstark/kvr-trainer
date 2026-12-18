@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.3.12
+KVR-Trainer 2.3.13
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.12</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.13</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -193,7 +193,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.12 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.13 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -882,10 +882,10 @@ function genHH(night){
   ['Ja – auslaufende Sportfahrzeuge dürfen im ganzen Hafen außerhalb der Tonnen fahren','Ja – aber nur unter Segeln','Nein – Sportfahrzeuge müssen immer in der Mitte des Fahrwassers fahren'],
   'Die Erlaubnis, die Flächen südlich des südlichen Tonnenstrichs zu benutzen, gilt für auslaufende Sportfahrzeuge nur im Hauptfahrwasser der Unterelbe <b>von der Einfahrt Rüschkanal bis zur Landesgrenze</b>. Das Köhlfleet mündet weiter elbaufwärts. Bis zum Rüschkanal gilt die allgemeine Regel: nach Möglichkeit rechte Seite halten – elbabwärts also die Nordseite – und die Verkehrswege nicht länger als nötig beanspruchen. Die linke Seite ist nur auf kurzen Strecken zwischen benachbarten Hafenbecken, Einfahrten oder Liegeplätzen zulässig, und nur, wenn die durchgehende Schifffahrt nicht gefährdet wird.',
   `${HVO} § 21 Abs. 1 Satz 1, § 20 Abs. 1 Satz 1 und 2`);
- return mk({C:100,kind:'ves',v:{k:'dg',phi:-25,var:0,hl:'tanker'},b:-20,prompt:'Welchen Abstand musst du mindestens halten?',sit:`Du: Motorboot 10 m, der Auspuff hat keinen Funkenfänger. Auf der Elbe vor Övelgönne, im Hamburger Hafen, kommt dir dieser Tanker entgegen; er zeigt ${night?'zusätzlich ein rotes Rundumlicht':'die Flagge „B“'}.`},
+ return mk({C:100,kind:'ves',v:{k:'dg',phi:-25,var:0,hl:'tanker'},b:-20,prompt:'Welchen Abstand musst du mindestens halten?',sit:`Du: Motorboot 10 m; wie praktisch alle Sportboote hat es keinen Funkenfänger in der Abgasleitung. Auf der Elbe vor Övelgönne, im Hamburger Hafen, kommt dir dieser Tanker entgegen; er zeigt ${night?'zusätzlich ein rotes Rundumlicht':'die Flagge „B“'}.`},
   'Mindestens 30 m',
   ['Mindestens 10 m','Mindestens 100 m','Keinen festen Abstand – nur Sog und Wellenschlag vermeiden'],
-  'Fahrzeuge mit laufenden Verbrennungsmotoren ohne wirksamen Funkenfänger müssen im Hamburger Hafen von Fahrzeugen mit den Sichtzeichen für bestimmte gefährliche Güter (Flagge „B“, nachts rotes Rundumlicht) mindestens 30 m Abstand halten. Die SeeSchStrO verlangt allgemein einen ausreichenden Sicherheitsabstand, besonders wegen Funkenflugs.',
+  'Ein Funkenfänger hält glühende Rußteilchen im Abgas zurück, die Gasdämpfe eines Gefahrgutschiffs entzünden könnten. Fahrzeuge mit laufenden Verbrennungsmotoren ohne wirksamen Funkenfänger müssen im Hamburger Hafen von Fahrzeugen mit den Sichtzeichen für bestimmte gefährliche Güter (Flagge „B“, nachts rotes Rundumlicht) mindestens 30 m Abstand halten. Die SeeSchStrO verlangt allgemein einen ausreichenden Sicherheitsabstand, besonders wegen Funkenflugs.',
   `${HVO} § 20 Abs. 3; SeeSchStrO § 35 Abs. 3, Anlage II.1 Nr. 6`);
 }
 // Marine, Seenotretter, Gefahrgut
