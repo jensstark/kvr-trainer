@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.2.7
+KVR-Trainer 2.2.8
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.2.7</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.2.8</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -188,7 +188,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.2.7 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.2.8 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -829,8 +829,8 @@ const BRIDGE={
  ggw:{m:'Durchfahren erlaubt, mit Gegenverkehr rechnen (§ 25 Abs. 5)',l:[['G',-1,0],['G',1,0],['W',-1,-1]]},
  rv:{m:'Anlage für die Schifffahrt gesperrt',l:[['R',0,-.5],['R',0,.5]]}
 };
-// Hamburger Hafen: Auslaufen aus Rüschkanal und Köhlfleet in das Elbfahrwasser (Hafenverkehrsordnung Hamburg, Stand 2023; Lage nach OpenSeaMap)
-const HVO='Hafenverkehrsordnung Hamburg (HVO)';
+// Hamburger Hafen: Auslaufen aus Rüschkanal und Köhlfleet in das Elbfahrwasser (Hafenverkehrsordnung Hamburg i. d. F. vom 6. August 2019, HmbGVBl. S. 253, §§ 4, 20, 21 gegen den Wortlaut geprüft; Lage nach OpenSeaMap)
+const HVO='Hafenverkehrsordnung Hamburg (HVO, i. d. F. vom 6. 8. 2019)';
 function genHH(night){
  let c=pick(['r1','r2','r3','r4','k1','k2','k3','k4']),mk=(o,ans,others,exp,ref)=>{const opts=shuf([ans,...others]);return mkQ(Object.assign({cat:'hh',chart:'none',night,opts,ans,exp:`<p>${exp}</p><p class="ref">${ref}</p>`},o))};
  const OWNH='Du: Segelyacht 11 m, unter Motor.';const _mk=mk;
@@ -1824,9 +1824,10 @@ function hhScene(night,sc){ // Hamburger Hafen: Landschaft nach rechtweisender P
    if(night){ctx.fillStyle='rgba(255,214,150,.75)';for(let i=0;i<(x1-x0)/30;i++)ctx.fillRect(x0+rn()*(x1-x0),base-3*k-rn()*18*k,1.6,1.6)}}
   else if(it.t=='mole'){const s=seg(it.a0,it.a1);if(!s)continue;ctx.fillStyle=night?'#070b10':'#8b8a82';ctx.fillRect(s[0],base-1.8*k,s[1]-s[0],1.8*k+2)}
   else if(it.t=='lotsen'){const px=X(it.a);if(px<-300||px>W+300)continue;const kk=k,b=base-2*kk; /* Lotsenhaus Seemannshöft, Südansicht (Google-3D): Turm mit Uhr und Pegelanzeige am Westende, zweigeschossiger Backsteinbau mit Walmdach und Gauben, dahinter flacher grauer Neubau, rundes Nebengebäude an der Spitze */
-   const br=night?'#090d12':'#8a3b2a',rf=night?'#070a0e':'#4f565d',tw=7*kk,th=26*kk,tx=px-8*kk,bl=16*kk,bh=8*kk;
-   ctx.fillStyle=night?'#0a0e13':'#9aa1a6';ctx.fillRect(tx+bl*.6,b-7*kk,40*kk,7*kk);ctx.fillStyle=night?'#0a0e13':'#7f868c';ctx.fillRect(tx+bl*.6,b-7.6*kk,40*kk,.8*kk);if(!night){ctx.fillStyle='rgba(0,0,0,.08)';for(let q=0;q<40;q+=1.2)ctx.fillRect(tx+bl*.6+q*kk,b-7*kk,Math.max(.4,.12*kk),7*kk);ctx.fillStyle='#3d4a56';ctx.fillRect(tx+bl*.6+2*kk,b-5.6*kk,36*kk,1.6*kk)} // Nautische Zentrale: Fassade aus Titanzink (Stehfalz), Fensterband
+   const br=night?'#090d12':'#8a3b2a',rf=night?'#070a0e':'#2d2f33',tw=8*kk,th=22*kk,tx=px-12*kk,bl=16*kk,bh=8*kk; /* Maße nach Wikipedia: Turm 8×8 m, 28 m hoch (Schaft 22 m + Haube/Trommel), zweigeschossiger Flügel 16 m, eingeschossiger Flügel mit ausgebautem Dach 24 m; schwarze Dachziegel */
+   ctx.fillStyle=night?'#0a0e13':'#9aa1a6';ctx.fillRect(tx+bl+14*kk,b-7*kk,40*kk,7*kk);ctx.fillStyle=night?'#0a0e13':'#7f868c';ctx.fillRect(tx+bl+14*kk,b-7.6*kk,40*kk,.8*kk);if(!night){ctx.fillStyle='rgba(0,0,0,.08)';for(let q=0;q<40;q+=1.2)ctx.fillRect(tx+bl+14*kk+q*kk,b-7*kk,Math.max(.4,.12*kk),7*kk);ctx.fillStyle='#3d4a56';ctx.fillRect(tx+bl+16*kk,b-5.6*kk,36*kk,1.6*kk)} // Nautische Zentrale: Fassade aus Titanzink (Stehfalz), Fensterband
    ctx.fillStyle=night?'#0a0e13':'#6e4a3c';ctx.beginPath();ctx.ellipse(tx-6*kk,b-2.5*kk,4*kk,2.5*kk,0,Math.PI,0);ctx.fill();ctx.fillRect(tx-10*kk,b-2.5*kk,8*kk,2.5*kk); // rundes Nebengebäude
+   {const x1=tx+bl,l1=24*kk,h1=4.5*kk;ctx.fillStyle=br;ctx.fillRect(x1,b-h1,l1,h1);ctx.fillStyle=rf;ctx.beginPath();ctx.moveTo(x1,b-h1);ctx.lineTo(x1+2*kk,b-h1-4.5*kk);ctx.lineTo(x1+l1-3*kk,b-h1-4.5*kk);ctx.lineTo(x1+l1+.6*kk,b-h1);ctx.fill();const wn=night?'rgba(255,214,150,.85)':'#e9e4d6';ctx.fillStyle=wn;for(let i=0;i<7;i++)if(!night||rn()<.5)ctx.fillRect(x1+1.5*kk+i*3.2*kk,b-h1+1*kk,1.4*kk,2*kk);ctx.fillStyle=night?'#0a0e13':'#d8d2c2';for(let i=0;i<5;i++)ctx.fillRect(x1+3*kk+i*4*kk,b-h1-3*kk,1.3*kk,1.5*kk)} // eingeschossiger Flügel mit ausgebautem Dach
    ctx.fillStyle=br;ctx.fillRect(tx,b-bh,bl,bh);ctx.fillStyle=rf;ctx.beginPath();ctx.moveTo(tx-.6*kk,b-bh);ctx.lineTo(tx+3.5*kk,b-bh-5*kk);ctx.lineTo(tx+bl-3.5*kk,b-bh-5*kk);ctx.lineTo(tx+bl+.6*kk,b-bh);ctx.fill();
    const win=night?'rgba(255,214,150,.85)':'#e9e4d6';ctx.fillStyle=win;for(let r=0;r<2;r++)for(let i=0;i<5;i++)if(!night||rn()<.5)ctx.fillRect(tx+tw/2+1.2*kk+i*2.3*kk,b-bh+1.2*kk+r*3.4*kk,1.3*kk,2*kk);
    ctx.fillStyle=night?'#0a0e13':'#d8d2c2';for(let i=0;i<4;i++)ctx.fillRect(tx+tw/2+1.6*kk+i*2.4*kk,b-bh-3*kk,1.2*kk,1.4*kk); // Gauben
@@ -1837,10 +1838,10 @@ function hhScene(night,sc){ // Hamburger Hafen: Landschaft nach rechtweisender P
     ctx.fillStyle=hc;ctx.fillRect(tx-tw*.42,y0-5.25*kk,tw*.84,.35*kk);ctx.strokeStyle=hc;ctx.lineWidth=Math.max(.5,.12*kk);ctx.beginPath();ctx.moveTo(tx-tw*.42,y0-6.2*kk);ctx.lineTo(tx+tw*.42,y0-6.2*kk);for(let q=0;q<=6;q++){const x=tx-tw*.42+q*tw*.14;ctx.moveTo(x,y0-5.25*kk);ctx.lineTo(x,y0-6.2*kk)}ctx.stroke();
     ctx.fillStyle=night?'#06090c':'#555b61';ctx.fillRect(tx-tw*.16,y0-7.3*kk,tw*.32,2*kk);if(!night){ctx.fillStyle='#e8e8e4';ctx.fillRect(tx-tw*.55,y0-7.9*kk,tw*1.1,.35*kk)}ctx.strokeStyle=night?'#06090c':'#555b61';ctx.beginPath();ctx.moveTo(tx+tw*.25,y0-6.2*kk);ctx.lineTo(tx+tw*.25,y0-8.6*kk);ctx.stroke()}
    ctx.fillStyle=night?'#f2e7c4':'#e7dcc0';ctx.beginPath();ctx.arc(tx,b-th+6.8*kk,tw*.3,0,7);ctx.fill();if(!night){ctx.strokeStyle='#8c6d2e';ctx.lineWidth=Math.max(.6,.25*kk);ctx.stroke()} // Uhr unter der Pegelanzeige
-   const pg=(it.pg||((rn()<.5?'E':'F')+String(Math.floor(rn()*30)).padStart(2,'0'))).split(''),pw=tw*.24; /* Pegelanzeige direkt unter dem Gesims: drei helle Felder zwischen Lisenen mit großen dunklen Zeichen (E = Ebbe, F = Flut, dann Wasserstand in dm, z. B. F06) */
-   for(let i=0;i<3;i++){const x0=tx-tw*.4+i*tw*.29;ctx.fillStyle=night?'#dfe6ea':'#cfd6da';ctx.fillRect(x0,b-th+.6*kk,pw,3*kk);if(kk>1.6){ctx.fillStyle='#2a3a4a';ctx.font=`bold ${Math.max(5,Math.round(2.6*kk))}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(pg[i],x0+pw/2,b-th+2.15*kk)}else{ctx.fillStyle='#2a3a4a';ctx.fillRect(x0+pw*.3,b-th+1.1*kk,pw*.4,2*kk)}}
+   const pgRed=rn()<.15,pg=(it.pg||((rn()<.5?'E':'F')+String(Math.floor(rn()*30)).padStart(2,'0'))).split(''),pw=tw*.24; /* Pegelanzeige direkt unter dem Gesims: drei helle Felder zwischen Lisenen mit großen dunklen Zeichen (E = Ebbe, F = Flut, dann Wasserstand in dm, z. B. F06) */
+   for(let i=0;i<3;i++){const x0=tx-tw*.4+i*tw*.29;ctx.fillStyle=night?'#dfe6ea':'#cfd6da';ctx.fillRect(x0,b-th+.6*kk,pw,3*kk);if(kk>1.6){ctx.fillStyle=pgRed?'#c0392b':'#1a1c1e';ctx.font=`bold ${Math.max(5,Math.round(2.6*kk))}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(pg[i],x0+pw/2,b-th+2.15*kk)}else{ctx.fillStyle='#2a3a4a';ctx.fillRect(x0+pw*.3,b-th+1.1*kk,pw*.4,2*kk)}}
    ctx.textAlign='left';ctx.textBaseline='alphabetic';
-   if(night){ctx.fillStyle=win;ctx.fillRect(tx+bl*.6+2*kk,b-4.5*kk,30*kk,.9*kk)}
+   if(night){ctx.fillStyle=win;ctx.fillRect(tx+bl+16*kk,b-4.5*kk,30*kk,.9*kk)}
    const boats=['#f0efe9','#e0662f','#f0efe9','#e0662f'];for(let i=0;i<4;i++){const bx=tx+bl+46*kk+i*9*kk,c=night?'#090d12':boats[i];ctx.fillStyle=c;ctx.fillRect(bx,base-2.2*kk,8*kk,2.2*kk);ctx.fillStyle=night?'#090d12':'#f4f2ec';ctx.fillRect(bx+2*kk,base-4.4*kk,3.5*kk,2.2*kk);if(night){ctx.fillStyle='rgba(255,214,150,.7)';ctx.fillRect(bx+3*kk,base-3.8*kk,1.5,1.5)}}}
   else if(it.t=='loader'){const px=X(it.a);if(px<-200||px>W+200)continue;ctx.strokeStyle=night?'#0b1016':'#4b4f54';ctx.lineWidth=Math.max(1,.5*k);const h=it.h*k,w=10*k,y=base-3*k; /* Verladeanlage am Köhlfleet: Stahlgerüst mit Ausleger */
    ctx.beginPath();for(let i=0;i<=4;i++){ctx.moveTo(px-w/2+i*w/4,y);ctx.lineTo(px-w/2+i*w/4,y-h)}for(let j=0;j<=6;j++){ctx.moveTo(px-w/2,y-j*h/6);ctx.lineTo(px+w/2,y-j*h/6)}for(let j=0;j<6;j++){ctx.moveTo(px-w/2,y-j*h/6);ctx.lineTo(px+w/2,y-(j+1)*h/6)}ctx.moveTo(px+w/2,y-h*.75);ctx.lineTo(px+w/2+22*k,y-h*.55);ctx.moveTo(px-w/2,y-h*.75);ctx.lineTo(px-w/2-12*k,y-h*.6);ctx.stroke();ctx.fillStyle=night?'#0b1016':'#5a5f64';ctx.fillRect(px-w*.7,y-h*.4,w*1.4,6*k)}
