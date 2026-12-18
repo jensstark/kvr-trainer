@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.2.15
+KVR-Trainer 2.2.16
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.2.15</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.2.16</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -188,7 +188,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.2.15 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.2.16 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1855,10 +1855,11 @@ function hhScene(night,sc){ // Hamburger Hafen: Landschaft nach rechtweisender P
     for(const [f,w] of [[.62,2.4],[.7,2.4],[.78,2],[.86,2]]){const yy=b-mh*f;ctx.moveTo(mx-w*kk,yy);ctx.lineTo(mx+w*kk,yy);ctx.moveTo(mx-w*kk,yy-.6*kk);ctx.lineTo(mx-w*kk,yy+.6*kk);ctx.moveTo(mx+w*kk,yy-.6*kk);ctx.lineTo(mx+w*kk,yy+.6*kk)}ctx.moveTo(mx,b-mh);ctx.lineTo(mx,b-mh-3*kk);ctx.stroke();
     if(night){ctx.fillStyle='#ff4b3e';ctx.fillRect(mx-.6,b-mh-3*kk,1.4,1.4);ctx.fillRect(mx-.6,b-mh*.5,1.4,1.4)}}
    ctx.fillStyle=night?'#0a0e13':'#6e4a3c';ctx.beginPath();ctx.ellipse(tx-6*kk,b-2.5*kk,4*kk,2.5*kk,0,Math.PI,0);ctx.fill();ctx.fillRect(tx-10*kk,b-2.5*kk,8*kk,2.5*kk); // rundes Nebengebäude
-   {const x1=tx+bl,l1=24*kk,h1=4.5*kk;ctx.fillStyle=br;ctx.fillRect(x1,b-h1,l1,h1);ctx.fillStyle=rf;ctx.beginPath();ctx.moveTo(x1,b-h1);ctx.lineTo(x1+2*kk,b-h1-4.5*kk);ctx.lineTo(x1+l1-3*kk,b-h1-4.5*kk);ctx.lineTo(x1+l1+.6*kk,b-h1);ctx.fill();const wn=night?'rgba(255,214,150,.85)':'#e9e4d6';ctx.fillStyle=wn;for(let i=0;i<7;i++)if(!night||rn()<.5)ctx.fillRect(x1+1.5*kk+i*3.2*kk,b-h1+1*kk,1.4*kk,2*kk);ctx.fillStyle=night?'#0a0e13':'#d8d2c2';for(let i=0;i<5;i++)ctx.fillRect(x1+3*kk+i*4*kk,b-h1-3*kk,1.3*kk,1.5*kk)} // eingeschossiger Flügel mit ausgebautem Dach
-   ctx.fillStyle=br;ctx.fillRect(tx,b-bh,bl,bh);ctx.fillStyle=rf;ctx.beginPath();ctx.moveTo(tx-.6*kk,b-bh);ctx.lineTo(tx+3.5*kk,b-bh-5*kk);ctx.lineTo(tx+bl-3.5*kk,b-bh-5*kk);ctx.lineTo(tx+bl+.6*kk,b-bh);ctx.fill();
-   const win=night?'rgba(255,214,150,.85)':'#e9e4d6';ctx.fillStyle=win;for(let r=0;r<2;r++)for(let i=0;i<5;i++)if(!night||rn()<.5)ctx.fillRect(tx+tw/2+1.2*kk+i*2.3*kk,b-bh+1.2*kk+r*3.4*kk,1.3*kk,2*kk);
-   ctx.fillStyle=night?'#0a0e13':'#d8d2c2';for(let i=0;i<4;i++)ctx.fillRect(tx+tw/2+1.6*kk+i*2.4*kk,b-bh-3*kk,1.2*kk,1.4*kk); // Gauben
+   {const L=40*kk,x0=tx,eh=bh; /* EIN Gebäude (Google-Earth-Draufsicht): durchgehender Backsteinbau östlich des Turms mit langem Walmdach aus schwarzen Ziegeln und Gaubenreihe; am Turm ein vorspringender Kopfbau */
+    ctx.fillStyle=br;ctx.fillRect(x0,b-eh,L,eh);ctx.fillStyle=rf;ctx.beginPath();ctx.moveTo(x0-.6*kk,b-eh);ctx.lineTo(x0+4*kk,b-eh-5*kk);ctx.lineTo(x0+L-4*kk,b-eh-5*kk);ctx.lineTo(x0+L+.6*kk,b-eh);ctx.fill();
+    ctx.fillStyle=br;ctx.fillRect(x0,b-eh-.6*kk,9*kk,eh+.6*kk);ctx.fillStyle=rf;ctx.beginPath();ctx.moveTo(x0-.6*kk,b-eh-.6*kk);ctx.lineTo(x0+4.5*kk,b-eh-5.8*kk);ctx.lineTo(x0+9.6*kk,b-eh-.6*kk);ctx.fill(); // Kopfbau am Turm
+    const wn=night?'rgba(255,214,150,.85)':'#e9e4d6';ctx.fillStyle=wn;for(let r=0;r<2;r++)for(let q=0;q<13;q++){const x=x0+tw/2+1*kk+q*2.75*kk;if(x>x0+L-1.5*kk)break;if(!night||rn()<.5)ctx.fillRect(x,b-eh+1.2*kk+r*3.4*kk,1.3*kk,2*kk)}
+    ctx.fillStyle=night?'#0a0e13':'#d8d2c2';for(let q=0;q<8;q++)ctx.fillRect(x0+11*kk+q*3.6*kk,b-eh-3*kk,1.3*kk,1.5*kk)} // Gauben
    ctx.fillStyle=br;ctx.fillRect(tx-tw/2,b-th,tw,th);ctx.fillStyle=night?'#070a0e':'#6b2f22';ctx.fillRect(tx-tw*.56,b-th-.6*kk,tw*1.12,.8*kk); // Backsteinschaft mit Gesims
    { /* Turmabschluss nach Foto: geschweifte dunkle Kupferhaube über dem Gesims, darauf achteckige Trommel mit Galerie und Geländer, Aufbau mit Radar */
     const hc=night?'#070a0e':'#3f454b',hd=night?'#06090c':'#2f3439',y0=b-th-.6*kk;ctx.fillStyle=hc;ctx.beginPath();ctx.moveTo(tx-tw*.58,y0);ctx.quadraticCurveTo(tx-tw*.5,y0-1.6*kk,tx-tw*.38,y0-2.4*kk);ctx.lineTo(tx+tw*.38,y0-2.4*kk);ctx.quadraticCurveTo(tx+tw*.5,y0-1.6*kk,tx+tw*.58,y0);ctx.fill();
