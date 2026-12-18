@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.1.5
+KVR-Trainer 2.1.6
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.1.5</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.1.6</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -188,7 +188,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.1.5 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.1.6 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -834,7 +834,7 @@ const HVO='Hafenverkehrsordnung Hamburg (HVO)';
 function genHH(night){
  let c=pick(['r1','r2','r3','r4','k1','k2','k3','k4']),mk=(o,ans,others,exp,ref)=>{const opts=shuf([ans,...others]);return mkQ(Object.assign({cat:'hh',chart:'none',night,opts,ans,exp:`<p>${exp}</p><p class="ref">${ref}</p>`},o))};
  const OWNH='Du: Segelyacht 11 m, unter Motor.';const _mk=mk;
- mk=(o,...r)=>_mk(Object.assign({shore:{s:1+Math.floor(Math.random()*50),p:c[0]=='k'}},o),...r); // Köhlfleet: Lotsenhaus Seemannshöft am Nordufer gegenüber // gegenüberliegendes Elbufer im Bild
+ mk=(o,...r)=>_mk(Object.assign({shore:{s:1+Math.floor(Math.random()*50),p:c[0]=='k'}},c[0]=='r'?{posts:[{b:-18,d:104,h:4,c:'G'},{b:20,d:59,h:4,c:'Or'},{b:31,d:119,h:6,c:'R',ch:'Iso'}]}:{},o),...r); // Rüschkanal: F.G und F.Or auf Pfählen, Unterfeuer Iso.R.4s am Molenkopf (Lage nach OSM, Standort kurz vor der Einfahrt im Kanal) // Köhlfleet: Lotsenhaus Seemannshöft am Nordufer gegenüber // gegenüberliegendes Elbufer im Bild
  if(c=='r1')return mk({C:0,kind:'ves',v:{k:'power_big',phi:-35,var:0,hl:'big'},b:55,prompt:'Wer hat Vorrang?',sit:`${OWNH} Du läufst aus dem Rüschkanal (Finkenwerder) nach Norden in die Elbe aus. Von Steuerbord kommt elbabwärts ein Containerschiff.`},
   'Das Containerschiff – Fahrzeuge im Hauptfahrwasser haben Vorrang vor Fahrzeugen aus sonstigen Verkehrsflächen',
   ['Du – er kommt von deiner Steuerbordseite, du von seiner Backbordseite: er muss ausweichen','Du – Fahrzeuge, die einen Hafen verlassen, haben Vorrang','Keiner – beide ändern den Kurs nach Steuerbord'],
@@ -850,7 +850,7 @@ function genHH(night){
   ['Nein – im Hamburger Hafen ist Segeln verboten','Ja – als Segelfahrzeug müssen Maschinenfahrzeuge dir ausweichen','Nur zwischen den Tonnen des Fahrwassers'],
   'Segelfahrzeuge, die kreuzen müssen, dürfen die durchgehende Schifffahrt nicht behindern. Im Hamburger Hafen gelten alle Verkehrsflächen als Fahrwasser im Sinne der SeeSchStrO; dort hat die dem Fahrwasser folgende Schifffahrt Vorfahrt, und wer kreuzt oder quert, darf sie nicht behindern. Die KVR-Regel „Maschine weicht Segel“ hilft dir hier also nicht.',
   `${HVO} § 21 Abs. 1 Satz 2, § 4 Abs. 2; SeeSchStrO § 25 Abs. 1 und 2`);
- if(c=='r4')return mk({C:0,kind:'plain',night:true,prompt:'Was ist das für ein Feuer, und was folgt daraus für dich?',sit:`${OWNH} Nachts, Ausfahrt Rüschkanal. Laut Seekarte steht auf dem östlichen Molenkopf der Einfahrt ein rotes Feuer Iso.R.4s (6 m); rund 1 km westlich steht auf 32 m ein zweites rotes Feuer mit derselben Kennung.`},
+ if(c=='r4')return mk({C:0,b:14,kind:'plain',night:true,prompt:'Was ist das für ein Feuer, und was folgt daraus für dich?',sit:`${OWNH} Nachts, Ausfahrt Rüschkanal. Laut Seekarte steht auf dem östlichen Molenkopf der Einfahrt ein rotes Feuer Iso.R.4s (6 m); rund 1 km westlich steht auf 32 m ein zweites rotes Feuer mit derselben Kennung.`},
   'Unterfeuer der Richtfeuerlinie Finkenwerder (273°): Talfahrer steuern auf dieser Linie in Richtung der Einfahrt – achte beim Auslaufen besonders auf Schiffe von Osten',
   ['Backbord-Molenfeuer des Rüschkanals – beim Auslaufen an Backbord lassen','Sperrfeuer – das Auslaufen ist verboten, solange es brennt','Feuer eines Ankerliegers vor der Einfahrt'],
   'Laut Seekarte (OpenSeaMap) steht auf dem östlichen Molenkopf das <b>Unterfeuer Finkenwerder</b>, Iso.R.4s, 6 m; das <b>Oberfeuer</b> steht rund 1 km westlich auf 32 m Höhe. Die Leitlinie 273° führt elbabwärts fahrende Schiffe aus Richtung Teufelsbrück in Richtung dieser Stelle. Beim Auslaufen also besonders nach Osten schauen: Talfahrer kommen von dort auf die Einfahrt zu, bevor sie dem Fahrwasserverlauf folgen. Die Angaben stammen aus OpenSeaMap; maßgeblich sind amtliche Seekarte und Leuchtfeuerverzeichnis.',
@@ -1800,6 +1800,15 @@ function drawMark(night,tt,x=W/2,base=HY()+H*.12,hb=H*.32,mk=Q.m){
   c.globalCompositeOperation='source-atop';const gr=c.createLinearGradient(x-w/2,0,x+w/2,0);gr.addColorStop(0,'rgba(0,0,0,.18)');gr.addColorStop(.3,'rgba(255,255,255,.22)');gr.addColorStop(.45,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(0,0,0,.4)');c.fillStyle=gr;c.fillRect(ox0,oy0,ow,oh);
   ctx.globalAlpha=.95;ctx.drawImage(oc,ox0,oy0,ow,oh);ctx.globalAlpha=1}
 }
+function drawPosts(night,tt){ // Feuer auf Pfählen im Wasser an der Einfahrt (Lage nach OSM); b relativ zum eigenen Kurs, d in m
+ const FF=(W/2)/Math.tan(25*R),cb=Q.vd?0:(Q.b||0);
+ for(const p of [...Q.posts].sort((a,b)=>b.d-a.d)){const rel=n180(p.b-cb);if(Math.abs(rel)>40)continue;const d=p.d*Math.cos(rel*R),x=W/2+FF*Math.tan(rel*R),y0=HY()+FF*2/d,y1=HY()+FF*(2-p.h)/d,w=Math.max(2,FF*.35/d);
+  ctx.fillStyle=night?'#05080c':'#3a3f44';ctx.fillRect(x-w/2,y1,w,y0-y1);if(!night){ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(x-w/2,y0-2,w,2)}
+  const on=p.ch=='Iso'?((tt%4)<2):true,col={G:'#3ddc84',R:'#ff4b3e',Or:'#ffa133'}[p.c];
+  ctx.fillStyle=night?'#05080c':'#2b2f33';ctx.fillRect(x-w*.9,y1-w*1.4,w*1.8,w*1.4); // Laterne
+  if(night&&on){const r=Math.max(3,FF*.25/d),g=ctx.createRadialGradient(x,y1-w*.7,0,x,y1-w*.7,r*4);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y1-w*.7,r*4,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y1-w*.7,r*.5,0,7);ctx.fill()}
+  else if(!night){ctx.fillStyle=col;ctx.fillRect(x-w*.5,y1-w*1.1,w,w*.6)}}
+}
 function hhShore(night,sh){ // Hafenufer: Kaje, Hallen, Tanks, Werft- und Containerbrücken; Abstand rund 450 m
  const hy=HY(),F=(W/2)/Math.tan(25*R),k=F/450;let r=((sh&&sh.s)||1)*9301+49297;const rn=()=>(r=(r*9301+49297)%233280)/233280;
  ctx.fillStyle=night?'#070b10':'#6f746f';ctx.fillRect(0,hy-3*k,W,3*k+1); // Kaje
@@ -1888,7 +1897,7 @@ function frame(now){
     let Z=Z0;if(Zf>=Z0*.8||Q._sig.hidden&&vb){Z=Q._sig.hidden?Math.max(1,Zf):Math.min(Zf,Z0*1.6);sx=(vb.x0+vb.x1)/2;sy=(vb.y0+vb.y1)/2}VZ=Z; // verdeckte Signale: ganzes Fahrzeug zeigen
     ctx.save();ctx.translate(W/2,H*.5);ctx.scale(Z,Z);ctx.translate(-sx,-sy);scene(Q.night,Q.fog);if(nk&&Q.nokv&&!Q.fog)drawVP(Q.night,tt,Q.nokv);if(Q.channel)drawVP(Q.night,tt);drawVessel(Q.night,tt);ctx.restore()}
    else drawVessel(Q.night,tt);
-   if(Q.flare&&Q._vb){const vb=Q._vb,cx=(vb.x0+vb.x1)/2,top=vb.y0;for(let i=0;i<2;i++){const ph=((tt/1000+i*2.3)%4.6)/4.6,x=cx+(i?.25:-.2)*(vb.x1-vb.x0),y=top-H*.08-H*.25*Math.sin(Math.min(1,ph*1.6)*Math.PI/2)+ph*H*.08,a=ph<.85?1:(1-ph)/.15; // Leuchtkugeln mit weißen Sternen, steigen und sinken langsam
+   if(Q.flare&&Q._vb){const vb=Q._vb,cx=(vb.x0+vb.x1)/2,top=vb.y0;for(let i=0;i<2;i++){const ph=((tt+i*2.3)%4.6)/4.6,x=cx+(i?.25:-.2)*(vb.x1-vb.x0),y=top-H*.08-H*.25*Math.sin(Math.min(1,ph*1.6)*Math.PI/2)+ph*H*.08,a=ph<.85?1:(1-ph)/.15; // Leuchtkugeln mit weißen Sternen, steigen und sinken langsam
     ctx.save();ctx.globalAlpha=Math.max(0,a);const g=ctx.createRadialGradient(x,y,0,x,y,22);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,22,0,7);ctx.fill();ctx.fillStyle='#fff';for(let k=0;k<6;k++){const an=k*Math.PI/3+ph*2,r=9+ph*14;ctx.beginPath();ctx.arc(x+Math.cos(an)*r,y+Math.sin(an)*r,2.2,0,7);ctx.fill()}ctx.restore()}}}
   else if(Q.kind=='mark'){const d=Q.rev?105/Q.rev.sc:700,F=(W/2)/Math.tan(25*R),b0=HY()+F*2/d,h0=Math.max(4,F*5.5/d);
    if(bino&&Q.night)drawMark(Q.night,tt);else if(bino){const Z=Math.max(1,Math.min(40,H*.32/h0));VZ=Z;ctx.save();ctx.translate(W/2,H*.6);ctx.scale(Z,Z);ctx.translate(-W/2,-(b0-h0*.5));scene(Q.night,Q.fog);if(Q.rev&&Q.rev.bg)drawRevBg(Q.night);drawMark(Q.night,tt,W/2,b0,h0);ctx.restore();VZ=1} // Fernglas: ganze Szene vergrößert, Tonne an ihrem Platz vor Kimm und Küste
@@ -1905,6 +1914,7 @@ function frame(now){
    else drawSign(Q.night,x0,c0,z0,b0)}
   else if(Q.kind=='nsig')drawNsig(Q.night,tt);
   const bv=Q.kind=='ves'&&!Q.night&&Q.v&&dayOf(T[Q.v.k],Q.v.var).some(s=>s.s!='none'),bk=Q.kind=='mark'||Q.kind=='sign'||Q.kind=='bridge'||Q.kind=='nsig'||bv;
+  if(Q.posts&&!(bk&&bino))drawPosts(Q.night,tt);
   if(bk&&bino)binoMask(Q.kind=='ves'?null:Q.kind=='mark'?null:Q.kind=='nsig'||nokSign?Q._bb:null);else if(Q.kind!='bridge')bow(Q.night,Q.vd?0:Q.b,Q.fog);{const bb=document.getElementById('bino'),sh=bk;if(bb.hidden==sh)bb.hidden=!sh}hud()}
  requestAnimationFrame(frame);
 }
