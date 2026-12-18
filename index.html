@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.3.3
+KVR-Trainer 2.3.4
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.3</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.4</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -193,7 +193,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.3 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.4 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1724,7 +1724,19 @@ function drawVessel(night,tt){
   if(hk=='tanker'){push(dep(5,0)+EPS,()=>box(-36,56,-1.2,1.2,5,6.4,'#8d8a80'));push(dep(0,0)+EPS,()=>box(-2,2,-9,9,5,6.6,'#9a968c'))} // Rohrleitungsbrücke und Ladeleitungen mittschiffs
   if(hk=='sar'&&!night){   for(const sg of [-1,1])if(faces(0,sg,4,sg*3))push(Math.max(...[[11.5,3],[11.5,-3],[-11.5,3],[-11.5,-3]].map(q=>dep(...q)))+.5,()=>{const hb2=HULL.sar[0].b/2,la=sg>0?1.5:7.5,lb=sg>0?7.5:1.5,A=P(la,sg*hb2,1.45),B=P(lb,sg*hb2,1.45),C=P(la,sg*hb2,.45); // Schriftzug SAR auf der Bordwand, lesbar von der jeweiligen Seite
     if(Math.hypot(B[0]-A[0],B[1]-A[1])<6)return;ctx.save();ctx.transform((B[0]-A[0])/100,(B[1]-A[1])/100,(C[0]-A[0])/30,(C[1]-A[1])/30,A[0],A[1]);ctx.fillStyle='#d6452b';ctx.font='800 34px Barlow, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('SAR',50,16);ctx.restore()})}
-  if(hk=='minehunter'){push(dep(20,0)+EPS,()=>box(19,21,-.8,.8,3.4,4.6,'#6f767c'));push(dep(6,0)+2*EPS,()=>box(5,8,-1.6,1.6,10.5,11.6,'#8f969c'))} /* Geschütz auf dem Vorschiff, Radarplattform auf dem Brückendeck */
+  if(hk=='minehunter'){const G1='#8f969c',G2='#6f767c',G3='#5a6066',NB=night?NS:null,c=x=>NB||x; /* Minenjagdboot nach Foto M 1067: Geschütz vorn, Brücke mit Fensterband und Nock, Gittermast mit Rahen und Radar, Peitschenmast, Abgasschacht, Kran und Boot achtern, Reling */
+   push(dep(19.5,0)+EPS,()=>{box(18.6,20.4,-.9,.9,3.4,4.4,c(G2));box(19.3,22.3,-.12,.12,4.1,4.3,c(G3))}); // 27-mm-Geschütz
+   push(dep(9,0)+2*EPS,()=>{box(11.8,12.2,-3.6,3.6,9.2,10.6,c(G1));box(3,12,-3.4,3.4,10.5,10.8,c(G3))}); // Brückennock und Dachkante
+   push(dep(11.95,0)+3*EPS,()=>{if(night)return;for(const sg of [-1,1]){}const fr=[[12.02,-3.2],[12.02,3.2]];ctx.fillStyle='#25313c';const q=[P(12.02,-3.1,10.1),P(12.02,3.1,10.1),P(12.02,3.1,9.1),P(12.02,-3.1,9.1)];ctx.beginPath();ctx.moveTo(...q[0]);for(const v of q.slice(1))ctx.lineTo(...v);ctx.fill()}); // Fensterband vorn
+   for(const sg of [-1,1])if(faces(0,sg,4,sg*3))push(dep(7,sg*3.5)+3*EPS,()=>{if(night)return;ctx.fillStyle='#25313c';const t=sg*3.42,q=[P(4,t,10.1),P(11.6,t,10.1),P(11.6,t,9.1),P(4,t,9.1)];ctx.beginPath();ctx.moveTo(...q[0]);for(const v of q.slice(1))ctx.lineTo(...v);ctx.fill();ctx.fillStyle='#1f262d';for(let l=-12;l<2;l+=2.2){const r=[P(l,sg*3.62,6.2),P(l+.8,sg*3.62,6.2),P(l+.8,sg*3.62,5.6),P(l,sg*3.62,5.6)];ctx.beginPath();ctx.moveTo(...r[0]);for(const v of r.slice(1))ctx.lineTo(...v);ctx.fill()}}); // Fensterband seitlich, Fenster im Deckshaus
+   push(dep(-4,0)+3*EPS,()=>{const L=c(G3);box(-4.6,-4.3,-1.3,-1,10.5,18.5,L);box(-4.6,-4.3,1,1.3,10.5,18.5,L);box(-3.4,-3.1,-.15,.15,10.5,18.5,L);for(const h of [12.5,14.5,16.5])box(-4.6,-3.1,-1.3,1.3,h,h+.15,L);box(-4.2,-3.8,-3.6,3.6,16.4,16.6,L);box(-5.4,-2.6,-1.4,1.4,18.5,18.8,L);box(-4.6,-3.4,-.25,.25,19.3,19.5,c('#e6e6e2'))}); // Gittermast mit Rah, Plattform, Radarantenne
+   push(dep(10.5,0)+3*EPS,()=>box(10.4,10.6,-.08,.08,10.8,21,c(G3))); // Peitschenmast über der Brücke
+   push(dep(-9,0)+2*EPS,()=>box(-11,-7.5,-1.3,1.3,7.5,9.4,c(G2))); // Abgasschacht
+   push(dep(-19,0)+2*EPS,()=>{box(-20.6,-20.1,-.3,.3,3.4,8.2,c(G3));box(-20.4,-15,-.12,.12,7.8,8.1,c(G3))}); // Kran
+   push(dep(-24,-1)+2*EPS,()=>box(-25.5,-21.5,-2.6,-.4,3.4,4.3,c('#2b2f33'))); // Boot achtern
+   for(const sg of [-1,1])push(dep(0,sg*4.4)+EPS,()=>{if(night)return;ctx.strokeStyle='#cfd3d6';ctx.lineWidth=Math.max(.5,KS(0,sg*4.4)*.05);ctx.beginPath();const A=P(-26,sg*4.3,4.4),B=P(-13,sg*4.3,4.4),C=P(15,sg*4.2,4.6),D=P(24,sg*3,4.8);ctx.moveTo(...A);ctx.lineTo(...B);ctx.moveTo(...C);ctx.lineTo(...D);ctx.stroke()}); // Reling
+   if(!night)for(const sg of [-1,1])if(faces(0,sg,4,sg*3))push(dep(18,sg*4.6)+.5,()=>{const hb2=4.55,la=sg>0?15:21.5,lb=sg>0?21.5:15,A=P(la,sg*hb2,2.9),B=P(lb,sg*hb2,2.9),C=P(la,sg*hb2,1.6);if(Math.hypot(B[0]-A[0],B[1]-A[1])<8)return;ctx.save();ctx.transform((B[0]-A[0])/100,(B[1]-A[1])/100,(C[0]-A[0])/30,(C[1]-A[1])/30,A[0],A[1]);ctx.fillStyle='#f2f2ee';ctx.font='700 30px Barlow, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('M 1067',50,16);ctx.restore()}); // Kennung am Bug
+  }
    if(hk=='frigate'){push(dep(14,0)+2*EPS,()=>box(11,17,-2.2,2.2,19,24,'#8f969c'));push(dep(-14,0)+EPS,()=>box(-18,-8,-2.5,2.5,13,17,'#8f969c'));push(dep(36,0)+EPS,()=>box(34,38,-1.6,1.6,6,7.8,'#8f969c'))} // Hangar/Schornstein und Geschütz
   if(hk=='trawler')push(dep(-33,0)+EPS,()=>{for(const sg of [-1,1])box(-34,-32.8,sg*5.6-.6,sg*5.6+.6,5,15,night?NS:'#e0a526');box(-34,-32.8,-6.2,6.2,14,15.2,night?NS:'#e0a526')}); // Heckgalgen
   if(v.k=='trawl_big'&&!night)push(dep(-55,0),()=>line([[-33.4,0,14],[-75,0,-1]]));
