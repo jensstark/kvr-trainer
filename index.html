@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.3.6
+KVR-Trainer 2.3.7
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.6</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.7</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -193,7 +193,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.6 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.7 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1985,6 +1985,10 @@ function drawBridge(night){ /* Bewegliche Brücke nach dem Vorbild der Lindaunis
  /* Signallaternen am rechten Pfeiler der Durchfahrt; mit Fernglas groß in der Bildmitte */
  const z=bino?Math.max(10,W*.018):Math.max(2.5,k*.5),bx=bino?W/2:qx-1.2*k,by=bino?H*.42:deck-3.2*k; /* wie an der Lindaunisbrücke: Signalmast auf dem Pfeiler am Ende der Klappe, Laternen nebeneinander über dem Überbau */
  if(!bino){ctx.fillStyle=night?'#0b1118':'#2b2f33';ctx.fillRect(bx-.25*k,by,.5*k,yW-by-(yW-deck)*.2)}
+ if(!bino&&!night){const sx=qx+1.6*k,sy=deck-4*k,sw=1.8*k,sh=1.8*k; /* rechts daneben Tafel „Ankern verboten“: weiß mit rotem Rand, schwarzer Anker, roter Schrägbalken */
+  ctx.fillStyle='#2b2f33';ctx.fillRect(sx+sw/2-.15*k,sy+sh,.3*k,deck-sy-sh);ctx.fillStyle='#d32f2f';ctx.fillRect(sx,sy,sw,sh);ctx.fillStyle='#fff';ctx.fillRect(sx+sw*.1,sy+sh*.1,sw*.8,sh*.8);
+  const ax=sx+sw/2,ay=sy+sh/2,u=sw*.3;ctx.strokeStyle='#111';ctx.lineWidth=Math.max(1,u*.18);ctx.beginPath();ctx.moveTo(ax,ay-u*.9);ctx.lineTo(ax,ay+u*.8);ctx.moveTo(ax-u*.45,ay-u*.55);ctx.lineTo(ax+u*.45,ay-u*.55);ctx.moveTo(ax-u*.8,ay+u*.2);ctx.quadraticCurveTo(ax-u*.6,ay+u*.9,ax,ay+u*.8);ctx.quadraticCurveTo(ax+u*.6,ay+u*.9,ax+u*.8,ay+u*.2);ctx.stroke();ctx.beginPath();ctx.arc(ax,ay-u*1.05,u*.18,0,7);ctx.stroke();
+  ctx.strokeStyle='#d32f2f';ctx.lineWidth=Math.max(1,sw*.12);ctx.beginPath();ctx.moveTo(sx+sw*.15,sy+sh*.15);ctx.lineTo(sx+sw*.85,sy+sh*.85);ctx.stroke()}
  ctx.fillStyle=night?'#111':'#333';ctx.fillRect(bx-z*2.2,by-z*1.6,z*4.4,z*4);
  for(const [c,dx,dy] of BRIDGE[Q.br].l){const x=bx+dx*z*1.1,y=by+z*.8+dy*z*1.6;if(night)glow(x,y,COL[c],Math.max(3,z*.35));else{ctx.fillStyle=COL[c];ctx.beginPath();ctx.arc(x,y,z*.45,0,7);ctx.fill()}}
 }
