@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.2.8
+KVR-Trainer 2.2.9
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.2.8</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.2.9</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -188,7 +188,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.2.8 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.2.9 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -850,11 +850,11 @@ function genHH(night){
   ['Nein – im Hamburger Hafen ist Segeln verboten','Ja – als Segelfahrzeug müssen Maschinenfahrzeuge dir ausweichen','Nur zwischen den Tonnen des Fahrwassers'],
   'Segelfahrzeuge, die kreuzen müssen, dürfen die durchgehende Schifffahrt nicht behindern. Im Hamburger Hafen gelten alle Verkehrsflächen als Fahrwasser im Sinne der SeeSchStrO; dort hat die dem Fahrwasser folgende Schifffahrt Vorfahrt, und wer kreuzt oder quert, darf sie nicht behindern. Die KVR-Regel „Maschine weicht Segel“ hilft dir hier also nicht.',
   `${HVO} § 21 Abs. 1 Satz 2, § 4 Abs. 2; SeeSchStrO § 25 Abs. 1 und 2`);
- if(c=='r4')return mk({C:273,b:0,kind:'plain',night:true,prompt:'Was sind das für Feuer, und was folgt daraus für dich?',sit:`${OWNH} Nachts auf der Elbe vor Övelgönne, du fährst elbabwärts Richtung Finkenwerder. Genau voraus siehst du zwei rote Feuer senkrecht übereinander, beide mit der Kennung Iso.R.4s; das obere steht deutlich weiter weg.`},
-  'Richtfeuerlinie Finkenwerder (272,6°): Unter- und Oberfeuer in Linie markieren die Fahrwasserachse der Talfahrt – auf dieser Linie fahren die großen Schiffe, halte dich als Sportfahrzeug außerhalb und an deiner Steuerbordseite des Fahrwassers',
+ if(c=='r4')return mk({C:273,b:0,kind:'plain',night:true,prompt:'Was sind das für Feuer, und was folgt daraus für dich?',sit:`${OWNH} Nachts auf der Elbe querab der Köhlfleet-Mündung, kurz vor Teufelsbrück; du fährst elbabwärts. Genau voraus siehst du (im Fernglas) zwei rote Feuer mit der Kennung Iso.R.4s senkrecht übereinander, darunter ein festes rotes; das obere Iso-Feuer steht deutlich weiter weg.`},
+  'Richtfeuerlinie Finkenwerder (272,6°): Unter- und Oberfeuer in Linie markieren die Fahrwasserachse der Talfahrt – auf dieser Linie fahren die großen Schiffe, halte dich so weit rechts wie möglich (Nordseite) und frei von der Linie',
   ['Ein manövrierbehindertes oder manövrierunfähiges Fahrzeug – zwei rote Lichter übereinander','Backbord-Molenfeuer des Rüschkanals – an Backbord lassen und einlaufen','Sperrfeuer – die Weiterfahrt elbabwärts ist verboten, solange sie brennen'],
-  'Unterfeuer (15 m, roter Stahlmast an der Ostseite der Einfahrt Rüschkanal) und Oberfeuer (32 m, auf dem Airbus-Gebäude, rund 1 km dahinter) sind <b>Richtfeuer</b> mit Doppel-Signalscheinwerfern, Kennung beide Iso.R.4s, Leitlinie 272,6°. Stehen beide senkrecht übereinander, bist du auf der Linie. Steht das Oberfeuer rechts vom Unterfeuer, bist du nördlich der Linie, steht es links, südlich. Die Linie führt die Talfahrt von Athabaskakai bis zur Richtfeuerlinie Wittenbergen–Tinsdal. Zwei rote Lichter eines manövrierunfähigen Fahrzeugs wären <b>feste Rundumlichter</b>, keine Iso-Kennung. Das Molenfeuer der Einfahrt ist das feste rote Feuer F.R in 6 m Höhe unten am selben Mast. Im Hamburger Hafen gilt Rechtsfahrgebot; die Großschifffahrt auf der Leitlinie hat Vorrang.',
-  'deutsche-leuchtfeuer.de (Richtfeuerlinie Finkenwerder, B1574/B1574.1); leuchtfeuer.info; '+HVO+' § 20 Abs. 1 und 4');
+  'Unterfeuer (15 m, roter Stahlmast an der Ostseite der Einfahrt Rüschkanal) und Oberfeuer (32 m, auf dem Airbus-Gebäude, rund 1 km dahinter) sind <b>Richtfeuer</b> mit Doppel-Signalscheinwerfern, Kennung beide Iso.R.4s, Leitlinie 272,6°. Stehen beide senkrecht übereinander, bist du auf der Linie. Steht das Oberfeuer rechts vom Unterfeuer, bist du nördlich der Linie, steht es links, südlich. Die Linie führt die Talfahrt von Athabaskakai bis zur Richtfeuerlinie Wittenbergen–Tinsdal. Zwei rote Lichter eines manövrierunfähigen Fahrzeugs wären <b>feste Rundumlichter</b>, keine Iso-Kennung. Das Molenfeuer der Einfahrt ist das feste rote Feuer F.R in 6 m Höhe unten am selben Mast. Im Hamburger Hafen ist nach Möglichkeit die rechte Fahrwasserseite zu halten; Wegerechtschiffen müssen alle ausweichen, und kleine Fahrzeuge dürfen die Großschifffahrt im Fahrwasser nicht behindern.',
+  'deutsche-leuchtfeuer.de (Richtfeuerlinie Finkenwerder, B1574/B1574.1); leuchtfeuer.info; '+HVO+' § 20 Abs. 1 und 2; KVR Regel 9 b');
 
  if(c=='k1')return mk({C:340,kind:'ves',v:{k:'power_small',phi:30,var:0,hl:'hadag'},b:-50,prompt:'Wer hat Vorrang?',sit:`${OWNH} Du hast im Hafen der Yachtschule Eichler abgelegt, läufst aus dem Köhlfleet in die Elbe aus und willst ${Math.random()<.5?'elbabwärts (nach links)':'elbaufwärts (nach rechts)'}. Von Backbord kommt auf der Elbe eine HADAG-Hafenfähre.`},
   'Die Fähre – Fahrzeuge im Hauptfahrwasser haben Vorrang vor Fahrzeugen aus Nebenfahrwassern',
@@ -1838,7 +1838,7 @@ function hhScene(night,sc){ // Hamburger Hafen: Landschaft nach rechtweisender P
     ctx.fillStyle=hc;ctx.fillRect(tx-tw*.42,y0-5.25*kk,tw*.84,.35*kk);ctx.strokeStyle=hc;ctx.lineWidth=Math.max(.5,.12*kk);ctx.beginPath();ctx.moveTo(tx-tw*.42,y0-6.2*kk);ctx.lineTo(tx+tw*.42,y0-6.2*kk);for(let q=0;q<=6;q++){const x=tx-tw*.42+q*tw*.14;ctx.moveTo(x,y0-5.25*kk);ctx.lineTo(x,y0-6.2*kk)}ctx.stroke();
     ctx.fillStyle=night?'#06090c':'#555b61';ctx.fillRect(tx-tw*.16,y0-7.3*kk,tw*.32,2*kk);if(!night){ctx.fillStyle='#e8e8e4';ctx.fillRect(tx-tw*.55,y0-7.9*kk,tw*1.1,.35*kk)}ctx.strokeStyle=night?'#06090c':'#555b61';ctx.beginPath();ctx.moveTo(tx+tw*.25,y0-6.2*kk);ctx.lineTo(tx+tw*.25,y0-8.6*kk);ctx.stroke()}
    ctx.fillStyle=night?'#f2e7c4':'#e7dcc0';ctx.beginPath();ctx.arc(tx,b-th+6.8*kk,tw*.3,0,7);ctx.fill();if(!night){ctx.strokeStyle='#8c6d2e';ctx.lineWidth=Math.max(.6,.25*kk);ctx.stroke()} // Uhr unter der Pegelanzeige
-   const pgRed=rn()<.15,pg=(it.pg||((rn()<.5?'E':'F')+String(Math.floor(rn()*30)).padStart(2,'0'))).split(''),pw=tw*.24; /* Pegelanzeige direkt unter dem Gesims: drei helle Felder zwischen Lisenen mit großen dunklen Zeichen (E = Ebbe, F = Flut, dann Wasserstand in dm, z. B. F06) */
+   const pgE=rn()<.5,pgN=Math.floor(rn()*30),pgRed=pgE&&pgN<3&&rn()<.5,pg=(it.pg||((pgE?'E':'F')+String(pgN).padStart(2,'0'))).split('') /* rot nur unter Seekartennull, also nur bei sehr niedrigem Wasser */,pw=tw*.24; /* Pegelanzeige direkt unter dem Gesims: drei helle Felder zwischen Lisenen mit großen dunklen Zeichen (E = Ebbe, F = Flut, dann Wasserstand in dm, z. B. F06) */
    for(let i=0;i<3;i++){const x0=tx-tw*.4+i*tw*.29;ctx.fillStyle=night?'#dfe6ea':'#cfd6da';ctx.fillRect(x0,b-th+.6*kk,pw,3*kk);if(kk>1.6){ctx.fillStyle=pgRed?'#c0392b':'#1a1c1e';ctx.font=`bold ${Math.max(5,Math.round(2.6*kk))}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(pg[i],x0+pw/2,b-th+2.15*kk)}else{ctx.fillStyle='#2a3a4a';ctx.fillRect(x0+pw*.3,b-th+1.1*kk,pw*.4,2*kk)}}
    ctx.textAlign='left';ctx.textBaseline='alphabetic';
    if(night){ctx.fillStyle=win;ctx.fillRect(tx+bl+16*kk,b-4.5*kk,30*kk,.9*kk)}
@@ -1869,8 +1869,8 @@ function hhScene(night,sc){ // Hamburger Hafen: Landschaft nach rechtweisender P
 }
 const HHS={ // Szenen: Standort laut OSM/OpenSeaMap, Kurs C, Blick b; Gegenstände nach rechtweisender Peilung
  r1:[{t:'hang',a0:290,a1:95,d:700,h:32,beach:1,marina:49},{t:'pier',a0:46,a1:52,d:667},{t:'buoy',a:70,d:689,c:'R',ch:'Q',n:132}], // Einfahrt Rüschkanal, Blick nach NO auf Teufelsbrück
- r4:[{t:'land',a0:200,a1:238,d:420},{t:'ind',a0:238,a1:268,d:1500},{t:'hang',a0:276,a1:300,d:2600,h:40},{t:'hang',a0:300,a1:350,d:930,h:32,beach:1,marina:306},{t:'post',a:270,d:1240,h:6,c:'Y'},{t:'post',a:272.2,d:1291,h:6,c:'G'},{t:'post',a:272.6,d:1203,h:6,c:'R'},{t:'post',a:272.6,d:1202,h:15,c:'R',ch:'Iso'},{t:'post',a:272.6,d:2213,h:32,c:'R',ch:'Iso'},{t:'buoy',a:294,d:668,c:'R',ch:'Q',n:132},{t:'inset',a:272.6,z:6}], // auf der Richtfeuerlinie Finkenwerder (272,6°), rund 1,2 km östlich des Unterfeuers (53.54228/9.8746), Blick elbabwärts
- r23:[{t:'ind',a0:235,a1:270,d:250},{t:'ind',a0:270,a1:285,d:500},{t:'tower',a:262.9,d:815,h:32},{t:'hang',a0:270,a1:296,d:3500,h:40},{t:'hang',a0:296,a1:320,d:1200,h:45,beach:1},{t:'buoy',a:300,d:1363,c:'R',ch:'Oc',n:130},{t:'buoy',a:287,d:2458,c:'G',ch:'Oc2',n:133},{t:'buoy',a:81,d:763,c:'R',ch:'Q',n:132}], // elbabwärts: links Südufer (Airbus), voraus offene Elbe mit fernem Ufer, rechts der Elbhang
+ r4:[{t:'land',a0:200,a1:238,d:420},{t:'ind',a0:238,a1:268,d:700},{t:'hang',a0:276,a1:300,d:2600,h:40},{t:'hang',a0:300,a1:350,d:930,h:32,beach:1,marina:306},{t:'post',a:270,d:1240,h:6,c:'Y'},{t:'post',a:272.2,d:1291,h:6,c:'G'},{t:'post',a:272.6,d:1203,h:6,c:'R'},{t:'post',a:272.6,d:1202,h:15,c:'R',ch:'Iso'},{t:'post',a:272.6,d:2213,h:32,c:'R',ch:'Iso'},{t:'buoy',a:294,d:668,c:'R',ch:'Q',n:132},{t:'inset',a:272.6,z:6}], // auf der Richtfeuerlinie Finkenwerder (272,6°), rund 1,2 km östlich des Unterfeuers (53.54228/9.8746), Blick elbabwärts
+ r23:[{t:'ind',a0:235,a1:270,d:250},{t:'ind',a0:270,a1:285,d:500},{t:'tower',a:262.9,d:815,h:32},{t:'hang',a0:270,a1:296,d:3500,h:40},{t:'hang',a0:296,a1:302,d:1400,h:45,beach:1},{t:'hang',a0:302,a1:320,d:1200,h:45,beach:1},{t:'buoy',a:300,d:1363,c:'R',ch:'Oc',n:130},{t:'buoy',a:287,d:2458,c:'G',ch:'Oc2',n:133},{t:'buoy',a:81,d:763,c:'R',ch:'Q',n:132}], // elbabwärts: links Südufer (Airbus), voraus offene Elbe mit fernem Ufer, rechts der Elbhang
  k1:[{t:'land',a0:240,a1:292,d:300},{t:'hang',a0:281,a1:300,d:3500,h:40},{t:'hang',a0:300,a1:340,d:1100,h:32,beach:1},{t:'post',a:278.9,d:264,h:6,c:'Y',off:1},{t:'post',a:291,d:390,h:6,c:'G',off:1},{t:'buoy',a:307,d:852,c:'R',ch:'Q',n:132},{t:'buoy',a:293,d:2826,c:'R',ch:'Oc',n:130}], // Köhlfleet-Mündung, Blick nach WNW
  k2:[{t:'land',a0:340,a1:28,d:400},{t:'tanks',a0:40,a1:58,d:480},{t:'tanks',a0:58,a1:120,d:370},{t:'pier',a0:12,a1:45,d:300},{t:'loader',a:12,d:276,h:36},{t:'land',a0:35,a1:120,d:170},{t:'hang',a0:300,a1:340,d:1100,h:30}], // Hafen der Yachtschule Eichler (53.53598/9.88014), Blick in den Köhlfleethafen; Verladeanlage und Tanks nach OpenSeaMap, davor die Halbinsel am Jachtweg
  k3:[{t:'hang',a0:290,a1:325,d:1650,h:30,beach:1,marina:317},{t:'hang',a0:325,a1:60,d:1200,h:26,beach:1},{t:'mole',a0:300,a1:312,d:120},{t:'land',a0:344.5,a1:30,d:470},{t:'lotsen',a:351.3,d:440},{t:'post',a:346.6,d:466,h:9,c:'R',ch:'Fl2',lattice:1},{t:'post',a:343.8,d:320,h:5,c:'Y',ch:'Fl'},{t:'buoy',a:316,d:1402,c:'R',ch:'Q',n:132}], // Hafen der Yachtschule Eichler, Blick zur Mündung
