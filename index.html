@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.1.3
+KVR-Trainer 2.1.4
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.1.3</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.1.4</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -187,7 +187,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.1.3 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.1.4 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -831,8 +831,9 @@ const BRIDGE={
 // Hamburger Hafen: Auslaufen aus Rüschkanal und Köhlfleet in das Elbfahrwasser (Hafenverkehrsordnung Hamburg, Stand 2023; Lage nach OpenSeaMap)
 const HVO='Hafenverkehrsordnung Hamburg (HVO)';
 function genHH(night){
- const c=pick(['r1','r2','r3','r4','k1','k2','k3','k4']),mk=(o,ans,others,exp,ref)=>{const opts=shuf([ans,...others]);return mkQ(Object.assign({cat:'hh',chart:'none',night,opts,ans,exp:`<p>${exp}</p><p class="ref">${ref}</p>`},o))};
- const OWNH='Du: Segelyacht 11 m, unter Motor.';
+ let c=pick(['r1','r2','r3','r4','k1','k2','k3','k4']),mk=(o,ans,others,exp,ref)=>{const opts=shuf([ans,...others]);return mkQ(Object.assign({cat:'hh',chart:'none',night,opts,ans,exp:`<p>${exp}</p><p class="ref">${ref}</p>`},o))};
+ const OWNH='Du: Segelyacht 11 m, unter Motor.';const _mk=mk;
+ mk=(o,...r)=>_mk(Object.assign({shore:{s:1+Math.floor(Math.random()*50),p:c[0]=='k'}},o),...r); // Köhlfleet: Lotsenhaus Seemannshöft am Nordufer gegenüber // gegenüberliegendes Elbufer im Bild
  if(c=='r1')return mk({kind:'ves',v:{k:'power_big',phi:-35,var:0,hl:'big'},b:55,prompt:'Wer hat Vorrang?',sit:`${OWNH} Du läufst aus dem Rüschkanal (Finkenwerder) nach Norden in die Elbe aus. Von Steuerbord kommt elbabwärts ein Containerschiff.`},
   'Das Containerschiff – Fahrzeuge im Hauptfahrwasser haben Vorrang vor Fahrzeugen aus sonstigen Verkehrsflächen',
   ['Du – er kommt von deiner Steuerbordseite, du von seiner Backbordseite: er muss ausweichen','Du – Fahrzeuge, die einen Hafen verlassen, haben Vorrang','Keiner – beide ändern den Kurs nach Steuerbord'],
@@ -868,7 +869,7 @@ function genHH(night){
   ['Ja – auslaufende Sportfahrzeuge dürfen im ganzen Hafen außerhalb der Tonnen fahren','Ja – aber nur unter Segeln','Nein – Sportfahrzeuge müssen immer in der Mitte des Fahrwassers fahren'],
   'Die Erlaubnis, die Flächen südlich des südlichen Tonnenstrichs zu benutzen, gilt für auslaufende Sportfahrzeuge nur im Hauptfahrwasser der Unterelbe <b>von der Einfahrt Rüschkanal bis zur Landesgrenze</b>. Das Köhlfleet mündet weiter elbaufwärts. Bis zum Rüschkanal gilt die allgemeine Regel: nach Möglichkeit rechte Seite halten – elbabwärts also die Nordseite – und die Verkehrswege nicht länger als nötig beanspruchen. Die linke Seite ist nur auf kurzen Strecken zwischen benachbarten Hafenbecken, Einfahrten oder Liegeplätzen zulässig, und nur, wenn die durchgehende Schifffahrt nicht gefährdet wird.',
   `${HVO} § 21 Abs. 1 Satz 1, § 20 Abs. 1 Satz 1 und 2`);
- return mk({kind:'ves',v:{k:'dg',phi:-25,var:0,hl:'tanker'},b:-20,prompt:'Welchen Abstand musst du mindestens halten?',sit:`Du: Motorboot 10 m, der Auspuff hat keinen Funkenfänger. Im Köhlfleet kommt dir dieser Tanker entgegen; er zeigt ${night?'zusätzlich ein rotes Rundumlicht':'die Flagge „B“'}.`},
+ return mk({kind:'ves',v:{k:'dg',phi:-25,var:0,hl:'tanker'},b:-20,prompt:'Welchen Abstand musst du mindestens halten?',sit:`Du: Motorboot 10 m, der Auspuff hat keinen Funkenfänger. Auf der Elbe vor Övelgönne, im Hamburger Hafen, kommt dir dieser Tanker entgegen; er zeigt ${night?'zusätzlich ein rotes Rundumlicht':'die Flagge „B“'}.`},
   'Mindestens 30 m',
   ['Mindestens 10 m','Mindestens 100 m','Keinen festen Abstand – nur Sog und Wellenschlag vermeiden'],
   'Fahrzeuge mit laufenden Verbrennungsmotoren ohne wirksamen Funkenfänger müssen im Hamburger Hafen von Fahrzeugen mit den Sichtzeichen für bestimmte gefährliche Güter (Flagge „B“, nachts rotes Rundumlicht) mindestens 30 m Abstand halten. Die SeeSchStrO verlangt allgemein einen ausreichenden Sicherheitsabstand, besonders wegen Funkenflugs.',
@@ -1706,6 +1707,8 @@ function drawVessel(night,tt){
   if(!night&&(hk=='tow'||hk=='towlong')){const e2=hk=='tow'?-48:-220;push(dep((e2-12)/2,0),()=>line([[-12,0,2.5],[(e2-12)/2,0,-.5],[e2,0,3]]))}
   if(hk=='gas')for(const l of [-26,-4,18,40])push(dep(l,0)+EPS,()=>{const c=P(l,0,7+5.5),r=KS(l,0)*7.2;if(night){ctx.fillStyle=NS}else{const g=ctx.createRadialGradient(c[0]-r*.35,c[1]-r*.4,r*.1,c[0],c[1],r);g.addColorStop(0,'#fbf8f0');g.addColorStop(1,'#bdb6a6');ctx.fillStyle=g}ctx.beginPath();ctx.arc(c[0],c[1],r,Math.PI,0);ctx.lineTo(c[0]+r,P(l,0,7)[1]);ctx.lineTo(c[0]-r,P(l,0,7)[1]);ctx.closePath();ctx.fill()}); // Kugeltanks
   if(hk=='tanker'){push(dep(5,0)+EPS,()=>box(-36,56,-1.2,1.2,5,6.4,'#8d8a80'));push(dep(0,0)+EPS,()=>box(-2,2,-9,9,5,6.6,'#9a968c'))} // Rohrleitungsbrücke und Ladeleitungen mittschiffs
+  if(hk=='sar'&&!night){   for(const sg of [-1,1])if(faces(0,sg,4,sg*3))push(Math.max(...[[11.5,3],[11.5,-3],[-11.5,3],[-11.5,-3]].map(q=>dep(...q)))+.5,()=>{const hb2=HULL.sar[0].b/2,la=sg>0?1.5:7.5,lb=sg>0?7.5:1.5,A=P(la,sg*hb2,1.85),B=P(lb,sg*hb2,1.85),C=P(la,sg*hb2,.75); // Schriftzug SAR auf der Bordwand, lesbar von der jeweiligen Seite
+    if(Math.hypot(B[0]-A[0],B[1]-A[1])<6)return;ctx.save();ctx.transform((B[0]-A[0])/100,(B[1]-A[1])/100,(C[0]-A[0])/30,(C[1]-A[1])/30,A[0],A[1]);ctx.fillStyle='#d6452b';ctx.font='800 34px Barlow, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('SAR',50,16);ctx.restore()})}
   if(hk=='frigate'){push(dep(14,0)+2*EPS,()=>box(11,17,-2.2,2.2,19,24,'#8f969c'));push(dep(-14,0)+EPS,()=>box(-18,-8,-2.5,2.5,13,17,'#8f969c'));push(dep(36,0)+EPS,()=>box(34,38,-1.6,1.6,6,7.8,'#8f969c'))} // Hangar/Schornstein und Geschütz
   if(hk=='trawler')push(dep(-33,0)+EPS,()=>{for(const sg of [-1,1])box(-34,-32.8,sg*5.6-.6,sg*5.6+.6,5,15,night?NS:'#e0a526');box(-34,-32.8,-6.2,6.2,14,15.2,night?NS:'#e0a526')}); // Heckgalgen
   if(v.k=='trawl_big'&&!night)push(dep(-55,0),()=>line([[-33.4,0,14],[-75,0,-1]]));
@@ -1796,6 +1799,20 @@ function drawMark(night,tt,x=W/2,base=HY()+H*.12,hb=H*.32,mk=Q.m){
   c.globalCompositeOperation='source-atop';const gr=c.createLinearGradient(x-w/2,0,x+w/2,0);gr.addColorStop(0,'rgba(0,0,0,.18)');gr.addColorStop(.3,'rgba(255,255,255,.22)');gr.addColorStop(.45,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(0,0,0,.4)');c.fillStyle=gr;c.fillRect(ox0,oy0,ow,oh);
   ctx.globalAlpha=.95;ctx.drawImage(oc,ox0,oy0,ow,oh);ctx.globalAlpha=1}
 }
+function hhShore(night,sh){ // Hafenufer: Kaje, Hallen, Tanks, Werft- und Containerbrücken; Abstand rund 450 m
+ const hy=HY(),F=(W/2)/Math.tan(25*R),k=F/450;let r=((sh&&sh.s)||1)*9301+49297;const rn=()=>(r=(r*9301+49297)%233280)/233280;
+ ctx.fillStyle=night?'#070b10':'#6f746f';ctx.fillRect(0,hy-3*k,W,3*k+1); // Kaje
+ let x=-20;while(x<W+20){const t=rn(),w=(15+rn()*55)*k,h=(8+rn()*22)*k;
+  if(t<.75){ctx.fillStyle=night?'#090d12':['#8f969b','#7b8a96','#a7a49b','#6f7f8c','#9a8f86'][Math.floor(rn()*5)];ctx.fillRect(x,hy-3*k-h,w,h);if(!night){ctx.fillStyle='rgba(0,0,0,.12)';ctx.fillRect(x,hy-3*k-h,w,h*.15)}} // Halle
+  else if(t<.88){const n=1+Math.floor(rn()*3),d=(9+rn()*8)*k;for(let i=0;i<n;i++){ctx.fillStyle=night?'#090d12':'#c9c6bd';ctx.fillRect(x+i*d*1.15,hy-3*k-d*.9,d,d*.9);ctx.fillStyle=night?'#090d12':'#b3afa5';ctx.fillRect(x+i*d*1.15,hy-3*k-d*.9,d,d*.12)}x+=n*d*1.15} // Tanks
+  else{const ch=(35+rn()*25)*k,cw=(18+rn()*12)*k,bl=(30+rn()*25)*k;ctx.strokeStyle=night?'#0b1016':rn()<.5?'#c7432f':'#3d6f9a';ctx.lineWidth=Math.max(1.5,1.6*k);ctx.beginPath();ctx.moveTo(x,hy-3*k);ctx.lineTo(x,hy-3*k-ch);ctx.moveTo(x+cw,hy-3*k);ctx.lineTo(x+cw,hy-3*k-ch);ctx.moveTo(x-bl*.4,hy-3*k-ch);ctx.lineTo(x+cw+bl,hy-3*k-ch);ctx.moveTo(x,hy-3*k-ch*.55);ctx.lineTo(x+cw,hy-3*k-ch*.55);ctx.stroke()} // Werft- oder Containerbrücke
+  x+=w+rn()*12*k}
+ if(sh&&sh.p){const px=W*.66,b=hy-3*k,bw=46*k,bh=11*k,tw=9*k,th=34*k; // Lotsenhaus Seemannshöft: flacher Bau mit schlankem Turm und verglaster Kanzel
+  ctx.fillStyle=night?'#090d12':'#e6e3dc';ctx.fillRect(px-bw/2,b-bh,bw,bh);ctx.fillRect(px-tw/2,b-th,tw,th-bh);
+  ctx.fillStyle=night?'rgba(255,214,150,.8)':'#3e5a72';ctx.fillRect(px-tw*.8,b-th-6*k,tw*1.6,6*k);ctx.fillStyle=night?'#090d12':'#d0cdc5';ctx.fillRect(px-tw*.9,b-th-7.5*k,tw*1.8,1.5*k);
+  if(!night){ctx.fillStyle='#3e5a72';for(let i=0;i<6;i++)ctx.fillRect(px-bw/2+3*k+i*7*k,b-bh+3*k,4*k,3*k)}}
+ if(night){ctx.fillStyle='rgba(255,214,150,.75)';for(let i=0;i<26;i++){const xx=rn()*W,yy=hy-3*k-rn()*18*k;ctx.fillRect(xx,yy,1.6,1.6)}} // Hafenbeleuchtung
+}
 function coast(night,x0,x1,hs,seed){const hy=HY(),n=hs.length-1,pts=hs.map((h,i)=>[x0+(x1-x0)*i/n,hy-h*H]);
  if(!night){ctx.fillStyle='#d9c58f';ctx.beginPath();ctx.moveTo(x0-8,hy+2);for(const p of pts)ctx.lineTo(p[0],Math.min(hy,p[1]+H*.006));ctx.lineTo(x1+8,hy+2);ctx.fill()}
  ctx.fillStyle=night?'#04080c':'#7f925a';ctx.beginPath();ctx.moveTo(x0+(x1-x0)*.05,hy+1);for(const p of pts)ctx.lineTo(p[0],p[1]);ctx.lineTo(x1-(x1-x0)*.05,hy+1);ctx.fill();
@@ -1858,7 +1875,7 @@ function drawSign(night,x=W*.62,cy=HY()-H*.16,z=H*.1,base=HY()+H*.1,bg=true){
  ctx.textAlign='left';ctx.textBaseline='alphabetic';
 }
 function frame(now){
- if(W&&Q){const tt=(now-Q.t0)/1000;VZ=1;ctx.clearRect(0,0,W,H);scene(Q.night,Q.fog);
+ if(W&&Q){const tt=(now-Q.t0)/1000;VZ=1;ctx.clearRect(0,0,W,H);scene(Q.night,Q.fog);if(Q.shore&&!Q.fog)hhShore(Q.night,Q.shore); // Hamburg: Hafen-, Industrie- und Werftufer gegenüber
   const nokSign=Q.cat=='nok'&&Q.kind=='sign';
   if(Q.cat=='nok'&&!Q.fog&&!nokSign&&!Q.lockv&&!Q.apprv&&!Q.vp){if(!Q.nokv)Q.nokv={d:'canal',o:[30,0],h:0,masts:[],km0:Math.round(rnd(3,96)),kmDir:pick([1,-1])};drawVP(Q.night,tt,Q.nokv)}
   if(Q.rev&&Q.rev.bg)drawRevBg(Q.night);
