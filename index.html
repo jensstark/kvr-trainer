@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.3.10
+KVR-Trainer 2.3.11
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.10</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.11</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -193,7 +193,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.10 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.11 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1995,7 +1995,7 @@ function drawBridge(night){ /* Bewegliche Brücke: „Lindaunis-Gedächtnisbrüc
   {const hw=6*k,hx=px-hw-1*k,yb=deck-th,hb=6.5*k,top=yb-hb,wh=night?'#0a0e13':'#f2f1ec',gr=night?'#070a0e':'#2f7a62'; /* Brückenhaus nach Foto: schmaler weißer Turm vom Pfeiler bis über die Fahrbahn, steiles grünes Zeltdach mit Giebelgaube und verglaster Front, Galerie mit Geländer an der Traufe */
    ctx.fillStyle=wh;ctx.fillRect(hx,top,hw,yW-top);ctx.fillStyle=night?'rgba(255,214,150,.85)':'#3a4652';for(let r=0;r<3;r++)for(const cx2 of [hx+1.1*k,hx+hw-2.1*k])ctx.fillRect(cx2,yb+.4*k-r*2.2*k,1*k,1.5*k);
    ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(hx-1.2*k,top);ctx.lineTo(hx+hw/2,top-7*k);ctx.lineTo(hx+hw+1.2*k,top);ctx.fill();ctx.fillStyle=night?'#081014':'#256a54';for(let q=1;q<6;q++){const f=q/6;ctx.fillRect(hx-1.2*k+f*(hw/2+1.2*k),top-f*7*k,Math.max(1,.12*k),f*7*k)}
-   ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(hx+.8*k,top-.2*k);ctx.lineTo(hx+hw/2,top-4.2*k);ctx.lineTo(hx+hw-.8*k,top-.2*k);ctx.fill();ctx.fillStyle=night?'rgba(255,214,150,.85)':'#b9d3dc';ctx.beginPath();ctx.moveTo(hx+1.5*k,top-.5*k);ctx.lineTo(hx+hw/2,top-3.3*k);ctx.lineTo(hx+hw-1.5*k,top-.5*k);ctx.fill();
+   ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(hx+.8*k,top-.2*k);ctx.lineTo(hx+hw/2,top-4.2*k);ctx.lineTo(hx+hw-.8*k,top-.2*k);ctx.fill();{const ww=hw*.56,wx=hx+(hw-ww)/2,wy=top-2.4*k,wh2=1.5*k;ctx.fillStyle=night?'#0b1118':'#e6e6e2';ctx.fillRect(wx-.2*k,wy-.2*k,ww+.4*k,wh2+.4*k);ctx.fillStyle=night?'rgba(255,214,150,.85)':'#9fbfcb';ctx.fillRect(wx,wy,ww,wh2);ctx.fillStyle=night?'#0b1118':'#e6e6e2';for(let q=1;q<3;q++)ctx.fillRect(wx+ww*q/3-.08*k,wy,.16*k,wh2)} /* Fenster in der Giebelgaube */
    ctx.strokeStyle=night?'#0b1118':'#e6e6e2';ctx.lineWidth=Math.max(1,.12*k);ctx.beginPath();ctx.moveTo(hx-1.4*k,top+.1*k);ctx.lineTo(hx+hw+1.4*k,top+.1*k);ctx.moveTo(hx-1.4*k,top+1*k);ctx.lineTo(hx+hw+1.4*k,top+1*k);ctx.stroke()} // Brückenhaus
   const leaf=(x,dir)=>{ctx.save();ctx.translate(x,deck-th/2);ctx.rotate(dir*-a);const x0=dir>0?0:-L/2;ctx.fillStyle=night?'#0b1118':'#9aa0a5';ctx.fillRect(x0,-th*.7,L/2,th*1.4);if(!night){ctx.fillStyle='#7d8489';for(let q=1;q<6;q++)ctx.fillRect(x0+q*L/12,-th*.7,Math.max(1,.15*k),th*1.4);ctx.fillStyle='#c9ccce';ctx.fillRect(x0,-th*.7,L/2,.3*k)}ctx.restore()};leaf(px,1);leaf(qx,-1); // Klappen
   {const d3=115,k3=FF/d3,y3=HY()+FF*2/d3,s3=x=>W/2+(x-W/2)*d/d3;ctx.fillStyle=night?'#090d12':'#3b3f44';ctx.fillRect(s3(px-16*k),y3-1.6*k3,s3(px)-s3(px-16*k),1.6*k3);ctx.fillRect(s3(qx),y3-1.6*k3,s3(qx+16*k)-s3(qx),1.6*k3);ctx.fillStyle=night?'#070a0e':'#eeeeea';for(const [x0,x1] of [[s3(px-16*k),s3(px)],[s3(qx),s3(qx+16*k)]])for(let x=x0;x<x1;x+=1.4*k3)ctx.fillRect(x,y3-2.1*k3,.35*k3,2.1*k3)} // Leitwerke
