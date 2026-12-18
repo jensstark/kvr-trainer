@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.1.8
+KVR-Trainer 2.1.9
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.1.8</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.1.9</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -188,7 +188,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.1.8 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.1.9 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1826,7 +1826,7 @@ function drawPosts(night,tt){ // Feuer auf Pfählen im Wasser an der Einfahrt (L
 function hhShore(night,sh){ // Hafenufer: Kaje, Hallen, Tanks, Werft- und Containerbrücken; Abstand rund 450 m
  const hy=HY(),F=(W/2)/Math.tan(25*R),k=F/450;let r=((sh&&sh.s)||1)*9301+49297;const rn=()=>(r=(r*9301+49297)%233280)/233280;
  if(sh&&sh.n){ // Nordufer gegenüber (Othmarschen, Nienstedten, Teufelsbrück): Elbstrand, Elbhang mit Parks, Villen und Häusern, Sportboothafen
-  const hp=[];for(let i=0;i<=24;i++)hp.push([-20+(W+40)*i/24,hy-(18+12*Math.sin(i*.7+(sh.s||1))+8*rn())*k]);
+  const hp=[];for(let i=0;i<=24;i++)hp.push([-20+(W+40)*i/24,hy-(22+7*Math.sin(i*.7+(sh.s||1))+5*rn()+14*(1-i/24))*k]); // Geest 25–40 m, nach Westen (Blankenese) ansteigend
   ctx.fillStyle=night?'#070b10':'#5f7f4e';ctx.beginPath();ctx.moveTo(-20,hy);for(const q of hp)ctx.lineTo(...q);ctx.lineTo(W+20,hy);ctx.fill(); // Hang
   if(!night){for(let i=0;i<70;i++){const x=rn()*W,y=hy-rn()*26*k,rr=(3+rn()*4)*k;ctx.fillStyle=['#4a6b3d','#3f5f35','#577a46'][i%3];ctx.beginPath();ctx.arc(x,y,rr,0,7);ctx.fill()}} // Bäume
   for(let i=0;i<16;i++){const x=rn()*W,w=(8+rn()*10)*k,h=(6+rn()*5)*k,y=hy-(6+rn()*16)*k;ctx.fillStyle=night?'#0a0e13':['#f1ede4','#e8e2d6','#f4f1ea','#d9cfc0'][i%4];ctx.fillRect(x,y-h,w,h);ctx.fillStyle=night?'#080b10':['#8e3f2c','#4a4f55','#7a3a2c'][i%3];ctx.beginPath();ctx.moveTo(x-k,y-h);ctx.lineTo(x+w/2,y-h-4*k);ctx.lineTo(x+w+k,y-h);ctx.fill();if(night){ctx.fillStyle='rgba(255,214,150,.8)';if(rn()<.7)ctx.fillRect(x+w*.3,y-h*.6,1.8,1.8)}} // Villen
