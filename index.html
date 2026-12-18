@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.3.2
+KVR-Trainer 2.3.3
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.2</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.3</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -193,7 +193,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.2 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.3 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1957,12 +1957,21 @@ function drawRange(night,tt){
  if(night)HZL();
  const oc=COL[Q.ofc||'W'];glow(xf,yf,COL.W,3.5);glow(xr,yr,oc,3.5);refl(xf,hy+2,COL.W,H*.35,.5);refl(xr,hy+2,oc,H*.35,.35);
 }
-function drawBridge(night){
- const y0=H*.2,y1=H*.29;ctx.fillStyle=night?'#0b1118':'#59626a';ctx.fillRect(0,y0,W,y1-y0);
- for(const fx of [.12,.32,.68,.88])ctx.fillRect(W*fx-8,y1,16,HY()+H*.05-y1);
- const z=bino?Math.max(10,W*.018):Math.max(2.5,(W/2)/Math.tan(25*R)*.45/60),cx=W/2,cy=y1+z*2.4; // ohne Fernglas: Signallaternen in echter Größe aus etwa 60 m
- ctx.fillStyle=night?'#111':'#333';ctx.fillRect(cx-z*2.2,y1,z*4.4,z*4);
- for(const [c,dx,dy] of BRIDGE[Q.br].l){const x=cx+dx*z*1.1,y=cy+dy*z*1.6;if(night)glow(x,y,COL[c],Math.max(3,z*.35));else{ctx.fillStyle=COL[c];ctx.beginPath();ctx.arc(x,y,z*.45,0,7);ctx.fill()}}
+function drawBridge(night){ /* Bewegliche Brücke nach dem Vorbild der Lindaunisbrücke (Schlei): Wärterturm aus Backstein, Klappe als Fachwerk mit Gegengewicht, feste Fachwerküberbauten. Klappe offen bei Freigabe (gg, ggw), halb geöffnet während der Vorbereitung (r), sonst geschlossen */
+ const d=140,FF=(W/2)/Math.tan(25*R),k=FF/d,yW=HY()+FF*2/d,deck=yW-4.5*k,cx=W/2,L=26*k,px=cx-L/2,qx=cx+L/2;
+ const st=Q.br,ang=(st=='gg'||st=='ggw')?76:st=='r'?32:0,a=ang*R,col=night?'#0b1118':'#6b4a3c',dk=night?'#090d12':'#3d4248',lw=Math.max(1,.35*k);
+ const truss=(x0,y0,len,hh,rot)=>{ctx.save();ctx.translate(x0,y0);ctx.rotate(-rot);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(len,0);ctx.moveTo(0,-hh);ctx.lineTo(len,-hh);const n=Math.max(2,Math.round(len/(4*k)));for(let q=0;q<=n;q++){const x=len*q/n;ctx.moveTo(x,0);ctx.lineTo(x,-hh);if(q<n){ctx.moveTo(x,q%2?-hh:0);ctx.lineTo(len*(q+1)/n,q%2?0:-hh)}}ctx.stroke();ctx.fillStyle=dk;ctx.fillRect(0,-.5*k,len,.9*k);ctx.restore()};
+ /* Pfeiler */ctx.fillStyle=night?'#0a0e13':'#8a8a84';for(const x of [px,qx,qx+40*k,qx+80*k])ctx.fillRect(x-2*k,deck,4*k,yW-deck+1);
+ /* feste Überbauten rechts */for(let q=0;q<3;q++)truss(qx+q*40*k,deck,40*k,4*k,0);
+ /* Vorlandbrücke und Wärterturm links */truss(px-22*k,deck,22*k-3*k,2.5*k,0);
+ {const tx=px-30*k,tw=6*k,th=14*k;ctx.fillStyle=night?'#0a0e13':'#8e3f2c';ctx.fillRect(tx,yW-th,tw,th);ctx.fillStyle=night?'#0a0e13':'#c9c3b8';ctx.fillRect(tx,yW-th,tw,th*.42);ctx.fillStyle=night?'#070a0e':'#b8643a';ctx.beginPath();ctx.moveTo(tx-.8*k,yW-th);ctx.lineTo(tx+tw/2,yW-th-4*k);ctx.lineTo(tx+tw+.8*k,yW-th);ctx.fill();ctx.fillStyle=night?'rgba(255,214,150,.85)':'#e9e4d6';ctx.fillRect(tx+1.2*k,yW-th*.32,1.3*k,1.8*k);ctx.fillRect(tx+3.6*k,yW-th*.32,1.3*k,1.8*k);if(night)ctx.fillRect(tx+2.4*k,yW-th*.75,1.3*k,1.6*k)}
+ /* Klappe mit Gegengewicht, Drehpunkt am linken Pfeiler */truss(px,deck,L,3.5*k,a);
+ ctx.save();ctx.translate(px,deck);ctx.rotate(-a);ctx.fillStyle=night?'#0b1118':'#77706a';ctx.fillRect(-7*k,-6*k,6*k,4.5*k);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(-1*k,-1.5*k);ctx.lineTo(0,0);ctx.moveTo(-1*k,-6*k);ctx.lineTo(3*k,-3.5*k);ctx.stroke();ctx.restore();
+ ctx.fillStyle=night?'#0a0e13':'#4f565d';ctx.beginPath();ctx.arc(px,deck,1.6*k,0,7);ctx.fill();
+ /* Signallaternen am rechten Pfeiler der Durchfahrt; mit Fernglas groß in der Bildmitte */
+ const z=bino?Math.max(10,W*.018):Math.max(2.5,k*.55),bx=bino?W/2:qx+3.5*k,by=bino?H*.42:deck+z*1.6;
+ ctx.fillStyle=night?'#111':'#333';ctx.fillRect(bx-z*2.2,by-z*1.6,z*4.4,z*4);
+ for(const [c,dx,dy] of BRIDGE[Q.br].l){const x=bx+dx*z*1.1,y=by+z*.8+dy*z*1.6;if(night)glow(x,y,COL[c],Math.max(3,z*.35));else{ctx.fillStyle=COL[c];ctx.beginPath();ctx.arc(x,y,z*.45,0,7);ctx.fill()}}
 }
 function drawSign(night,x=W*.62,cy=HY()-H*.16,z=H*.1,base=HY()+H*.1,bg=true){
  if(bg)coast(night,-10,W+10,[.004,.01,.012,.008,.014,.01,.006,.012,.009,.005],9);
@@ -1993,7 +2002,7 @@ function drawSign(night,x=W*.62,cy=HY()-H*.16,z=H*.1,base=HY()+H*.1,bg=true){
 }
 function frame(now){
  if(W&&Q){const tt=(now-Q.t0)/1000;
-  const bv0=Q.kind=='ves'&&!Q.night&&Q.v&&!(Q.v.near)&&Q._sig&&dayOf(T[Q.v.k],Q.v.var).some(s=>s.s!='none'),vp0=Q.kind=='nsig'&&Q.vp?(Q.vpv||VPV[Q.vp]):null,multi=vp0&&vp0.masts&&vp0.masts.length>1,noIns=Q.kind=='bridge'||Q.kind=='sign'&&Q.night||Q.kind=='mark'&&Q.night||multi,insK=INSET&&!bino&&!Q.fog&&!noIns&&(bv0||Q.kind=='mark'||Q.kind=='sign'||Q.kind=='nsig'),bSave=bino;if(INSET&&noIns)bino=true; /* ohne sinnvollen Ausschnitt: Vollbild-Fernglas wie bisher */
+  const bv0=Q.kind=='ves'&&!Q.night&&Q.v&&!(Q.v.near)&&Q._sig&&dayOf(T[Q.v.k],Q.v.var).some(s=>s.s!='none'),vp0=Q.kind=='nsig'&&Q.vp?(Q.vpv||VPV[Q.vp]):null,multi=vp0&&vp0.masts&&vp0.masts.length>1,noIns=Q.kind=='sign'&&Q.night||Q.kind=='mark'&&Q.night||multi,insK=INSET&&!bino&&!Q.fog&&!noIns&&(bv0||Q.kind=='mark'||Q.kind=='sign'||Q.kind=='nsig'||Q.kind=='bridge'),bSave=bino;if(INSET&&noIns)bino=true; /* ohne sinnvollen Ausschnitt: Vollbild-Fernglas wie bisher */
   if(insK){const d=Math.min(devicePixelRatio||1,2);if(offCv.width!=cv.width||offCv.height!=cv.height){offCv.width=cv.width;offCv.height=cv.height}ctx=offCtx;ctx.setTransform(d,0,0,d,0,0);bino=true;INS_CS=Math.min(W,H)*.9;try{drawBody(tt)}catch(e){console.error(e)}INS_CS=0;bino=false;ctx=ctxMain} /* erst unsichtbar mit Fernglas zeichnen */
   drawBody(tt);bino=bSave;
   const bv=Q.kind=='ves'&&!Q.night&&Q.v&&dayOf(T[Q.v.k],Q.v.var).some(s=>s.s!='none'),bk=Q.kind=='mark'||Q.kind=='sign'||Q.kind=='bridge'||Q.kind=='nsig'||bv,nokSign=Q.cat=='nok'&&Q.kind=='sign';
@@ -2032,9 +2041,9 @@ function drawBody(tt){VZ=1;ctx.clearRect(0,0,W,H);scene(Q.night,Q.fog);if(Q.hs&&
   else if(Q.kind=='nsig')drawNsig(Q.night,tt);
 }
 function drawInset(){ /* Fernglas-Ausschnitt: Kreis mit der Fernglas-Ansicht, Seite mit der geringsten Überdeckung des Ziels, unter Knopf und Peilungszeile */
- const k=Q.kind,nokS=Q.cat=='nok'&&k=='sign',cs=Math.min(W,H)*.9;let fy=k=='ves'?H*.5:k=='mark'?H*.6:nokS?HY()-H*.11:k=='sign'?H*.42:HY()-H*.12;fy=Math.max(cs/2,Math.min(H-cs/2,fy));const fx=W/2;
+ const k=Q.kind,nokS=Q.cat=='nok'&&k=='sign',cs=Math.min(W,H)*.9;let fy=k=='bridge'?H*.42:k=='ves'?H*.5:k=='mark'?H*.6:nokS?HY()-H*.11:k=='sign'?H*.42:HY()-H*.12;fy=Math.max(cs/2,Math.min(H-cs/2,fy));const fx=W/2;
  const R0=Math.max(44,Math.min(Math.min(W,H)*.28,(W/2-20)/2));
- const box=k=='ves'&&Q._vb?Q._vb:{x0:(k=='sign'&&!nokS?W*.62:W/2)-W*.04,x1:(k=='sign'&&!nokS?W*.62:W/2)+W*.04,y0:HY()-H*.25,y1:HY()+H*.05};
+ const box=k=='bridge'?{x0:0,x1:W*.62,y0:0,y1:H}:k=='ves'&&Q._vb?Q._vb:{x0:(k=='sign'&&!nokS?W*.62:W/2)-W*.04,x1:(k=='sign'&&!nokS?W*.62:W/2)+W*.04,y0:HY()-H*.25,y1:HY()+H*.05};
  const cand=[[R0+8,Math.min(H-R0-8,R0+28)],[W-R0-8,Math.min(H-R0-8,R0+50)]],ov=([x,y])=>Math.max(0,Math.min(x+R0,box.x1)-Math.max(x-R0,box.x0))*Math.max(0,Math.min(y+R0,box.y1)-Math.max(y-R0,box.y0));
  const [cx,cy]=ov(cand[0])<=ov(cand[1])?cand[0]:cand[1],d=offCv.width/W;
  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R0,0,7);ctx.clip();ctx.fillStyle=Q.night?'#05080d':'#cfe0ea';ctx.fillRect(cx-R0,cy-R0,R0*2,R0*2);ctx.drawImage(offCv,(fx-cs/2)*d,(fy-cs/2)*d,cs*d,cs*d,cx-R0,cy-R0,R0*2,R0*2);ctx.restore();
