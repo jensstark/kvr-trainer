@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.0.1
+KVR-Trainer 2.0.2
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.0.1</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.0.2</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -120,6 +120,10 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="chips" id="fovs">
   <label><input type="checkbox" value="b" checked><span>Sichtfeld mit Fernglas</span></label>
   <label><input type="checkbox" value="n" checked><span>Sichtfeld ohne Fernglas</span></label>
+ </div>
+ <h3>Eigenes Boot</h3>
+ <div class="chips" id="owns">
+  <label><input type="checkbox" value="stag" checked><span>Vorstag zeigen</span></label>
  </div>
  <div class="setfoot"><button id="setok" class="setbtn">Fertig</button></div>
 </dialog>
@@ -182,7 +186,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.0.1 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.0.2 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1388,6 +1392,7 @@ function scene(night,fog){
 }
 // Fernglas: Seezeichen werden vergrößert gezeigt – Maske aus zwei Okularkreisen und Symbol oben rechts
 let FOV=(()=>{try{const v=JSON.parse(localStorage.getItem('kvr-trainer-fov'));if(v&&typeof v=='object')return {b:v.b!==false,n:v.n!==false}}catch(e){}return {b:true,n:true}})();
+let OWNSET=(()=>{try{const v=JSON.parse(localStorage.getItem('kvr-trainer-own'));if(v&&typeof v=='object')return {stag:v.stag!==false}}catch(e){}return {stag:true}})();
 let _bm=null,bino=(()=>{try{return localStorage.getItem('kvr-trainer-bino')!='0'}catch(e){return true}})();
 function binoSet(v){bino=v;if(typeof drawTop=='function'&&Q)drawTop(answered);try{localStorage.setItem('kvr-trainer-bino',v?'1':'0')}catch(e){}const b=document.getElementById('bino');b.setAttribute('aria-pressed',v);b.querySelector('span').textContent=v?'Fernglas an':'Fernglas aus'}
 // Fernglas auch für Signalkörper von Fahrzeugen am Tage: vergrößert um die Signalkörper herum (Lage aus dem vorigen Bild)
@@ -1407,24 +1412,36 @@ function binoMask(brgIn){
  ctx.fillStyle=Q.night?'rgba(255,120,60,.95)':'#ffd24a';ctx.beginPath();ctx.moveTo(cx,y0+1);ctx.lineTo(cx-px*.7,y0+px*1.1);ctx.lineTo(cx+px*.7,y0+px*1.1);ctx.fill();
  ctx.font=`700 ${Math.round(px*2.2)}px Barlow,sans-serif`;ctx.fillText(String(Math.round(brg)%360).padStart(3,'0')+'°',cx,y0+px*3.4);ctx.restore();
 }
-function bow(night,b,fog){ // eigenes Vorschiff perspektivisch: Auge 2 m über Wasser mittschiffs im Cockpit, Blick um b gedreht
- const FF=(W/2)/Math.tan(25*R),cb=Math.cos(b*R),sb=Math.sin(b*R),E=2;
+function bow(night,b,fog){ // eigenes Vorschiff perspektivisch: Auge 2 m über Wasser im Cockpit, Steven 6,5 m voraus, Blick um b gedreht; Glattdeck, angedeuteter Bugkorb (vorn offen), Vorstag
+ const FF=(W/2)/Math.tan(25*R),cb=Math.cos(b*R),sb=Math.sin(b*R),E=2,dark=night,TIP=6.5;
  const pr=(f,r,h)=>{const d=f*cb+r*sb,lat=-f*sb+r*cb;return d<.35?null:[W/2+FF*lat/d,HY()+FF*(E-h)/d]};
- const hb=f=>f>=9?0:1.85*Math.sqrt(Math.max(0,1-Math.pow(Math.max(0,f-3)/6,2.2))); // halbe Breite des Decks; Bug 9 m vor dem Auge (Steuerstand einer 11-m-Yacht)
- const fs=[];for(let f=-1;f<7.99;f+=.25)fs.push(f);for(let f=8;f<9;f+=.05)fs.push(f);fs.push(9);const dh=f=>1.05+.1*Math.max(0,(f-6)/3); // Decksprung stetig zum Bug
- const pts=[...fs.map(f=>[f,-hb(f)]),...fs.slice().reverse().map(f=>[f,hb(f)])];
- const sp=pts.map(q=>pr(q[0],q[1],dh(q[0]))).filter(Boolean);if(sp.length<3)return;
- const dark=night;ctx.fillStyle=dark?'#05080c':'#e9e7e1';ctx.strokeStyle=dark?'#1a2633':'#8a8f96';ctx.lineWidth=2;
- const ys=sp.map(q=>q[1]),xs=sp.map(q=>q[0]);if(Math.min(...ys)>H)return;
+ const hb=f=>f>=TIP?0:f<=1?1.75:1.75*Math.pow((TIP-f)/(TIP-1),.8),dh=f=>1.05+.08*Math.max(0,(f-4)/(TIP-4)); // fast gerade Linien zum Steven
+ const fs=[];for(let f=-1;f<TIP-.5;f+=.25)fs.push(f);for(let f=TIP-.5;f<TIP;f+=.05)fs.push(f);fs.push(TIP);
+ const line=(q,col,lw)=>{const pp=q.map(v=>pr(...v));let st=false;ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();for(const v of pp){if(!v){st=false;continue}st?ctx.lineTo(...v):ctx.moveTo(...v);st=true}ctx.stroke()};
+ const face=(q,col,stk)=>{const pp=q.map(v=>pr(...v));if(!pp.every(Boolean))return;ctx.fillStyle=col;ctx.beginPath();pp.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();ctx.fill();if(stk){ctx.strokeStyle=stk;ctx.lineWidth=1;ctx.stroke()}};
+ // Deck
+ const pts=[...fs.map(f=>[f,-hb(f)]),...fs.slice().reverse().map(f=>[f,hb(f)])],sp=pts.map(q=>pr(q[0],q[1],dh(q[0]))).filter(Boolean);if(sp.length<3)return;
+ const xs=sp.map(q=>q[0]);if(Math.min(...sp.map(q=>q[1]))>H)return;
+ ctx.fillStyle=dark?'#05080c':'#eeede8';ctx.strokeStyle=dark?'#1a2633':'#9aa0a6';ctx.lineWidth=2;
  ctx.beginPath();ctx.moveTo(sp[0][0],Math.max(sp[0][1],H+2));for(const q of sp)ctx.lineTo(q[0],Math.min(q[1],H*3));ctx.lineTo(sp[sp.length-1][0],H+2);
  if(sp[0][0]<sp[sp.length-1][0]){ctx.lineTo(Math.max(...xs,W)+10,H+2);ctx.lineTo(Math.min(...xs,0)-10,H+2)}ctx.closePath();ctx.fill();ctx.stroke();
- // Kajütaufbau vor dem Cockpit
- ctx.strokeStyle=dark?'#25323f':'#9aa2aa';ctx.lineWidth=1.5;
- const face=(q,col)=>{const pp=q.map(v=>pr(...v));if(!pp.every(Boolean))return;ctx.fillStyle=dark?'#070b10':col;ctx.beginPath();pp.forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();ctx.fill();ctx.stroke()};
- for(const sg of sb>0?[1,-1]:[-1,1])face([[3,sg*1.2,1.05],[6,sg*.5,1.08],[5.6,sg*.6,1.5],[3,sg*1,1.5]],'#d6d3cb'); // Seitenwände der Kajüte (abgewandte zuerst)
- face([[6,-.5,1.08],[6,.5,1.08],[5.6,.6,1.5],[5.6,-.6,1.5]],'#cfccc3');face([[3,-1,1.5],[5.6,-.6,1.5],[5.6,.6,1.5],[3,1,1.5]],'#f0eee8'); // Front und Dach
- // Vorstag vom Bugbeschlag zum Masttopp
- const a=pr(8.9,0,1.15),m=pr(4.5,0,15);if(a&&m){ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...m);ctx.stroke()}
+ const C=dark?'#1c2630':null;
+ // Rutschfest-Kanten und Fußreling
+ for(const sg of [-1,1]){line(fs.filter(f=>f<=TIP-1.2).map(f=>[f,sg*Math.max(.25,hb(f)-.28),dh(f)]),C||'#c9cbcc',1);line(fs.map(f=>[f,sg*hb(f)*.97,dh(f)+.05]),C||'#a08f78',2)}
+ // Luken bündig im Deck
+ face([[3.4,-.36,1.05],[4.1,-.34,1.05],[4.1,.34,1.05],[3.4,.36,1.05]],dark?'#0a0f14':'#9da3a8',dark?'#1c2630':'#c4c8cc');
+ face([[4.9,-.2,1.09],[5.3,-.18,1.1],[5.3,.18,1.1],[4.9,.2,1.09]],dark?'#0a0f14':'#9da3a8',dark?'#1c2630':'#c4c8cc');
+ // angedeuteter Bugkorb, vorn offen: je Seite zwei Stützen mit Handlauf dazwischen
+ const cs=C||'#a9b0b6';
+ for(const sg of [-1,1]){const a=[TIP-1.5,sg*(hb(TIP-1.5)-.08)],m=[TIP-.55,sg*.36],e=[TIP-.2,sg*.2];
+  line([[a[0],a[1],dh(a[0])+0.6],[m[0],m[1],dh(m[0])+0.52]],cs,2);
+  line([[a[0],a[1],dh(a[0])],[a[0],a[1],dh(a[0])+.6]],cs,1.8);line([[m[0],m[1],dh(m[0])],[m[0],m[1],dh(m[0])+0.52]],cs,1.8);
+  // Seezaun nach achtern: Relingsstützen alle 2 m, zwei Durchzüge bis zum Bugkorb
+  const st=[a[0]-2,a[0]-4,a[0]-6].map(f=>[f,sg*(hb(f)-.08)]);
+  for(const q of st)line([[q[0],q[1],dh(q[0])],[q[0],q[1],dh(q[0])+.6]],cs,1.8);
+  for(const z of [.3,.6])line([a,...st].map(q=>[q[0],q[1],dh(q[0])+z]),dark?'#1a222a':'#b8bec4',1)}
+ // Vorstag (abschaltbar unter Einstellungen)
+ if(!OWNSET.stag)return;const g0=pr(TIP-.05,0,1.2),g1=pr(2.5,0,15);if(g0&&g1){ctx.strokeStyle=dark?'#1a2633':'#5b6670';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(...g0);ctx.lineTo(...g1);ctx.stroke()}
 }
 function hud(){
  if(Q.kind=='ves'&&Q.b&&Math.abs(Q.b)>=1){const cx=52,cy=H-52,r=34,lt=Q.fog&&!Q.night?'rgba(20,30,35,.85)':'rgba(232,238,240,.85)';ctx.save();ctx.fillStyle='rgba(10,16,22,.45)';ctx.beginPath();ctx.arc(cx,cy,r+6,0,7);ctx.fill();ctx.strokeStyle=lt;ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
@@ -1983,6 +2000,7 @@ function drawTop(rev){
 
 /* ================= Bedienung ================= */
 document.querySelectorAll('.seg button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m==mode);b.onclick=()=>{mode=b.dataset.m;try{localStorage.setItem('kvr-trainer-mode',mode)}catch(e){}document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x==b));next()}});
+document.querySelectorAll('#owns input').forEach(i=>{i.checked=OWNSET[i.value];i.onchange=()=>{OWNSET[i.value]=i.checked;try{localStorage.setItem('kvr-trainer-own',JSON.stringify(OWNSET))}catch(e){}}});
 document.querySelectorAll('#fovs input').forEach(i=>{i.checked=FOV[i.value];i.onchange=()=>{FOV[i.value]=i.checked;try{localStorage.setItem('kvr-trainer-fov',JSON.stringify(FOV))}catch(e){}if(typeof drawTop=='function')drawTop(answered)}});
 document.querySelectorAll('#cats input').forEach(i=>{i.checked=cats.has(i.value)});
 document.querySelectorAll('#cats input').forEach(i=>i.onchange=()=>{i.checked?cats.add(i.value):cats.delete(i.value);if(!cats.size){i.checked=true;cats.add(i.value);document.getElementById('sit').textContent='Mindestens eine Kategorie muss gewählt bleiben.';return}try{localStorage.setItem('kvr-trainer-cats',JSON.stringify([...cats]))}catch(e){}next()});
