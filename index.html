@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.3.21
+KVR-Trainer 2.3.22
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.21</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.22</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -193,7 +193,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.21 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.22 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1488,7 +1488,7 @@ function scene(night,fog){
 }
 // Fernglas: Seezeichen werden vergrößert gezeigt – Maske aus zwei Okularkreisen und Symbol oben rechts
 let FOV=(()=>{try{const v=JSON.parse(localStorage.getItem('kvr-trainer-fov'));if(v&&typeof v=='object')return {b:v.b!==false,n:v.n!==false}}catch(e){}return {b:true,n:true}})();
-let INS_CS=0;const HADAG_AD=true,LIV={hull:'#1f5fa8',wl:'#16324f',cab:'#f2c200',arch:'#d6452b',ped:'#f1f1ee',wh:'#2f9e5b'}; /* eigene bunte Livree der Fähre: „KVR – Können macht sicher!“, Kompassrose am Heck; HADAG_AD=false: weiß mit grünem Wasserpass */
+let INS_CS=0;const HADAG_AD=true,LIV={hull:'#1f5fa8',wl:'#16324f',cab:'#f2c200',arch:'#f4f2ec',ped:'#f1f1ee',wh:'#2f9e5b'}; /* eigene bunte Livree der Fähre: „KVR – Können macht sicher!“, Kompassrose am Heck; HADAG_AD=false: weiß mit grünem Wasserpass */
 let INSET=(()=>{try{const v=localStorage.getItem('kvr-trainer-inset');if(v==null){localStorage.setItem('kvr-trainer-inset','1');localStorage.setItem('kvr-trainer-bino','0');return true}return v!='0'}catch(e){return true}})(); /* Standard: Ausschnitt immer; beim ersten Start mit Ausschnitt Vollbild-Fernglas aus, damit der Ausschnitt zu sehen ist */
 let OWNSET=(()=>{try{const v=JSON.parse(localStorage.getItem('kvr-trainer-own'));if(v&&typeof v=='object')return {stag:v.stag!==false}}catch(e){}return {stag:true}})();
 let _bm=null,bino=(()=>{try{return localStorage.getItem('kvr-trainer-bino')!='0'}catch(e){return true}})();
@@ -1743,7 +1743,7 @@ function drawVessel(night,tt){
    push(dep(-6.3,0)+EPS,()=>prism([[-9.1,-2.3],[-3.8,-2.3],[-3.8,2.3],[-9.1,2.3]],CT,7.0,(HADAG_AD?LIV.ped:'#f1f1ee'))); // Sockel des Steuerhauses
    const wh=[[-9.6,-2.7],[-3.6,-2.7],[-3.0,-1.6],[-3.0,1.6],[-3.6,2.7],[-9.6,2.7]];
    push(dep(-6.3,0)+2*EPS,()=>{prism(wh,7.0,8.45,(HADAG_AD?LIV.wh:'#f1f1ee'),band(7.25,8.25,1.5));prism(wh.map(p=>[p[0]+(p[0]<-9?-.15:.15),p[1]*1.04]),8.45,8.65,'#3d4248')}); // Steuerhaus mit Fensterband vorn und seitlich, Dachkante
-   if(HADAG_AD&&!night)for(const sg of [-1,1])if(faces(0,sg,-11,sg*2.3))push(dep(-11,0)+EPS,()=>{const t=sg*2.32,lc=-11.6,hc=3.55,r=1.6,Q3=(a,rr)=>P(lc+Math.sin(a)*rr*-sg*sg,t,hc+Math.cos(a)*rr),ring=(rr,col)=>{ctx.fillStyle=col;ctx.beginPath();for(let q=0;q<=36;q++){const p=Q3(q/36*2*Math.PI,rr);q?ctx.lineTo(...p):ctx.moveTo(...p)}ctx.fill()}; /* Kompassrose auf dem Treppenbogen am Heck */
+   if(HADAG_AD&&!night)for(const sg of [-1,1])if(faces(0,sg,-11,sg*2.3))push(dep(-11,0)+EPS,()=>{{const t2=sg*2.31,ed=(f,q)=>{const a=q/16*Math.PI/2;return [-8.9-5.3*f*Math.cos(a),t2,FB+5.45*f*Math.sin(a)]};for(const [f0,f1,col] of [[.86,.93,'#1f5fa8'],[.80,.84,LIV.cab]]){const pts=[];for(let q=0;q<=16;q++)pts.push(ed(f1,q));for(let q=16;q>=0;q--)pts.push(ed(f0,q));poly(pts,col)}} /* blauer und gelber Randstreifen entlang der Rundung */ const t=sg*2.32,lc=-11.6,hc=3.55,r=1.6,Q3=(a,rr)=>P(lc+Math.sin(a)*rr*-sg*sg,t,hc+Math.cos(a)*rr),ring=(rr,col)=>{ctx.fillStyle=col;ctx.beginPath();for(let q=0;q<=36;q++){const p=Q3(q/36*2*Math.PI,rr);q?ctx.lineTo(...p):ctx.moveTo(...p)}ctx.fill()}; /* Kompassrose auf dem Treppenbogen am Heck */
     ring(r,'#faf9f5');ring(r*.93,'#16324f');ring(r*.86,'#faf9f5');
     for(let q=0;q<8;q++){const a=q*Math.PI/4,big=q%2==0,R1=big?r*.84:r*.55,w=big?.2:.16;for(const side of [-1,1]){ctx.fillStyle=q==0?(side<0?'#d6452b':'#a8321f'):(side<0?'#16324f':'#3d6ea5');ctx.beginPath();ctx.moveTo(...Q3(0,0));ctx.lineTo(...Q3(a,R1));ctx.lineTo(...Q3(a+side*w*Math.PI/2,r*.18));ctx.fill()}}
     ctx.fillStyle='#faf9f5';ctx.beginPath();const c0=Q3(0,0),c1=Q3(0,r*.07);ctx.arc(c0[0],c0[1],Math.max(.5,Math.abs(c1[1]-c0[1])),0,7);ctx.fill()});
