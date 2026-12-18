@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.2.0
+KVR-Trainer 2.2.1
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.2.0</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.2.1</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -188,7 +188,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.2.0 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.2.1 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1830,6 +1830,12 @@ function hhScene(night,sc){ // Hamburger Hafen: Landschaft nach rechtweisender P
   else if(it.t=='dock'){const px=X(it.a);if(px<-200||px>W+200)continue;ctx.fillStyle=night?'#090d12':'#9fb1bd';ctx.beginPath();ctx.moveTo(px-30*k,base-3*k);ctx.lineTo(px-10*k,base-28*k);ctx.lineTo(px+60*k,base-28*k);ctx.lineTo(px+40*k,base-3*k);ctx.fill()} // Dockland: schräges Bürohaus
   else if(it.t=='tower'){const px=X(it.a);if(px<-50||px>W+50)continue;const w=Math.max(2,3*k);ctx.fillStyle=night?'#090d12':'#e8e5de';ctx.fillRect(px-w/2,base-it.h*k,w,it.h*k);if(!night){ctx.fillStyle='#c7432f';for(let i=0;i<3;i++)ctx.fillRect(px-w/2,base-it.h*k+i*it.h*k/3,w,it.h*k/6)}} // Oberfeuer
   else if(it.t=='pier'){const s=seg(it.a0,it.a1);if(!s)continue;ctx.fillStyle=night?'#070b10':'#d6d3cb';ctx.fillRect(s[0],base-1.2*k,s[1]-s[0],1.2*k+1);ctx.fillStyle=night?'#070b10':'#5d6166';ctx.fillRect(s[0]+(s[1]-s[0])*.3,base-4.5*k,8*k,3.3*k)} // Anleger mit Wartehalle
+  else if(it.t=='buoy'){const px=X(it.a);if(px<-30||px>W+30)continue;const tt=performance.now()/1000,col=it.c=='G'?'#1f8a4c':'#c8322a',lc=it.c=='G'?'#3ddc84':'#ff4b3e',hh=3.6*k,bw=Math.max(1.5,1.7*k),y0=base; /* Leuchttonne (Spiere/Pillar), etwa 3,5 m über Wasser */
+   const ph=it.ch=='Q'?tt%1:it.ch=='Oc2'?tt%9:tt%4,on=it.ch=='Q'?ph<.4:it.ch=='Oc2'?!(ph<1||ph>2&&ph<3):ph<3;
+   if(!night){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(px-bw,y0);ctx.lineTo(px-bw*.45,y0-hh*.75);ctx.lineTo(px+bw*.45,y0-hh*.75);ctx.lineTo(px+bw,y0);ctx.fill();ctx.fillStyle='#2b2f33';ctx.fillRect(px-Math.max(.5,.12*k),y0-hh*.92,Math.max(1,.24*k),hh*.17);ctx.fillStyle=col;
+    if(it.c=='G'){ctx.beginPath();ctx.moveTo(px-bw*.4,y0-hh*.92);ctx.lineTo(px,y0-hh*1.08);ctx.lineTo(px+bw*.4,y0-hh*.92);ctx.fill()}else ctx.fillRect(px-bw*.32,y0-hh*1.06,bw*.64,hh*.14);
+    ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(px-bw*.7,y0-hh*.2,bw*.25,hh*.2)}
+   else if(on){const rr=Math.max(2.5,FF*.2/it.d),g=ctx.createRadialGradient(px,y0-hh,0,px,y0-hh,rr*4);g.addColorStop(0,lc);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,y0-hh,rr*4,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px,y0-hh,rr*.45,0,7);ctx.fill()}}
   else if(it.t=='post'){const px=X(it.a);if(px<-30||px>W+30)continue;const tt=performance.now()/1000,w=Math.max(2,FF*.35/it.d),y0=base,y1=base-(it.h)*k,col={G:'#3ddc84',R:'#ff4b3e',Or:'#ffa133'}[it.c];
    const on=it.ch=='Iso'?((tt%4)<2):it.ch=='Fl2'?((tt%5.5)<.4||((tt%5.5)>1&&(tt%5.5)<1.4)):it.ch=='Fl'?((tt%4)<.5):true;
    if(!it.onMole){ctx.fillStyle=night?'#05080c':'#3a3f44';ctx.fillRect(px-w/2,y1,w,y0-y1)}else{ctx.fillStyle=night?'#05080c':'#e8e5de';ctx.fillRect(px-w*.8,y1,w*1.6,y0-y1-1.8*k)}
@@ -1839,12 +1845,12 @@ function hhScene(night,sc){ // Hamburger Hafen: Landschaft nach rechtweisender P
  }
 }
 const HHS={ // Szenen: Standort laut OSM/OpenSeaMap, Kurs C, Blick b; Gegenstände nach rechtweisender Peilung
- r1:[{t:'hang',a0:290,a1:95,d:700,h:32,beach:1,marina:49},{t:'pier',a0:46,a1:52,d:667}], // Einfahrt Rüschkanal, Blick nach NO auf Teufelsbrück
- r4:[{t:'hang',a0:300,a1:70,d:780,h:32,beach:1,marina:49},{t:'mole',a0:25,a1:70,d:100},{t:'post',a:342,d:104,h:4,c:'G'},{t:'post',a:20,d:59,h:4,c:'Or'},{t:'post',a:31,d:119,h:6,c:'R',ch:'Iso',onMole:1}], // im Kanal vor der Einfahrt
- r23:[{t:'ind',a0:235,a1:283,d:800},{t:'tower',a:264.7,d:700,h:32},{t:'hang',a0:283,a1:320,d:1200,h:45,beach:1}], // elbabwärts: links Airbus, rechts der Elbhang
- k1:[{t:'land',a0:240,a1:281,d:300},{t:'hang',a0:281,a1:340,d:1100,h:32,beach:1},{t:'post',a:278.9,d:264,h:4,c:'Or'},{t:'post',a:291,d:390,h:4,c:'G'}], // Köhlfleet-Mündung, Blick nach WNW
+ r1:[{t:'hang',a0:290,a1:95,d:700,h:32,beach:1,marina:49},{t:'pier',a0:46,a1:52,d:667},{t:'buoy',a:70,d:689,c:'R',ch:'Q',n:132}], // Einfahrt Rüschkanal, Blick nach NO auf Teufelsbrück
+ r4:[{t:'hang',a0:300,a1:70,d:780,h:32,beach:1,marina:49},{t:'mole',a0:25,a1:70,d:100},{t:'buoy',a:62,d:757,c:'R',ch:'Q',n:132},{t:'post',a:342,d:104,h:4,c:'G'},{t:'post',a:20,d:59,h:4,c:'Or'},{t:'post',a:31,d:119,h:6,c:'R',ch:'Iso',onMole:1}], // im Kanal vor der Einfahrt
+ r23:[{t:'ind',a0:235,a1:283,d:800},{t:'tower',a:264.7,d:700,h:32},{t:'hang',a0:283,a1:320,d:1200,h:45,beach:1},{t:'buoy',a:300,d:1363,c:'R',ch:'Oc',n:130},{t:'buoy',a:287,d:2458,c:'G',ch:'Oc2',n:133},{t:'buoy',a:81,d:763,c:'R',ch:'Q',n:132}], // elbabwärts: links Airbus, rechts der Elbhang
+ k1:[{t:'land',a0:240,a1:281,d:300},{t:'hang',a0:281,a1:340,d:1100,h:32,beach:1},{t:'post',a:278.9,d:264,h:4,c:'Or'},{t:'post',a:291,d:390,h:4,c:'G'},{t:'buoy',a:307,d:852,c:'R',ch:'Q',n:132},{t:'buoy',a:293,d:2826,c:'R',ch:'Oc',n:130}], // Köhlfleet-Mündung, Blick nach WNW
  k2:[{t:'land',a0:340,a1:28,d:300},{t:'tanks',a0:28,a1:44,d:560},{t:'tanks',a0:44,a1:120,d:300},{t:'hang',a0:300,a1:340,d:1000,h:30}], // Anleger Yachtschule Eichler, Blick nach NO in den Köhlfleethafen
- k3:[{t:'hang',a0:290,a1:60,d:1000,h:30,beach:1,marina:330},{t:'land',a0:300,a1:332,d:140},{t:'land',a0:348.5,a1:30,d:345},{t:'lotsen',a:357.6,d:336},{t:'post',a:348,d:348,h:9,c:'R',ch:'Fl2',onMole:1}], // Anleger Yachtschule Eichler, Blick zur Mündung
+ k3:[{t:'hang',a0:290,a1:60,d:1000,h:30,beach:1,marina:330},{t:'land',a0:300,a1:332,d:140},{t:'land',a0:348.5,a1:30,d:345},{t:'lotsen',a:357.6,d:336},{t:'post',a:350,d:355,h:9,c:'R',ch:'Fl2',onMole:1},{t:'buoy',a:314,d:1294,c:'R',ch:'Q',n:132}], // Anleger Yachtschule Eichler, Blick zur Mündung
  k4:[{t:'hang',a0:40,a1:95,d:823,h:22,beach:1},{t:'dock',a:85.3,d:2200},{t:'ind',a0:100,a1:130,d:1500}] // Elbe vor Övelgönne, Blick nach Osten
 };
 function drawTraffic(){ // Hintergrundverkehr: im Hamburger Hafen HADAG-Fähren und Lotsenboote, auf der Unterelbe Großschifffahrt
