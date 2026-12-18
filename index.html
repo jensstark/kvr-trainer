@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.2.10
+KVR-Trainer 2.2.11
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.2.10</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.2.11</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -188,7 +188,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.2.10 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.2.11 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1842,7 +1842,15 @@ function hhScene(night,sc){ // Hamburger Hafen: Landschaft nach rechtweisender P
    for(let i=0;i<3;i++){const x0=tx-tw*.4+i*tw*.29;ctx.fillStyle=night?'#dfe6ea':'#cfd6da';ctx.fillRect(x0,b-th+.6*kk,pw,3*kk);if(kk>1.6){ctx.fillStyle=pgRed?'#c0392b':'#1a1c1e';ctx.font=`bold ${Math.max(5,Math.round(2.6*kk))}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(pg[i],x0+pw/2,b-th+2.15*kk)}else{ctx.fillStyle='#2a3a4a';ctx.fillRect(x0+pw*.3,b-th+1.1*kk,pw*.4,2*kk)}}
    ctx.textAlign='left';ctx.textBaseline='alphabetic';
    if(night){ctx.fillStyle=win;ctx.fillRect(tx+bl+16*kk,b-4.5*kk,30*kk,.9*kk)}
-   const boats=['#f0efe9','#e0662f','#f0efe9','#e0662f'];for(let i=0;i<4;i++){const bx=tx+bl+46*kk+i*9*kk,c=night?'#090d12':boats[i];ctx.fillStyle=c;ctx.fillRect(bx,base-2.2*kk,8*kk,2.2*kk);ctx.fillStyle=night?'#090d12':'#f4f2ec';ctx.fillRect(bx+2*kk,base-4.4*kk,3.5*kk,2.2*kk);if(night){ctx.fillStyle='rgba(255,214,150,.7)';ctx.fillRect(bx+3*kk,base-3.8*kk,1.5,1.5)}}}
+   for(let i=0;i<4;i++){const bx=tx+bl+46*kk+i*13*kk,L=11*kk,hc=night?'#090d12':['#e0662f','#1f2c3a','#e0662f','#f0efe9'][i],wl=base,fb=1.6*kk; /* Lotsenversetzboote am Ponton: Rumpf mit Sprung und geneigtem Steven, Scheuerleiste, Steuerhaus mit Fenstern, Mast mit Radar */
+    ctx.fillStyle=hc;ctx.beginPath();ctx.moveTo(bx,wl-fb);ctx.lineTo(bx+L*.82,wl-fb*1.25);ctx.lineTo(bx+L,wl-fb*1.55);ctx.lineTo(bx+L*.9,wl);ctx.lineTo(bx+.3*kk,wl);ctx.closePath();ctx.fill();
+    if(!night){ctx.fillStyle='#2b2f33';ctx.fillRect(bx,wl-fb-.25*kk,L*.85,.3*kk);ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(bx+.3*kk,wl-.35*kk,L*.85,.35*kk)}
+    const hx=bx+L*.3,hw=L*.38,hh=2.3*kk;ctx.fillStyle=night?'#0b1016':'#f4f2ec';ctx.beginPath();ctx.moveTo(hx,wl-fb);ctx.lineTo(hx,wl-fb-hh);ctx.lineTo(hx+hw*.85,wl-fb-hh);ctx.lineTo(hx+hw,wl-fb);ctx.fill();
+    ctx.fillStyle=night?'rgba(255,214,150,.75)':'#2a3a4a';for(let w=0;w<3;w++)ctx.fillRect(hx+.4*kk+w*hw*.28,wl-fb-hh*.82,hw*.2,hh*.32);
+    ctx.fillStyle=night?'#0b1016':'#d9d6ce';ctx.fillRect(hx-.2*kk,wl-fb-hh-.25*kk,hw*.9,.3*kk);
+    ctx.strokeStyle=night?'#0b1016':'#3a3f44';ctx.lineWidth=Math.max(.6,.15*kk);ctx.beginPath();ctx.moveTo(hx+hw*.4,wl-fb-hh);ctx.lineTo(hx+hw*.4,wl-fb-hh-2.6*kk);ctx.moveTo(hx+hw*.15,wl-fb-hh-1.8*kk);ctx.lineTo(hx+hw*.65,wl-fb-hh-1.8*kk);ctx.stroke();
+    if(night){ctx.fillStyle='#fff';ctx.fillRect(hx+hw*.4-.5,wl-fb-hh-2.7*kk,1.2,1.2);ctx.fillStyle='#ff4b3e';ctx.fillRect(hx+hw*.4-.5,wl-fb-hh-2.2*kk,1.2,1.2)}}
+   if(!night){ctx.fillStyle='#8b8a82';ctx.fillRect(tx+bl+44*kk,base-.6*kk,54*kk,.6*kk)}} // Ponton
   else if(it.t=='loader'){const px=X(it.a);if(px<-200||px>W+200)continue;ctx.strokeStyle=night?'#0b1016':'#4b4f54';ctx.lineWidth=Math.max(1,.5*k);const h=it.h*k,w=10*k,y=base-3*k; /* Verladeanlage am Köhlfleet: Stahlgerüst mit Ausleger */
    ctx.beginPath();for(let i=0;i<=4;i++){ctx.moveTo(px-w/2+i*w/4,y);ctx.lineTo(px-w/2+i*w/4,y-h)}for(let j=0;j<=6;j++){ctx.moveTo(px-w/2,y-j*h/6);ctx.lineTo(px+w/2,y-j*h/6)}for(let j=0;j<6;j++){ctx.moveTo(px-w/2,y-j*h/6);ctx.lineTo(px+w/2,y-(j+1)*h/6)}ctx.moveTo(px+w/2,y-h*.75);ctx.lineTo(px+w/2+22*k,y-h*.55);ctx.moveTo(px-w/2,y-h*.75);ctx.lineTo(px-w/2-12*k,y-h*.6);ctx.stroke();ctx.fillStyle=night?'#0b1016':'#5a5f64';ctx.fillRect(px-w*.7,y-h*.4,w*1.4,6*k)}
   else if(it.t=='dock'){const px=X(it.a);if(px<-200||px>W+200)continue;ctx.fillStyle=night?'#090d12':'#9fb1bd';ctx.beginPath();ctx.moveTo(px-30*k,base-3*k);ctx.lineTo(px-10*k,base-28*k);ctx.lineTo(px+60*k,base-28*k);ctx.lineTo(px+40*k,base-3*k);ctx.fill()} // Dockland: schräges Bürohaus
