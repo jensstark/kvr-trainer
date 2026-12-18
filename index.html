@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.3.5
+KVR-Trainer 2.3.6
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.5</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.6</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -193,7 +193,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.5 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.6 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1983,7 +1983,8 @@ function drawBridge(night){ /* Bewegliche Brücke nach dem Vorbild der Lindaunis
  ctx.save();ctx.translate(px,deck);ctx.rotate(-a);ctx.fillStyle=night?'#0b1118':'#77706a';ctx.fillRect(-7*k,-6*k,6*k,4.5*k);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(-1*k,-1.5*k);ctx.lineTo(0,0);ctx.moveTo(-1*k,-6*k);ctx.lineTo(3*k,-3.5*k);ctx.stroke();ctx.restore();
  ctx.fillStyle=night?'#0a0e13':'#4f565d';ctx.beginPath();ctx.arc(px,deck,1.6*k,0,7);ctx.fill();
  /* Signallaternen am rechten Pfeiler der Durchfahrt; mit Fernglas groß in der Bildmitte */
- const z=bino?Math.max(10,W*.018):Math.max(2.5,k*.55),bx=bino?W/2:qx+3.5*k,by=bino?H*.42:deck+z*1.6;
+ const z=bino?Math.max(10,W*.018):Math.max(2.5,k*.5),bx=bino?W/2:qx-1.2*k,by=bino?H*.42:deck-3.2*k; /* wie an der Lindaunisbrücke: Signalmast auf dem Pfeiler am Ende der Klappe, Laternen nebeneinander über dem Überbau */
+ if(!bino){ctx.fillStyle=night?'#0b1118':'#2b2f33';ctx.fillRect(bx-.25*k,by,.5*k,yW-by-(yW-deck)*.2)}
  ctx.fillStyle=night?'#111':'#333';ctx.fillRect(bx-z*2.2,by-z*1.6,z*4.4,z*4);
  for(const [c,dx,dy] of BRIDGE[Q.br].l){const x=bx+dx*z*1.1,y=by+z*.8+dy*z*1.6;if(night)glow(x,y,COL[c],Math.max(3,z*.35));else{ctx.fillStyle=COL[c];ctx.beginPath();ctx.arc(x,y,z*.45,0,7);ctx.fill()}}
 }
