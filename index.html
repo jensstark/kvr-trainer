@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.1.1
+KVR-Trainer 2.1.2
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.1.1</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.1.2</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -187,7 +187,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.1.1 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.1.2 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1693,8 +1693,8 @@ function drawVessel(night,tt){
     if(EYE>Math.min(...dk.map(p=>p[2])))poly(dk,night?NS:v.dark?'#3a3f44':isS?'#d9d4c4':'#4f565c')});
    // Container als Quader je Bucht (zwei Lagen)
    if(v.k=='power_big'&&hk=='big'&&ln>80){const cc=['#b5473a','#2f6c8f','#d09a2c','#5c7f4a','#8a8f96','#6b4a8a'];let ci=0; // 40-Fuß-Container längs gestaut: Buchten zu 12,2 m, Reihen zu 2,44 m quer, zwei Lagen
-    const nr=Math.floor(b*1.68/2.5),w0=o-nr*2.5/2;
-    for(let l=-30;l+12.2<=46;l+=12.8){const c0=ci++,l0=l;push(dep(l0+6.1,o),()=>{const rows=[...Array(nr).keys()].sort((a,c)=>Math.abs(w0+c*2.5+1.22-camT)-Math.abs(w0+a*2.5+1.22-camT));for(let rr=0;rr<2;rr++)for(const r of rows)box(l0,l0+12.2,w0+r*2.5,w0+r*2.5+2.44,h.fb+rr*2.6,h.fb+rr*2.6+2.5,cc[(c0*7+rr*3+r*5)%6])})}}
+    const hwAt=x=>x<=ls?b:b*Math.sqrt(Math.max(0,1-((x-ls)/(h.l1-ls))**2)); // halbe Rumpfbreite: vorn im Bug schmaler
+    for(let l=-30;l+12.2<=46;l+=12.8){const nr=Math.min(Math.floor(b*1.68/2.5),Math.floor(2*(hwAt(l+12.2)-.5)/2.5)),w0=o-nr*2.5/2;if(nr<1)continue;const c0=ci++,l0=l;push(dep(l0+6.1,o),()=>{const rows=[...Array(nr).keys()].sort((a,c)=>Math.abs(w0+c*2.5+1.22-camT)-Math.abs(w0+a*2.5+1.22-camT));for(let rr=0;rr<2;rr++)for(const r of rows)box(l0,l0+12.2,w0+r*2.5,w0+r*2.5+2.44,h.fb+rr*2.6,h.fb+rr*2.6+2.5,cc[(c0*7+rr*3+r*5)%6])})}}
    for(const s of h.sup){const sh=s[2]-h.fb,tw=b*.8;
     push(dep((s[0]+s[1])/2,o),()=>box(s[0],s[1],o-tw,o+tw,h.fb,s[2],hk=='sub'?'#3a4046':hk=='frigate'?'#9aa1a7':hk=='sar'&&s[2]>6?'#d6452b':'#ecebe6',!isS&&sh>2.5&&t.hull!='sub'&&!(hk=='frigate'&&s[2]<15)?(a,c)=>windows([...a],[...c],s[2],sh):null));
     if(!isS&&sh>3&&t.hull!='sub'&&hk!='frigate'&&hk!='hadag'&&hk!='sar'&&(isBigH||hk=='small'||hk=='tug')){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25;
