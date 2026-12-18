@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.1.4
+KVR-Trainer 2.1.5
 
 MIT License
 
@@ -73,6 +73,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .setbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){.setbar .ver{padding-left:16px}} /* auf dem Handy rückt die Versionsangabe in eine eigene Zeile */
 .setbtn{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);min-height:44px;padding:0 16px;font-size:15px;cursor:pointer}
 .setbtn:hover{border-color:var(--ink)}
 .setsum{color:var(--dim);font-size:14px}
@@ -96,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.1.4</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.1.5</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -187,7 +188,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.1.4 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.1.5 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -834,42 +835,42 @@ function genHH(night){
  let c=pick(['r1','r2','r3','r4','k1','k2','k3','k4']),mk=(o,ans,others,exp,ref)=>{const opts=shuf([ans,...others]);return mkQ(Object.assign({cat:'hh',chart:'none',night,opts,ans,exp:`<p>${exp}</p><p class="ref">${ref}</p>`},o))};
  const OWNH='Du: Segelyacht 11 m, unter Motor.';const _mk=mk;
  mk=(o,...r)=>_mk(Object.assign({shore:{s:1+Math.floor(Math.random()*50),p:c[0]=='k'}},o),...r); // Köhlfleet: Lotsenhaus Seemannshöft am Nordufer gegenüber // gegenüberliegendes Elbufer im Bild
- if(c=='r1')return mk({kind:'ves',v:{k:'power_big',phi:-35,var:0,hl:'big'},b:55,prompt:'Wer hat Vorrang?',sit:`${OWNH} Du läufst aus dem Rüschkanal (Finkenwerder) nach Norden in die Elbe aus. Von Steuerbord kommt elbabwärts ein Containerschiff.`},
+ if(c=='r1')return mk({C:0,kind:'ves',v:{k:'power_big',phi:-35,var:0,hl:'big'},b:55,prompt:'Wer hat Vorrang?',sit:`${OWNH} Du läufst aus dem Rüschkanal (Finkenwerder) nach Norden in die Elbe aus. Von Steuerbord kommt elbabwärts ein Containerschiff.`},
   'Das Containerschiff – Fahrzeuge im Hauptfahrwasser haben Vorrang vor Fahrzeugen aus sonstigen Verkehrsflächen',
   ['Du – er kommt von deiner Steuerbordseite, du von seiner Backbordseite: er muss ausweichen','Du – Fahrzeuge, die einen Hafen verlassen, haben Vorrang','Keiner – beide ändern den Kurs nach Steuerbord'],
   'Die Elbe von Tinsdal bis Oortkaten ist im Hamburger Hafen <b>Hauptfahrwasser</b>, der Rüschkanal gehört zu den <b>sonstigen Verkehrsflächen</b>. Fahrzeuge im Hauptfahrwasser haben Vorrang vor Fahrzeugen, die aus Nebenfahrwassern oder sonstigen Verkehrsflächen kommen. Also warten, bis das Fahrwasser frei ist. Im Hafen gelten alle Verkehrsflächen als Fahrwasser im Sinne der SeeSchStrO.',
   `${HVO} § 4 Abs. 1 Nr. 1 und 3, Abs. 2; § 20 Abs. 4 Nr. 1`);
- if(c=='r2')return mk({kind:'plain',prompt:'Wo darfst du fahren?',sit:`${OWNH} Du bist aus dem Rüschkanal ausgelaufen und willst elbabwärts Richtung Wedel.`},
+ if(c=='r2')return mk({C:270,kind:'plain',prompt:'Wo darfst du fahren?',sit:`${OWNH} Du bist aus dem Rüschkanal ausgelaufen und willst elbabwärts Richtung Wedel.`},
   'Auch auf den Wasserflächen südlich des südlichen Tonnenstrichs – von der Einfahrt Rüschkanal bis zur Landesgrenze',
   ['Nur innerhalb des betonnten Fahrwassers, rechte Seite','Nur nördlich des nördlichen Tonnenstrichs','Überall – für Sportfahrzeuge gelten im Hafen keine Fahrregeln'],
   'Für <b>auslaufende</b> Sportfahrzeuge erlaubt die Hafenverkehrsordnung im Hauptfahrwasser der Unterelbe von der Einfahrt Rüschkanal bis zur Landesgrenze ausdrücklich die Flächen südlich des südlichen Tonnenstrichs. So bleibt das betonnte Fahrwasser für die Großschifffahrt frei. Sonst gilt im Hafen: nach Möglichkeit die rechte Fahrwasserseite halten.',
   `${HVO} § 21 Abs. 1 Satz 1, § 20 Abs. 1`);
- if(c=='r3')return mk({kind:'plain',prompt:'Darfst du kreuzen?',sit:'Du: Segelyacht 11 m unter Segeln. Nach dem Auslaufen aus dem Rüschkanal willst du elbabwärts – der Wind kommt genau von vorn aus West.'},
+ if(c=='r3')return mk({C:270,kind:'plain',prompt:'Darfst du kreuzen?',sit:'Du: Segelyacht 11 m unter Segeln. Nach dem Auslaufen aus dem Rüschkanal willst du elbabwärts – der Wind kommt genau von vorn aus West.'},
   'Ja, aber du darfst die durchgehende Schifffahrt nicht behindern',
   ['Nein – im Hamburger Hafen ist Segeln verboten','Ja – als Segelfahrzeug müssen Maschinenfahrzeuge dir ausweichen','Nur zwischen den Tonnen des Fahrwassers'],
   'Segelfahrzeuge, die kreuzen müssen, dürfen die durchgehende Schifffahrt nicht behindern. Im Hamburger Hafen gelten alle Verkehrsflächen als Fahrwasser im Sinne der SeeSchStrO; dort hat die dem Fahrwasser folgende Schifffahrt Vorfahrt, und wer kreuzt oder quert, darf sie nicht behindern. Die KVR-Regel „Maschine weicht Segel“ hilft dir hier also nicht.',
   `${HVO} § 21 Abs. 1 Satz 2, § 4 Abs. 2; SeeSchStrO § 25 Abs. 1 und 2`);
- if(c=='r4')return mk({kind:'plain',night:true,prompt:'Was ist das für ein Feuer, und was folgt daraus für dich?',sit:`${OWNH} Nachts, Ausfahrt Rüschkanal. Laut Seekarte steht auf dem östlichen Molenkopf der Einfahrt ein rotes Feuer Iso.R.4s (6 m); rund 1 km westlich steht auf 32 m ein zweites rotes Feuer mit derselben Kennung.`},
+ if(c=='r4')return mk({C:0,kind:'plain',night:true,prompt:'Was ist das für ein Feuer, und was folgt daraus für dich?',sit:`${OWNH} Nachts, Ausfahrt Rüschkanal. Laut Seekarte steht auf dem östlichen Molenkopf der Einfahrt ein rotes Feuer Iso.R.4s (6 m); rund 1 km westlich steht auf 32 m ein zweites rotes Feuer mit derselben Kennung.`},
   'Unterfeuer der Richtfeuerlinie Finkenwerder (273°): Talfahrer steuern auf dieser Linie in Richtung der Einfahrt – achte beim Auslaufen besonders auf Schiffe von Osten',
   ['Backbord-Molenfeuer des Rüschkanals – beim Auslaufen an Backbord lassen','Sperrfeuer – das Auslaufen ist verboten, solange es brennt','Feuer eines Ankerliegers vor der Einfahrt'],
   'Laut Seekarte (OpenSeaMap) steht auf dem östlichen Molenkopf das <b>Unterfeuer Finkenwerder</b>, Iso.R.4s, 6 m; das <b>Oberfeuer</b> steht rund 1 km westlich auf 32 m Höhe. Die Leitlinie 273° führt elbabwärts fahrende Schiffe aus Richtung Teufelsbrück in Richtung dieser Stelle. Beim Auslaufen also besonders nach Osten schauen: Talfahrer kommen von dort auf die Einfahrt zu, bevor sie dem Fahrwasserverlauf folgen. Die Angaben stammen aus OpenSeaMap; maßgeblich sind amtliche Seekarte und Leuchtfeuerverzeichnis.',
   'OpenSeaMap (Finkenwerder Unterfeuer/Oberfeuer, Leitlinie 273°); '+HVO+' § 20 Abs. 4 Nr. 1');
- if(c=='k1')return mk({kind:'ves',v:{k:'power_small',phi:30,var:0,hl:'hadag'},b:-50,prompt:'Wer hat Vorrang?',sit:`${OWNH} Du läufst aus dem Köhlfleet in die Elbe aus. Von Backbord kommt auf der Elbe eine HADAG-Hafenfähre.`},
+ if(c=='k1')return mk({C:340,kind:'ves',v:{k:'power_small',phi:30,var:0,hl:'hadag'},b:-50,prompt:'Wer hat Vorrang?',sit:`${OWNH} Du läufst aus dem Köhlfleet in die Elbe aus. Von Backbord kommt auf der Elbe eine HADAG-Hafenfähre.`},
   'Die Fähre – Fahrzeuge im Hauptfahrwasser haben Vorrang vor Fahrzeugen aus Nebenfahrwassern',
   ['Du – im Köhlfleet bist du ja im Fahrwasser, und sie kommt von Backbord','Du – Fähren müssen im Hafen allen anderen Fahrzeugen ausweichen','Wer zuerst da ist'],
   'Das Köhlfleet ist im Hamburger Hafen ein <b>Nebenfahrwasser</b>, die Elbe <b>Hauptfahrwasser</b>. Fahrzeuge im Hauptfahrwasser haben Vorrang vor den aus Nebenfahrwassern kommenden. Die Kreuzungsregel spielt hier keine Rolle; für Hafenfähren gibt es keine Ausnahme zu deinen Gunsten.',
   `${HVO} § 4 Abs. 1 Nr. 1 und 2; § 20 Abs. 4 Nr. 1`);
- if(c=='k2')return mk({kind:'plain',prompt:'Wer hat Vorrang?',sit:`${OWNH} Du fährst im Köhlfleet Richtung Elbe. Aus dem Köhlfleethafen kommt an deiner Steuerbordseite ein Motorboot heraus.`},
+ if(c=='k2')return mk({C:340,kind:'plain',prompt:'Wer hat Vorrang?',sit:`${OWNH} Du fährst im Köhlfleet Richtung Elbe. Aus dem Köhlfleethafen kommt an deiner Steuerbordseite ein Motorboot heraus.`},
   'Du – Fahrzeuge im Nebenfahrwasser haben Vorrang vor Fahrzeugen aus sonstigen Verkehrsflächen',
   ['Das Motorboot – es kommt von Steuerbord','Das Motorboot – Maschinenfahrzeuge untereinander: wer den anderen an Steuerbord hat, weicht aus, und das bist du','Keiner – beide stoppen auf'],
   'Das Köhlfleet ist <b>Nebenfahrwasser</b>, der Köhlfleethafen eine <b>sonstige Verkehrsfläche</b>. Fahrzeuge im Nebenfahrwasser haben Vorrang vor den aus sonstigen Verkehrsflächen kommenden. Die Steuerbord-Regel (bzw. für Sportboote untereinander die KVR) gilt nur, wenn sich beide auf sonstigen Verkehrsflächen begegnen.',
   `${HVO} § 4 Abs. 1 Nr. 2 und 3; § 20 Abs. 4 Nr. 2 und 3; § 21 Abs. 1 Satz 3`);
- if(c=='k3')return mk({kind:'plain',prompt:'Darfst du gleich südlich des südlichen Tonnenstrichs fahren?',sit:`${OWNH} Du läufst aus dem Köhlfleet aus und willst elbabwärts Richtung Wedel.`},
+ if(c=='k3')return mk({C:340,kind:'plain',prompt:'Darfst du gleich südlich des südlichen Tonnenstrichs fahren?',sit:`${OWNH} Du läufst aus dem Köhlfleet aus und willst elbabwärts Richtung Wedel.`},
   'Nein – diese Ausnahme gilt erst ab der Einfahrt Rüschkanal; bis dahin nach Möglichkeit die rechte Fahrwasserseite halten',
   ['Ja – auslaufende Sportfahrzeuge dürfen im ganzen Hafen außerhalb der Tonnen fahren','Ja – aber nur unter Segeln','Nein – Sportfahrzeuge müssen immer in der Mitte des Fahrwassers fahren'],
   'Die Erlaubnis, die Flächen südlich des südlichen Tonnenstrichs zu benutzen, gilt für auslaufende Sportfahrzeuge nur im Hauptfahrwasser der Unterelbe <b>von der Einfahrt Rüschkanal bis zur Landesgrenze</b>. Das Köhlfleet mündet weiter elbaufwärts. Bis zum Rüschkanal gilt die allgemeine Regel: nach Möglichkeit rechte Seite halten – elbabwärts also die Nordseite – und die Verkehrswege nicht länger als nötig beanspruchen. Die linke Seite ist nur auf kurzen Strecken zwischen benachbarten Hafenbecken, Einfahrten oder Liegeplätzen zulässig, und nur, wenn die durchgehende Schifffahrt nicht gefährdet wird.',
   `${HVO} § 21 Abs. 1 Satz 1, § 20 Abs. 1 Satz 1 und 2`);
- return mk({kind:'ves',v:{k:'dg',phi:-25,var:0,hl:'tanker'},b:-20,prompt:'Welchen Abstand musst du mindestens halten?',sit:`Du: Motorboot 10 m, der Auspuff hat keinen Funkenfänger. Auf der Elbe vor Övelgönne, im Hamburger Hafen, kommt dir dieser Tanker entgegen; er zeigt ${night?'zusätzlich ein rotes Rundumlicht':'die Flagge „B“'}.`},
+ return mk({C:100,kind:'ves',v:{k:'dg',phi:-25,var:0,hl:'tanker'},b:-20,prompt:'Welchen Abstand musst du mindestens halten?',sit:`Du: Motorboot 10 m, der Auspuff hat keinen Funkenfänger. Auf der Elbe vor Övelgönne, im Hamburger Hafen, kommt dir dieser Tanker entgegen; er zeigt ${night?'zusätzlich ein rotes Rundumlicht':'die Flagge „B“'}.`},
   'Mindestens 30 m',
   ['Mindestens 10 m','Mindestens 100 m','Keinen festen Abstand – nur Sog und Wellenschlag vermeiden'],
   'Fahrzeuge mit laufenden Verbrennungsmotoren ohne wirksamen Funkenfänger müssen im Hamburger Hafen von Fahrzeugen mit den Sichtzeichen für bestimmte gefährliche Güter (Flagge „B“, nachts rotes Rundumlicht) mindestens 30 m Abstand halten. Die SeeSchStrO verlangt allgemein einen ausreichenden Sicherheitsabstand, besonders wegen Funkenflugs.',
