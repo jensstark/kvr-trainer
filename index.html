@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.3.20
+KVR-Trainer 2.3.21
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.20</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.21</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -193,7 +193,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.20 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.21 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1735,10 +1735,14 @@ function drawVessel(night,tt){
    push(dep(2,0),()=>prism(cab,FB,CT,(HADAG_AD?LIV.cab:'#f1f1ee'),band(2.75,4.25,2.3,(a,b)=>a[0]<-8.9&&b[0]<-8.9))); // Fahrgastkabine, Fenster ringsum außer an der Rückwand
    push(dep(2,0)+EPS,()=>{if(night)return;const rp=cab.map(p=>[p[0],p[1]*.98]).filter(p=>p[0]>-3.6);rp.unshift([-3.6,-cb*.98]);rp.push([-3.6,cb*.98]);ctx.strokeStyle='#59626a';ctx.lineWidth=Math.max(.6,KS(2,0)*.07);ctx.beginPath();rp.forEach((p,q)=>{const r=P(p[0],p[1],CT+1.05);q?ctx.lineTo(...r):ctx.moveTo(...r)});ctx.stroke();ctx.beginPath();for(let q=0;q<rp.length-1;q++){const a=rp[q],b=rp[q+1],m=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/1.8));for(let k2=0;k2<m;k2++){const p=lerp3(a,b,k2/m);ctx.moveTo(...P(p[0],p[1],CT));ctx.lineTo(...P(p[0],p[1],CT+1.05))}}ctx.stroke()}); // Reling um das Freideck
    const arch=sg=>{const pts=[];for(let q=0;q<=12;q++){const a=q/12*Math.PI/2;pts.push([-8.9-5.3*Math.cos(a),sg*2.3,FB+5.45*Math.sin(a)])}pts.push([-8.9,sg*2.3,FB]);return pts}; // Treppenbogen achtern, Seitenfläche
-   push(dep(-11,0),()=>{const far=faces(0,1,-11,2.3)?-1:1;poly(arch(far),c(shadeCol((HADAG_AD?LIV.arch:'#f1f1ee'),.8)));for(let q=0;q<12;q++){const a0=q/12*Math.PI/2,a1=(q+1)/12*Math.PI/2,P0=[-8.9-5.3*Math.cos(a0),FB+5.45*Math.sin(a0)],P1=[-8.9-5.3*Math.cos(a1),FB+5.45*Math.sin(a1)];poly([[P0[0],-2.3,P0[1]],[P1[0],-2.3,P1[1]],[P1[0],2.3,P1[1]],[P0[0],2.3,P0[1]]],c(shadeCol((HADAG_AD?LIV.arch:'#f1f1ee'),.7+.3*Math.cos(a0))))}if(HADAG_AD&&!night)for(let q=0;q<12;q++){const a0=q/12*Math.PI/2,a1=(q+1)/12*Math.PI/2,am=(a0+a1)/2,lm=-8.9-5.3*Math.cos(am),hm=FB+5.45*Math.sin(am);if((camL-lm)*-Math.cos(am)+(EYE-hm)*Math.sin(am)<=0)continue;const P0=[-8.9-5.3*Math.cos(a0),FB+5.45*Math.sin(a0)],P1=[-8.9-5.3*Math.cos(a1),FB+5.45*Math.sin(a1)],sh=.7+.3*Math.cos(a0);for(const [t0,t1,col] of [[-.62,.62,'#1f5fa8'],[-.36,.36,'#faf9f5'],[-.12,.12,LIV.cab],[1.5,1.82,LIV.cab],[-1.82,-1.5,LIV.cab]])poly([[P0[0],t0,P0[1]],[P1[0],t0,P1[1]],[P1[0],t1,P1[1]],[P0[0],t1,P0[1]]],shadeCol(col,sh))}poly(arch(-far),c((HADAG_AD?LIV.arch:'#f1f1ee')))});
+   push(dep(-11,0),()=>{const far=faces(0,1,-11,2.3)?-1:1,FS=1;poly(arch(far),c(shadeCol((HADAG_AD?LIV.arch:'#f1f1ee'),.8)));for(let q=0;q<12;q++){const a0=q/12*Math.PI/2,a1=(q+1)/12*Math.PI/2,P0=[-8.9-5.3*Math.cos(a0),FB+5.45*Math.sin(a0)],P1=[-8.9-5.3*Math.cos(a1),FB+5.45*Math.sin(a1)];poly([[P0[0],-2.3,P0[1]],[P1[0],-2.3,P1[1]],[P1[0],2.3,P1[1]],[P0[0],2.3,P0[1]]],c(shadeCol((HADAG_AD?LIV.arch:'#f1f1ee'),.7+.3*Math.cos(a0))))}if(HADAG_AD&&!night){const AP=(t,a)=>[-8.9-5.3*Math.cos(a),t,FB+5.45*Math.sin(a)],TW=1.45,N=14; /* Signalflaggen K – V – R untereinander auf dem Bogen, K oben; Liek links von achtern gesehen */
+    const FL=[['K',.80,1.18,(u,v)=>u<.5?'#f2c200':'#1f4f9a'],['V',.42,.76,(u,v)=>Math.abs(u-v)<.13||Math.abs(u+v-1)<.13?'#c8102e':'#faf9f5'],['R',.04,.38,(u,v)=>Math.abs(u-.5)<.09||Math.abs(v-.5)<.11?'#f2c200':'#c8102e']];
+    for(const [nm,a0,a1] of FL)for(let k=0;k<6;k++){const m=.03,aa=a1+m-(a1-a0+2*m)*k/6,ab=a1+m-(a1-a0+2*m)*(k+1)/6,am=(aa+ab)/2,lm=-8.9-5.3*Math.cos(am),hm=FB+5.45*Math.sin(am);if((camL-lm)*-Math.cos(am)+(EYE-hm)*Math.sin(am)<=0)continue;const T2=TW+.12;poly([AP(-T2,aa),AP(T2,aa),AP(T2,ab),AP(-T2,ab)],shadeCol('#faf9f5',.75+.25*Math.cos(am)))} /* weißer Rand um jede Flagge */
+    for(const [nm,a0,a1,col] of FL)for(let i=0;i<N;i++)for(let k=0;k<N;k++){const v0=k/N,v1=(k+1)/N,aa=a1-(a1-a0)*v0,ab=a1-(a1-a0)*v1,am=(aa+ab)/2,lm=-8.9-5.3*Math.cos(am),hm=FB+5.45*Math.sin(am);if((camL-lm)*-Math.cos(am)+(EYE-hm)*Math.sin(am)<=0)continue;
+     const u=(i+.5)/N,tt=x=>FS*(-TW+2*TW*x),c2=shadeCol(col(u,(k+.5)/N),.75+.25*Math.cos(am));poly([AP(tt(i/N),aa),AP(tt((i+1)/N),aa),AP(tt((i+1)/N),ab),AP(tt(i/N),ab)],c2)}}poly(arch(-far),c((HADAG_AD?LIV.arch:'#f1f1ee')))});
    push(dep(-6.3,0)+EPS,()=>prism([[-9.1,-2.3],[-3.8,-2.3],[-3.8,2.3],[-9.1,2.3]],CT,7.0,(HADAG_AD?LIV.ped:'#f1f1ee'))); // Sockel des Steuerhauses
    const wh=[[-9.6,-2.7],[-3.6,-2.7],[-3.0,-1.6],[-3.0,1.6],[-3.6,2.7],[-9.6,2.7]];
-   push(dep(-6.3,0)+2*EPS,()=>{prism(wh,7.0,8.45,(HADAG_AD?LIV.wh:'#f1f1ee'),band(7.25,8.25,1.5,(a,b)=>a[0]<-9.5&&b[0]<-9.5));prism(wh.map(p=>[p[0]+(p[0]<-9?-.15:.15),p[1]*1.04]),8.45,8.65,'#3d4248')}); // Steuerhaus mit Fensterband vorn und seitlich, Dachkante
+   push(dep(-6.3,0)+2*EPS,()=>{prism(wh,7.0,8.45,(HADAG_AD?LIV.wh:'#f1f1ee'),band(7.25,8.25,1.5));prism(wh.map(p=>[p[0]+(p[0]<-9?-.15:.15),p[1]*1.04]),8.45,8.65,'#3d4248')}); // Steuerhaus mit Fensterband vorn und seitlich, Dachkante
    if(HADAG_AD&&!night)for(const sg of [-1,1])if(faces(0,sg,-11,sg*2.3))push(dep(-11,0)+EPS,()=>{const t=sg*2.32,lc=-11.6,hc=3.55,r=1.6,Q3=(a,rr)=>P(lc+Math.sin(a)*rr*-sg*sg,t,hc+Math.cos(a)*rr),ring=(rr,col)=>{ctx.fillStyle=col;ctx.beginPath();for(let q=0;q<=36;q++){const p=Q3(q/36*2*Math.PI,rr);q?ctx.lineTo(...p):ctx.moveTo(...p)}ctx.fill()}; /* Kompassrose auf dem Treppenbogen am Heck */
     ring(r,'#faf9f5');ring(r*.93,'#16324f');ring(r*.86,'#faf9f5');
     for(let q=0;q<8;q++){const a=q*Math.PI/4,big=q%2==0,R1=big?r*.84:r*.55,w=big?.2:.16;for(const side of [-1,1]){ctx.fillStyle=q==0?(side<0?'#d6452b':'#a8321f'):(side<0?'#16324f':'#3d6ea5');ctx.beginPath();ctx.moveTo(...Q3(0,0));ctx.lineTo(...Q3(a,R1));ctx.lineTo(...Q3(a+side*w*Math.PI/2,r*.18));ctx.fill()}}
