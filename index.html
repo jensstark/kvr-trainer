@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.0.3
+KVR-Trainer 2.0.4
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.0.3</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.0.4</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -186,7 +186,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.0.3 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.0.4 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -1435,8 +1435,10 @@ function bow(night,b,fog){ // eigenes Vorschiff perspektivisch: Auge 2 m über W
  // angedeuteter Bugkorb, vorn offen: je Seite zwei Stützen mit Handlauf dazwischen
  const cs=C||'#a9b0b6';
  for(const sg of [-1,1]){const a=[TIP-1.5,sg*(hb(TIP-1.5)-.08)],m=[TIP-.55,sg*.36],e=[TIP-.2,sg*.2];
-  line([[a[0],a[1],dh(a[0])+0.6],[m[0],m[1],dh(m[0])+0.52]],cs,2);
-  line([[a[0],a[1],dh(a[0])],[a[0],a[1],dh(a[0])+.6]],cs,1.8);line([[m[0],m[1],dh(m[0])],[m[0],m[1],dh(m[0])+0.52]],cs,1.8);
+  {const L=Math.hypot(a[0]-m[0],a[1]-m[1]),ux=(a[0]-m[0])/L,uy=(a[1]-m[1])/L,rho=.22,pt=[[m[0],m[1],dh(m[0])]]; // vordere Stütze geht im Bogen in den Handlauf über
+   for(let k=0;k<=8;k++){const th=k/8*Math.PI/2,o=rho*(1-Math.cos(th)),f=m[0]+ux*o;pt.push([f,m[1]+uy*o,dh(f)+.52-rho+rho*Math.sin(th)])}
+   pt.push([a[0],a[1],dh(a[0])+.6]);line(pt,cs,2)}
+  line([[a[0],a[1],dh(a[0])],[a[0],a[1],dh(a[0])+.6]],cs,1.8);
   // Seezaun nach achtern: Relingsstützen alle 2 m, zwei Durchzüge bis zum Bugkorb
   const st=[a[0]-2,a[0]-4,a[0]-6,-2.9].map(f=>[f,sg*(hb(f)-.08)]); // bis zum Heckkorb am Spiegel (2,9 m achteraus)
   for(const q of st)line([[q[0],q[1],dh(q[0])],[q[0],q[1],dh(q[0])+.6]],cs,1.8);
