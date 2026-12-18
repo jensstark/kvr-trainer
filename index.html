@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.3.0
+KVR-Trainer 2.3.1
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.0</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.1</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -193,7 +193,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.0 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.1 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -240,6 +240,7 @@ const HULL={
  tanker:[{l0:-60,l1:60,b:20,fb:5,sup:[[-58,-38,18]]}], // Öltanker: Brücke achtern, flaches Deck mit Rohrleitungen
  gas:[{l0:-60,l1:60,b:20,fb:7,sup:[[-58,-38,19]]}], // Gastanker mit Kugeltanks
  frigate:[{l0:-62,l1:62,b:16,fb:6,sup:[[-30,22,13],[8,20,19]]}], // Fregatte der Marine, grau
+ minehunter:[{l0:-27,l1:27,b:9.2,fb:3.4,sup:[[-13,15,7.5],[3,12,10.5]]}], // Minenjagdboot Frankenthal-Klasse: 54,4 m × 9,2 m, grau, Aufbau mittschiffs bis vorn, Gittermast
  tug:[{l0:-14,l1:14,b:9,fb:2.5,sup:[[0,9,7]]}], // Schlepper
  sar:[{l0:-11.5,l1:11.5,b:6,fb:2.2,sup:[[-4,6,5.2],[-1,5,7.2]]}], // Seenotrettungskreuzer der 23-m-Klasse
  hadag:[{l0:-14,l1:14,b:7,fb:1.6,sup:[[-11,11,4.4],[-1.5,3.5,6.6]]}], // HADAG-Hafenfähre
@@ -280,7 +281,7 @@ const T={
  anchor:{n:'Ankerlieger, wahrscheinlich 100 m oder länger',hull:'big',side:0,L:()=>[RD('W',52,14.5),RD('W',-53,9),...[-40,-20,0,20,40].map(l=>({k:'deck',c:'W',l,t:0,h:8.6}))],day:[{s:'ball',l:40,h:14}],dk:'anchor',dn:'Ankerlieger',r:'Regel 30 a, c',d:'Vorn ein weißes Rundumlicht, achtern ein niedrigeres; die Decksbeleuchtung darf jeder Ankerlieger einschalten, ab 100 m Länge muss er es (Regel 30 c). Unter 50 m genügt ein Rundumlicht (Regel 30 b). Am Tage ein Ball vorn.'},
  anchor_small:{n:'Ankerlieger unter 50 m',hull:'small',side:0,L:()=>[RD('W',12,9)],day:[{s:'ball',l:12,h:9}],dk:'anchor',dn:'Ankerlieger',r:'Regel 30 b',d:'Unter 50 m genügt ein weißes Rundumlicht dort, wo es am besten gesehen wird. Am Tage ein Ball.'},
  aground:{n:'Grundsitzer (auf Grund gelaufenes Fahrzeug)',hull:'big',side:0,L:()=>[RD('W',52,14.5),RD('W',-53,9),RD('R',5,21),RD('R',5,18.5)],day:[{s:'ball',l:5,h:21.5},{s:'ball',l:5,h:18.5},{s:'ball',l:5,h:15.5}],dk:'aground',dn:'Grundsitzer (auf Grund gelaufenes Fahrzeug)',r:'Regel 30 d',d:'Ankerlichter plus zwei rote Rundumlichter übereinander. Am Tage drei Bälle übereinander.'},
- mine:{n:'Minenräumfahrzeug',hull:'big',L:()=>[...BIG(),RD('G',30,26),RD('G',30,23.5,5.5),RD('G',30,23.5,-5.5)],day:[{s:'ball',l:30,h:26,mast:1},{s:'ball',l:30,h:23.5,t:5.5},{s:'ball',l:30,h:23.5,t:-5.5}],dk:'mine',dn:'Minenräumfahrzeug',r:'Regel 27 f',d:'Lichter eines Maschinenfahrzeugs plus drei grüne Rundumlichter: eins am Vormasttopp, je eins an den Rahnocken. Nicht näher als 1000 m herangehen.'},
+ mine:{n:'Minenräumfahrzeug',hull:'minehunter',L:()=>[M(-4,14),...SD(8,7,4.4),ST(-26.5,4),RD('G',-4,19),RD('G',-4,16.5,3.4),RD('G',-4,16.5,-3.4)],day:[{s:'ball',l:-4,h:19,mast:1},{s:'ball',l:-4,h:16.5,t:3.4},{s:'ball',l:-4,h:16.5,t:-3.4}],dk:'mine',dn:'Minenräumfahrzeug',r:'Regel 27 f',d:'Lichter eines Maschinenfahrzeugs plus drei grüne Rundumlichter: eins am Vormasttopp, je eins an den Rahnocken. Nicht näher als 1000 m herangehen.'},
  hover:{n:'Luftkissenfahrzeug (ohne Verdrängung)',hull:'small',night:1,L:()=>[...SMALL(),FL('Y',-4,12)],r:'Regel 23 b',d:'Lichter eines Maschinenfahrzeugs plus ein gelbes Rundum-Funkellicht.'},
  dg:{n:'Fahrzeug mit bestimmten gefährlichen Gütern',sss:1,hull:'big',L:()=>[...BIG(),RD('R',5,20)],day:[{s:'flagB',l:30,h:25}],dk:'dg',dn:'Fahrzeug mit gefährlichen Gütern',r:'SeeSchStrO Anlage II.1 Nr. 6',d:'Zusätzlich ein rotes Rundumlicht; am Tage die Flagge „B“. Gilt auch vor Anker und festgemacht.'},
  zoll:{n:'Zollfahrzeug',sss:1,hull:'small',L:()=>[...SMALL(),RD('G',-4,15),RD('G',-4,13.5),RD('G',-4,12)],day:[{s:'flagG',l:-4,h:13}],dk:'zoll',dn:'Zollfahrzeug',r:'SeeSchStrO Anlage II.1 Nr. 2',d:'Drei grüne Rundumlichter senkrecht übereinander zusätzlich zu den KVR-Lichtern; am Tage eine viereckige grüne Flagge.'},
@@ -1618,7 +1619,7 @@ function drawNearShip(night,tt){
 function drawVessel(night,tt){
  const v=Q.v,t=T[v.k];if(t.hull=='sail'&&v.cat===undefined)v.cat=Math.random()<.3; // Segler: gelegentlich ein Katamaran
  if(v.hl===undefined)v.hl=(Q.cat=='ves'||v.k=='dg'||v.k=='police')&&HVAR[v.k]?pick(HVAR[v.k]):null; // Erscheinungsform nur dort, wo kein Text den Schiffstyp festlegt
- const hk=v.hl||t.hull,isBigH=['big','tanker','gas','frigate','trawler'].includes(hk),lm=HLM[hk];
+ const hk=v.hl||t.hull,isBigH=['big','tanker','gas','frigate','trawler','minehunter'].includes(hk),lm=HLM[hk];
  let mi=0;const L=t.L(v.var).map(x=>{if(!lm)return x;if(lm.s&&(x.k=='G'||x.k=='R'))return {...x,l:lm.s[0],h:lm.s[1],t:Math.sign(x.t)*lm.s[2]};if(lm.m&&x.k=='mast'){const m=lm.m[Math.min(mi++,lm.m.length-1)];return {...x,l:m[0],h:m[1]}}if(lm.st&&x.k=='stern')return {...x,l:lm.st[0],h:lm.st[1]};if(lm.fl&&x.k=='flash')return {...x,l:lm.fl[0],h:lm.fl[1]};if(lm.dk&&x.k=='deck')return {...x,h:lm.dk};if(lm.aw&&x.k=='round'&&x.c=='W'&&x.l<-50)return {...x,l:lm.aw};return x}),hulls=v.cat&&t.hull=='sail'?HULL.cat:HULL[hk],phi=(v.phi-(Q.vd?Q.vb||0:0))*R,day=dayOf(t,v.var); // mit echter Peilung blickt die Kamera in Kursrichtung: Lage im Bild = Blickwinkel minus Peilung; Lichter weiter nach dem wahren Blickwinkel
  const lmin=Math.min(...hulls.map(h=>h.l0)),lmax=Math.max(...hulls.map(h=>h.l1));
  const span=lmax-lmin,hmax=Math.max(hk=='plane'?9:18,...L.map(x=>x.h),...day.map(x=>x.h+3));
@@ -1695,8 +1696,8 @@ function drawVessel(night,tt){
    const hd=l=>h.fb*(1+rise*Math.max(0,(l-ls)/(h.l1-ls))**2);
    const dk=outline(0).map(p=>[p[0],p[1],hd(p[0])]),wl=outline(hk=='sub'?0:1).map(p=>[p[0],p[1],0]); // U-Boot: senkrechter Bug ohne Überhang
    const dNear=Math.max(...dk.map(p=>dep(p[0],p[1])));
-   if(hk=='kutter'&&v.fc==null)v.fc=Math.floor(Math.random()*4);const hullCol=night?NS:v.dark||hk=='sub'?'#2b3035':isS?'#f1f1ee':hk=='kutter'?['#1f4f8a','#b3261e','#2f4f3f','#33393f'][v.fc]:({tanker:'#6e2a24',gas:'#2f4a6b',frigate:'#7d868d',tug:'#22262a',sar:'#f1f1ee',hadag:'#f1f1ee',trawler:'#1f4f8a'})[hk]||'#33393f'; // Kutter: blau, rot, grün oder dunkel
-   const bands=night||hk=='sub'||v.dark||hk=='frigate'?[[0,1,hullCol]]:hk=='sar'?[[0,.18,'#1d1f22'],[.18,.72,hullCol],[.72,.86,'#d6452b'],[.86,1,hullCol]]:hk=='hadag'?[[0,.35,'#1d6b45'],[.35,1,hullCol]]:hk=='tug'?[[0,.3,'#8b2b22'],[.3,.8,hullCol],[.8,1,'#d6452b']]:isS?[[0,.55,hullCol],[.55,.72,'#1f4f8a'],[.72,1,hullCol]]:[[0,.25,'#8b2b22'],[.25,1,hullCol]];
+   if(hk=='kutter'&&v.fc==null)v.fc=Math.floor(Math.random()*4);const hullCol=night?NS:v.dark||hk=='sub'?'#2b3035':isS?'#f1f1ee':hk=='kutter'?['#1f4f8a','#b3261e','#2f4f3f','#33393f'][v.fc]:({tanker:'#6e2a24',gas:'#2f4a6b',frigate:'#7d868d',minehunter:'#7d868d',tug:'#22262a',sar:'#f1f1ee',hadag:'#f1f1ee',trawler:'#1f4f8a'})[hk]||'#33393f'; // Kutter: blau, rot, grün oder dunkel
+   const bands=night||hk=='sub'||v.dark||(hk=='frigate'||hk=='minehunter')?[[0,1,hullCol]]:hk=='sar'?[[0,.18,'#1d1f22'],[.18,.72,hullCol],[.72,.86,'#d6452b'],[.86,1,hullCol]]:hk=='hadag'?[[0,.35,'#1d6b45'],[.35,1,hullCol]]:hk=='tug'?[[0,.3,'#8b2b22'],[.3,.8,hullCol],[.8,1,'#d6452b']]:isS?[[0,.55,hullCol],[.55,.72,'#1f4f8a'],[.72,1,hullCol]]:[[0,.25,'#8b2b22'],[.25,1,hullCol]];
    push(dNear+EPS,()=>{
     // Schaum an der Wasserlinie, Bugwelle
     if(!night){noHeel=1;poly(outline(1).map(p=>[p[0]+(p[0]-(h.l0+h.l1)/2)*.04,o+(p[1]-o)*1.25,0]),'rgba(255,255,255,.45)');
@@ -1711,8 +1712,8 @@ function drawVessel(night,tt){
     const hwAt=x=>x<=ls?b:b*Math.sqrt(Math.max(0,1-((x-ls)/(h.l1-ls))**2)); // halbe Rumpfbreite: vorn im Bug schmaler
     for(let l=-30;l+12.2<=46;l+=12.8){const nr=Math.min(Math.floor(b*1.68/2.5),Math.floor(2*(hwAt(l+12.2)-.5)/2.5)),w0=o-nr*2.5/2;if(nr<1)continue;const c0=ci++,l0=l;push(dep(l0+6.1,o),()=>{const rows=[...Array(nr).keys()].sort((a,c)=>Math.abs(w0+c*2.5+1.22-camT)-Math.abs(w0+a*2.5+1.22-camT));for(let rr=0;rr<2;rr++)for(const r of rows)box(l0,l0+12.2,w0+r*2.5,w0+r*2.5+2.44,h.fb+rr*2.6,h.fb+rr*2.6+2.5,cc[(c0*7+rr*3+r*5)%6])})}}
    for(const s of h.sup){const sh=s[2]-h.fb,tw=b*.8;
-    push(dep((s[0]+s[1])/2,o),()=>box(s[0],s[1],o-tw,o+tw,h.fb,s[2],hk=='sub'?'#3a4046':hk=='frigate'?'#9aa1a7':hk=='sar'&&s[2]>6?'#d6452b':'#ecebe6',!isS&&sh>2.5&&t.hull!='sub'&&!(hk=='frigate'&&s[2]<15)?(a,c)=>windows([...a],[...c],s[2],sh):null));
-    if(!isS&&sh>3&&t.hull!='sub'&&hk!='frigate'&&hk!='hadag'&&hk!='sar'&&(isBigH||hk=='small'||hk=='tug')){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25;
+    push(dep((s[0]+s[1])/2,o),()=>box(s[0],s[1],o-tw,o+tw,h.fb,s[2],hk=='sub'?'#3a4046':(hk=='frigate'||hk=='minehunter')?'#9aa1a7':hk=='sar'&&s[2]>6?'#d6452b':'#ecebe6',!isS&&sh>2.5&&t.hull!='sub'&&!((hk=='frigate'||hk=='minehunter')&&s[2]<15)?(a,c)=>windows([...a],[...c],s[2],sh):null));
+    if(!isS&&sh>3&&t.hull!='sub'&&hk!='frigate'&&hk!='minehunter'&&hk!='hadag'&&hk!='sar'&&(isBigH||hk=='small'||hk=='tug')){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25;
      push(dep(fl+fw2,o)+EPS,()=>{box(fl,fl+fw2*2,o-fw2,o+fw2,s[2],s[2]+fh*.7,'#4a5056');box(fl,fl+fw2*2,o-fw2,o+fw2,s[2]+fh*.7,s[2]+fh,'#b5473a')})}}
   }
   if(v.cat&&t.hull=='sail')push(dep(-.2,0)+EPS,()=>box(-3,2.5,-2.4,2.4,.7,1.3,night?NS:v.dark?'#2b3035':'#f1f1ee'));
@@ -1723,7 +1724,8 @@ function drawVessel(night,tt){
   if(hk=='tanker'){push(dep(5,0)+EPS,()=>box(-36,56,-1.2,1.2,5,6.4,'#8d8a80'));push(dep(0,0)+EPS,()=>box(-2,2,-9,9,5,6.6,'#9a968c'))} // Rohrleitungsbrücke und Ladeleitungen mittschiffs
   if(hk=='sar'&&!night){   for(const sg of [-1,1])if(faces(0,sg,4,sg*3))push(Math.max(...[[11.5,3],[11.5,-3],[-11.5,3],[-11.5,-3]].map(q=>dep(...q)))+.5,()=>{const hb2=HULL.sar[0].b/2,la=sg>0?1.5:7.5,lb=sg>0?7.5:1.5,A=P(la,sg*hb2,1.45),B=P(lb,sg*hb2,1.45),C=P(la,sg*hb2,.45); // Schriftzug SAR auf der Bordwand, lesbar von der jeweiligen Seite
     if(Math.hypot(B[0]-A[0],B[1]-A[1])<6)return;ctx.save();ctx.transform((B[0]-A[0])/100,(B[1]-A[1])/100,(C[0]-A[0])/30,(C[1]-A[1])/30,A[0],A[1]);ctx.fillStyle='#d6452b';ctx.font='800 34px Barlow, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('SAR',50,16);ctx.restore()})}
-  if(hk=='frigate'){push(dep(14,0)+2*EPS,()=>box(11,17,-2.2,2.2,19,24,'#8f969c'));push(dep(-14,0)+EPS,()=>box(-18,-8,-2.5,2.5,13,17,'#8f969c'));push(dep(36,0)+EPS,()=>box(34,38,-1.6,1.6,6,7.8,'#8f969c'))} // Hangar/Schornstein und Geschütz
+  if(hk=='minehunter'){push(dep(20,0)+EPS,()=>box(19,21,-.8,.8,3.4,4.6,'#6f767c'));push(dep(6,0)+2*EPS,()=>box(5,8,-1.6,1.6,10.5,11.6,'#8f969c'))} /* Geschütz auf dem Vorschiff, Radarplattform auf dem Brückendeck */
+   if(hk=='frigate'){push(dep(14,0)+2*EPS,()=>box(11,17,-2.2,2.2,19,24,'#8f969c'));push(dep(-14,0)+EPS,()=>box(-18,-8,-2.5,2.5,13,17,'#8f969c'));push(dep(36,0)+EPS,()=>box(34,38,-1.6,1.6,6,7.8,'#8f969c'))} // Hangar/Schornstein und Geschütz
   if(hk=='trawler')push(dep(-33,0)+EPS,()=>{for(const sg of [-1,1])box(-34,-32.8,sg*5.6-.6,sg*5.6+.6,5,15,night?NS:'#e0a526');box(-34,-32.8,-6.2,6.2,14,15.2,night?NS:'#e0a526')}); // Heckgalgen
   if(v.k=='trawl_big'&&!night)push(dep(-55,0),()=>line([[-33.4,0,14],[-75,0,-1]]));
   if(v.k=='trawl'&&hk=='kutter')for(const sg of [-1,1]){ // Baumkurrenkutter: Fangbäume schräg nach außen, Kurrleinen von der Baumnock nach achtern ins Wasser
