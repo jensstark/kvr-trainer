@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.2.16
+KVR-Trainer 2.2.17
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.2.16</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.2.17</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -188,7 +188,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.2.16 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.2.17 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -861,7 +861,7 @@ function genHH(night){
   ['Boote der Wasserschutzpolizei','Feuerlöschboote der Feuerwehr Hamburg','Seenotrettungsboote der DGzRS'],
   'Auf Seemannshöft liegt die <b>Lotsenstation</b> der Hamburger Hafenlotsen. Am Ponton davor liegen die Versetzboote (<i>Lotse 1, Lotse 3, Lotse 4</i> …), erkennbar an „PILOT“ am Aufbau. Sie fahren oft schnell und queren das Fahrwasser, um Lotsen an Bord der großen Schiffe zu bringen – rechne mit ihnen und halte Abstand. Nach HVO § 20 Abs. 1 Nr. 1 dürfen Fahrzeuge im Lotsenversetzdienst auch die linke Fahrwasserseite benutzen. Nachts zeigt ein Lotsenfahrzeug im Dienst weiß über rot.',
   `${HVO} § 20 Abs. 1 Nr. 1; KVR Regel 29; Lotsenhaus Seemannshöft (Wikipedia)`);
- if(c=='k1')return mk({C:340,kind:'ves',v:{k:'power_small',phi:30,var:0,hl:'hadag'},b:-50,prompt:'Wer hat Vorrang?',sit:`${OWNH} Du hast im Hafen der Yachtschule Eichler abgelegt, läufst aus dem Köhlfleet in die Elbe aus und willst ${Math.random()<.5?'elbabwärts (nach links)':'elbaufwärts (nach rechts)'}. Von Backbord kommt auf der Elbe eine HADAG-Hafenfähre.`},
+ if(c=='k1')return mk({C:340,kind:'ves',v:{k:'power_small',phi:30,var:0,hl:'hadag'},b:-50,prompt:'Wer hat Vorrang?',sit:`${OWNH} Du hast im Hafen der Yachtschule Eichler abgelegt, läufst aus dem Köhlfleet in die Elbe aus und willst ${Math.random()<.5?'elbabwärts':'elbaufwärts'}. Von Backbord kommt auf der Elbe eine HADAG-Hafenfähre.`},
   'Die Fähre – Fahrzeuge im Hauptfahrwasser haben Vorrang vor Fahrzeugen aus Nebenfahrwassern',
   ['Du – im Köhlfleet bist du ja im Fahrwasser, und sie kommt von Backbord','Du – Fähren müssen im Hafen allen anderen Fahrzeugen ausweichen','Wer zuerst da ist'],
   'Das Köhlfleet ist im Hamburger Hafen ein <b>Nebenfahrwasser</b>, die Elbe <b>Hauptfahrwasser</b>. Fahrzeuge im Hauptfahrwasser haben Vorrang vor den aus Nebenfahrwassern kommenden. Die Kreuzungsregel spielt hier keine Rolle; für Hafenfähren gibt es keine Ausnahme zu deinen Gunsten.',
