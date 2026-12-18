@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.0.4
+KVR-Trainer 2.0.5
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.0.4</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.0.5</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -186,7 +186,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.0.4 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.0.5 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -226,6 +226,7 @@ const HULL={
  small:[{l0:-17,l1:17,b:7,fb:3,sup:[[-9,3,7]]}],
  big:[{l0:-55,l1:55,b:18,fb:8,sup:[[-53,-33,17]]}],
  fish:[{l0:-14,l1:14,b:6,fb:3,sup:[[-3,6,6.5]]}],
+ kutter:[{l0:-10,l1:10,b:5.6,fb:1.7,sup:[[-1.5,3,4.6]]}], // Fischkutter um 20 m wie an Nord- und Ostsee üblich
  tow:[{l0:-12,l1:12,b:7,fb:3,sup:[[-4,6,7.5]]},{l0:-90,l1:-48,b:12,fb:4,sup:[]}],
  towlong:[{l0:-12,l1:12,b:7,fb:3,sup:[[-4,6,7.5]]},{l0:-262,l1:-220,b:12,fb:4,sup:[]}],
  push:[{l0:-10,l1:10,b:8,fb:3,sup:[[-6,3,9]]},{l0:11,l1:70,b:14,fb:3.5,sup:[]}],
@@ -248,11 +249,11 @@ const T={
  tow_long_ram:{n:'Manövrierbehinderter Schleppverband, Schlepplänge über 200 m',hull:'towlong',L:()=>[M(6,17),M(6,15),M(6,13),...SD(2,6,4),ST(-12,4),TW(-12,5.6),RD('R',-4,11),RD('W',-4,9),RD('R',-4,7),...SD(-224,3,6),ST(-262,3)],day:[{s:'dia',l:6,h:9},{s:'ball',l:-4,h:13.5},{s:'dia',l:-4,h:11.1},{s:'ball',l:-4,h:8.7},{s:'dia',l:-241,h:6}],dk:'towram',dn:'Manövrierbehinderter Schleppverband über 200 m',r:'Regel 24 a, 27 c',d:'Drei Topplichter übereinander, Schlepplicht, dazu Rot–Weiß–Rot rundum. Am Tage auf dem Schlepper Ball–Rhombus–Ball und der Rhombus des langen Schleppverbands, auf dem Anhang ein Rhombus. Gilt als manövrierbehindert (Regel 18).'},
  push:{n:'Schubverband (nicht starr verbunden)',hull:'push',L:()=>[M(3,13),M(3,11),...SD(0,6,4),ST(-10,4),...SD(68,4,7)],r:'Regel 24 c, f',d:'Schubschiff: zwei Topplichter übereinander, Seitenlichter, Hecklicht – aber kein gelbes Schlepplicht. Das geschobene Fahrzeug führt vorn Seitenlichter.'},
  along:{n:'Längsseits schleppender Verband',hull:'along',L:()=>[M(6,13),M(6,11),...SD(2,6,4),ST(-12,4),...SD(24,3,5.5,-10),ST(-20,3,-10)],r:'Regel 24 c, f',d:'Schlepper: zwei Topplichter übereinander, Seitenlichter, Hecklicht, kein Schlepplicht. Das längsseits geschleppte Fahrzeug: vorn Seitenlichter und ein Hecklicht.'},
- trawl:{n:'Trawler beim Fischen (mit Fahrt durchs Wasser)',hull:'fish',L:()=>[RD('G',4,10),RD('W',4,8),...SD(1,4,3.5),ST(-14,3.5)],day:[{s:'hour',l:4,h:9.5}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 b',d:'Grün über Weiß rundum; Seitenlichter und Hecklicht nur bei Fahrt durchs Wasser. Unter 50 m ist das achtere Topplicht freigestellt. Am Tage ein Stundenglas. In nächster Nähe anderer Fischer sind Zusatzzeichen nach Anlage II möglich (z. B. Weiß über Rot beim Einholen, Rot über Rot bei festgekommenem Netz) – nicht mit Lotse oder manövrierunfähig verwechseln.'},
+ trawl:{n:'Trawler beim Fischen (mit Fahrt durchs Wasser)',hull:'kutter',L:()=>[RD('G',.8,8),RD('W',.8,6),...SD(1,3.3,2.3),ST(-10,2.4)],day:[{s:'hour',l:.8,h:7.6}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 b',d:'Grün über Weiß rundum; Seitenlichter und Hecklicht nur bei Fahrt durchs Wasser. Unter 50 m ist das achtere Topplicht freigestellt. Am Tage ein Stundenglas. In nächster Nähe anderer Fischer sind Zusatzzeichen nach Anlage II möglich (z. B. Weiß über Rot beim Einholen, Rot über Rot bei festgekommenem Netz) – nicht mit Lotse oder manövrierunfähig verwechseln.'},
  trawl_big:{n:'Trawler, wahrscheinlich 50 m oder länger, beim Fischen (mit Fahrt durchs Wasser)',hull:'big',L:()=>[RD('G',30,20),RD('W',30,17.5),M(-28,30),...SD(8,12.5,9),ST(-55,9)],day:[{s:'hour',l:30,h:20}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 b',d:'Grün über Weiß rundum und ein Topplicht achterlicher und höher als das grüne Licht – Pflicht ab 50 m, unter 50 m freigestellt (Regel 26 b ii); bei Fahrt durchs Wasser Seitenlichter und Hecklicht. Am Tage ein Stundenglas. In nächster Nähe anderer Fischer kann ein Trawler zusätzlich Zeichen nach Anlage II zeigen: zwei weiße Lichter übereinander beim Ausbringen, Weiß über Rot beim Einholen, Rot über Rot bei festgekommenem Netz – jeweils tiefer als Grün über Weiß.'},
- fish:{n:'Fischendes Fahrzeug, nicht trawlend (mit Fahrt durchs Wasser)',hull:'fish',L:()=>[RD('R',4,10),RD('W',4,8),...SD(1,4,3.5),ST(-14,3.5)],day:[{s:'hour',l:4,h:9.5}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 c',d:'Rot über Weiß rundum; Seitenlichter und Hecklicht nur bei Fahrt durchs Wasser. Am Tage ein Stundenglas.'},
- fish_still:{n:'Fischendes Fahrzeug ohne Fahrt durchs Wasser',hull:'fish',side:0,L:()=>[RD('R',4,10),RD('W',4,8)],day:[{s:'hour',l:4,h:9.5}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 c',d:'Rot über Weiß rundum; ohne Fahrt durchs Wasser keine Seitenlichter und kein Hecklicht. Am Tage ein Stundenglas.'},
- fish_gear:{n:'Fischendes Fahrzeug, Fanggerät über 150 m ausgebracht',hull:'fish',L:()=>[RD('R',4,10),RD('W',4,8),RD('W',4,6,4.5),...SD(1,4,3.5),ST(-14,3.5)],day:[{s:'hour',l:4,h:9.5},{s:'coneU',l:4,h:8,t:4.5}],dk:'fishgear',dn:'Fischendes Fahrzeug mit Fanggerät über 150 m',r:'Regel 26 c ii',d:'Zusätzlich zu Rot über Weiß ein weißes Rundumlicht in Richtung des Fanggeräts; am Tage dort ein Kegel mit der Spitze nach oben.'},
+ fish:{n:'Fischendes Fahrzeug, nicht trawlend (mit Fahrt durchs Wasser)',hull:'kutter',L:()=>[RD('R',.8,8),RD('W',.8,6),...SD(1,3.3,2.3),ST(-10,2.4)],day:[{s:'hour',l:.8,h:7.6}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 c',d:'Rot über Weiß rundum; Seitenlichter und Hecklicht nur bei Fahrt durchs Wasser. Am Tage ein Stundenglas.'},
+ fish_still:{n:'Fischendes Fahrzeug ohne Fahrt durchs Wasser',hull:'kutter',side:0,L:()=>[RD('R',.8,8),RD('W',.8,6)],day:[{s:'hour',l:.8,h:7.6}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 c',d:'Rot über Weiß rundum; ohne Fahrt durchs Wasser keine Seitenlichter und kein Hecklicht. Am Tage ein Stundenglas.'},
+ fish_gear:{n:'Fischendes Fahrzeug, Fanggerät über 150 m ausgebracht',hull:'kutter',L:()=>[RD('R',.8,8),RD('W',.8,6),RD('W',-2,4.2,3.2),...SD(1,3.3,2.3),ST(-10,2.4)],day:[{s:'hour',l:.8,h:7.6},{s:'coneU',l:-2,h:5.2,t:3.2}],dk:'fishgear',dn:'Fischendes Fahrzeug mit Fanggerät über 150 m',r:'Regel 26 c ii',d:'Zusätzlich zu Rot über Weiß ein weißes Rundumlicht in Richtung des Fanggeräts; am Tage dort ein Kegel mit der Spitze nach oben.'},
  nuc:{n:'Manövrierunfähiges Fahrzeug (mit Fahrt durchs Wasser)',hull:'big',L:()=>[RD('R',30,25),RD('R',30,22),...SD(8,14,9),ST(-55,9)],day:[{s:'ball',l:30,h:24.5},{s:'ball',l:30,h:21}],dk:'nuc',dn:'Manövrierunfähiges Fahrzeug',r:'Regel 27 a',d:'Zwei rote Rundumlichter übereinander, keine Topplichter; bei Fahrt durchs Wasser zusätzlich Seitenlichter und Hecklicht. Am Tage zwei Bälle.'},
  nuc_still:{n:'Manövrierunfähiges Fahrzeug ohne Fahrt durchs Wasser',hull:'big',side:0,L:()=>[RD('R',30,25),RD('R',30,22)],day:[{s:'ball',l:30,h:24.5},{s:'ball',l:30,h:21}],dk:'nuc',dn:'Manövrierunfähiges Fahrzeug',r:'Regel 27 a',d:'Nur die zwei roten Rundumlichter, ohne Seiten- und Hecklichter. Am Tage zwei Bälle übereinander.'},
  ram:{n:'Manövrierbehindertes Fahrzeug (mit Fahrt durchs Wasser)',hull:'big',L:()=>[...BIG(),RD('R',5,20.5),RD('W',5,18),RD('R',5,15.5)],day:[{s:'ball',l:5,h:20.5},{s:'dia',l:5,h:17.5},{s:'ball',l:5,h:14.5}],dk:'ram',dn:'Manövrierbehindertes Fahrzeug',r:'Regel 27 b',d:'Rot–Weiß–Rot rundum übereinander; bei Fahrt durchs Wasser zusätzlich Topplicht(er), Seitenlichter und Hecklicht. Am Tage Ball–Rhombus–Ball.'},
@@ -1596,7 +1597,7 @@ function drawVessel(night,tt){
    const hd=l=>h.fb*(1+rise*Math.max(0,(l-ls)/(h.l1-ls))**2);
    const dk=outline(0).map(p=>[p[0],p[1],hd(p[0])]),wl=outline(t.hull=='sub'?0:1).map(p=>[p[0],p[1],0]); // U-Boot: senkrechter Bug ohne Überhang
    const dNear=Math.max(...dk.map(p=>dep(p[0],p[1])));
-   const hullCol=night?NS:v.dark||t.hull=='sub'?'#2b3035':isS?'#f1f1ee':'#33393f';
+   if(t.hull=='kutter'&&v.fc==null)v.fc=Math.floor(Math.random()*4);const hullCol=night?NS:v.dark||t.hull=='sub'?'#2b3035':isS?'#f1f1ee':t.hull=='kutter'?['#1f4f8a','#b3261e','#2f4f3f','#33393f'][v.fc]:'#33393f'; // Kutter: blau, rot, grün oder dunkel
    const bands=night||t.hull=='sub'||v.dark?[[0,1,hullCol]]:isS?[[0,.55,hullCol],[.55,.72,'#1f4f8a'],[.72,1,hullCol]]:[[0,.25,'#8b2b22'],[.25,1,hullCol]];
    push(dNear+EPS,()=>{
     // Schaum an der Wasserlinie, Bugwelle
@@ -1611,7 +1612,7 @@ function drawVessel(night,tt){
    if(v.k=='power_big'&&ln>80){const cc=['#b5473a','#2f6c8f','#d09a2c','#5c7f4a','#8a8f96'];let ci=0;
     for(let l=-30;l<46;l+=6.4){const c0=ci++,l0=l;push(dep(l0+3,o),()=>{for(let rr=0;rr<2;rr++)box(l0,l0+6,o-b*.84,o+b*.84,h.fb+rr*2.6,h.fb+rr*2.6+2.5,cc[(c0*7+rr*3)%5])})}}
    for(const s of h.sup){const sh=s[2]-h.fb,tw=b*.8;
-    push(dep((s[0]+s[1])/2,o),()=>box(s[0],s[1],o-tw,o+tw,h.fb,s[2],t.hull=='sub'?'#3a4046':'#ecebe6',!isS&&sh>3&&t.hull!='sub'?(a,c)=>windows([...a],[...c],s[2],sh):null));
+    push(dep((s[0]+s[1])/2,o),()=>box(s[0],s[1],o-tw,o+tw,h.fb,s[2],t.hull=='sub'?'#3a4046':'#ecebe6',!isS&&sh>2.5&&t.hull!='sub'?(a,c)=>windows([...a],[...c],s[2],sh):null));
     if(!isS&&sh>3&&t.hull!='sub'&&(t.hull=='big'||t.hull=='small')){const fw2=h.b*.1,fh=h.b*.3,fl=s[0]+(s[1]-s[0])*.25;
      push(dep(fl+fw2,o)+EPS,()=>{box(fl,fl+fw2*2,o-fw2,o+fw2,s[2],s[2]+fh*.7,'#4a5056');box(fl,fl+fw2*2,o-fw2,o+fw2,s[2]+fh*.7,s[2]+fh,'#b5473a')})}}
   }
@@ -1619,8 +1620,11 @@ function drawVessel(night,tt){
  // 3. Leinen und Fanggerät auf dem Wasser – mit ihrer Tiefe
   const line=pts=>{ctx.strokeStyle=night?NS:'#222';ctx.lineWidth=1.5/VZ;ctx.beginPath();const q=pts.map(p=>P(...p));ctx.moveTo(...q[0]);if(q.length==3)ctx.quadraticCurveTo(...q[1],...q[2]);else ctx.lineTo(...q[1]);ctx.stroke()};
   if(!night&&(t.hull=='tow'||t.hull=='towlong')){const e2=t.hull=='tow'?-48:-220;push(dep((e2-12)/2,0),()=>line([[-12,0,2.5],[(e2-12)/2,0,-.5],[e2,0,3]]))}
-  if(!night&&['trawl','trawl_big'].includes(v.k)){const l0=v.k=='trawl'?-14:-55;push(dep(l0-20,0),()=>line([[l0,0,2],[l0-40,0,-1]]))}
-  if(!night&&['fish_gear','fish','fish_still'].includes(v.k)){const L2=v.k=='fish_gear'?45:18;push(dep(2,(3+L2)/2),()=>{line([[2,3,1],[2,L2,-.3]]);for(let i=1;i<=4;i++){const tq=3+(L2-3)*i/4,p=P(2,tq,.1);ctx.fillStyle='#f2c200';ctx.beginPath();ctx.arc(p[0],p[1],Math.max(2/VZ,KS(2,tq)*.3),0,7);ctx.fill()}})}
+  if(!night&&v.k=='trawl_big')push(dep(-75,0),()=>line([[-55,0,2],[-95,0,-1]]));
+  if(v.k=='trawl'&&t.hull=='kutter')for(const sg of [-1,1]){ // Baumkurrenkutter: Fangbäume schräg nach außen, Kurrleinen von der Baumnock nach achtern ins Wasser
+   const tip=[.4,sg*7.5,6.2],foot=[.8,sg*.5,4.7];push(dep(.6,sg*4),()=>{const a=P(...foot),b2=P(...tip);ctx.strokeStyle=night?NS:'#c9a227';ctx.lineWidth=Math.max(1.5/VZ,KS(.6,sg*4)*.22);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b2);ctx.stroke()});
+   if(!night)push(dep(-8,sg*7.5),()=>line([tip,[-14,sg*7.5,-.3]]))}
+  if(!night&&['fish_gear','fish','fish_still'].includes(v.k)){const L2=v.k=='fish_gear'?45:18;push(dep(-2,(3+L2)/2),()=>{line([[-2,3,1],[-2,L2,-.3]]);for(let i=1;i<=4;i++){const tq=3+(L2-3)*i/4,p=P(-2,tq,.1);ctx.fillStyle='#f2c200';ctx.beginPath();ctx.arc(p[0],p[1],Math.max(2/VZ,KS(2,tq)*.3),0,7);ctx.fill()}})}
   // 4. Masten: Fuß auf dem Dach, wenn der Mast in einem Aufbau steht
   for(const l in ms){const h0=hulls.find(h=>l>=h.l0&&l<=h.l1),to=h0?h0.t||0:0;const pt=P(+l,to,ms[l]);let yt=pt[1];const xm=pt[0];for(const p of lp)if(Math.abs(p.px-xm)<r*1.3)yt=Math.min(yt,p.py-r);
    let foot=h0?h0.fb:2;if(h0)for(const s of h0.sup)if(+l>=s[0]&&+l<=s[1])foot=Math.max(foot,s[2]);if(v.k=='power_big'&&h0&&+l>=-30&&+l<=46)foot=Math.max(foot,h0.fb+5.1); // Mast steht in der Containerladung
