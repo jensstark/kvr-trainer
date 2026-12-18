@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.3.8
+KVR-Trainer 2.3.9
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.8</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.3.9</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -193,7 +193,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.8 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.3.9 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -926,7 +926,7 @@ function genSss(night){
   return mkQ({cat:'sss',kind:'plain',chart:'none',night,sound:'KLKLKL',prompt:'Was bedeutet dieses Signal?',sit:'Auf einer Seeschifffahrtsstraße hörst du von einem Tanker wiederholt dieses Signal.',opts:o,ans:'Bleib weg – Gefahr durch frei werdende gefährliche Stoffe oder Explosionsgefahr',
    exp:'<p>Kurz–lang, mindestens fünfmal je Minute mit etwa 2 s Pause: das <b>Bleib-weg-Signal</b>. Es wird gegeben, wenn gefährliche Güter oder radioaktive Stoffe frei werden oder frei zu werden drohen oder Explosionsgefahr besteht; ist die Einrichtung an Bord, gleichzeitig ein weißes Rundumlicht. Abstand halten! Kurz–lang–kurz–lang hieße dagegen „Schlepper wird angefordert“.</p><p class="ref">SeeSchStrO Anlage II.2 Nr. 2.2 und 7.1</p>'});}
  if(c=='bridge'){const k=pick(Object.keys(BRIDGE)),o=shuf([BRIDGE[k].m,...shuf(Object.keys(BRIDGE).filter(x=>x!=k)).slice(0,3).map(x=>BRIDGE[x].m)]);
-  return mkQ({cat:'sss',kind:'bridge',chart:'none',night,br:k,prompt:'Was zeigen dir die Signale?',sit:'Vor einer beweglichen Brücke bzw. einem Sperrwerk.',opts:o,ans:BRIDGE[k].m,
+  return mkQ({cat:'sss',kind:'bridge',chart:'none',night,br:k,brT:Math.random()<.5?'kap':'lin',prompt:'Was zeigen dir die Signale?',sit:'Vor einer beweglichen Brücke bzw. einem Sperrwerk.',opts:o,ans:BRIDGE[k].m,
    exp:`<p><b>${BRIDGE[k].m}.</b> Zwei rote nebeneinander: gesperrt; ein rotes: Freigabe wird vorbereitet; zwei grüne: frei, Gegenverkehr gesperrt; Rot-Rot mit Weiß über dem linken: nur Fahrzeuge mit sicher ausreichender Durchfahrtshöhe, Vorfahrt des Gegenverkehrs nach § 25 Abs. 5 beachten; Grün-Grün mit Weiß über dem linken: frei, aber mit Gegenverkehr; zwei rote übereinander: Anlage für die Schifffahrt gesperrt.</p><p class="ref">SeeSchStrO Anlage I A.19</p>`});}
  const motor=Math.random()<.4,own=motor?OWN.motor:OWN.sail,cc=pick(['cross','follow','join']);
  if(cc=='follow'){const g=geom([35,80],()=>rnd(0,360),ph=>Math.abs(ph)<100);if(!g)return genSss(night);
@@ -1970,9 +1970,10 @@ function drawRange(night,tt){
  const oc=COL[Q.ofc||'W'];glow(xf,yf,COL.W,3.5);glow(xr,yr,oc,3.5);refl(xf,hy+2,COL.W,H*.35,.5);refl(xr,hy+2,oc,H*.35,.35);
 }
 function drawBridge(night){ /* Bewegliche Brücke nach dem Vorbild der Lindaunisbrücke (Schlei): Wärterturm aus Backstein, Klappe als Fachwerk mit Gegengewicht, feste Fachwerküberbauten. Klappe offen bei Freigabe (gg, ggw), halb geöffnet während der Vorbereitung (r), sonst geschlossen */
- const d=140,FF=(W/2)/Math.tan(25*R),k=FF/d,yW=HY()+FF*2/d,deck=yW-4.5*k,cx=W/2,L=26*k,px=cx-L/2,qx=cx+L/2;
+ const d=140,FF=(W/2)/Math.tan(25*R),k=FF/d,yW=HY()+FF*2/d,deck=yW-(Q.brT=='kap'?3.3:4.5)*k,cx=W/2,L=26*k,px=cx-L/2,qx=cx+L/2;
  const st=Q.br,ang=(st=='gg'||st=='ggw')?76:st=='r'?32:0,a=ang*R,col=night?'#0b1118':'#6b4a3c',dk=night?'#090d12':'#3d4248',lw=Math.max(1,.35*k);
  const truss=(x0,y0,len,hh,rot)=>{ctx.save();ctx.translate(x0,y0);ctx.rotate(-rot);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(len,0);ctx.moveTo(0,-hh);ctx.lineTo(len,-hh);const n=Math.max(2,Math.round(len/(4*k)));for(let q=0;q<=n;q++){const x=len*q/n;ctx.moveTo(x,0);ctx.lineTo(x,-hh);if(q<n){ctx.moveTo(x,q%2?-hh:0);ctx.lineTo(len*(q+1)/n,q%2?0:-hh)}}ctx.stroke();ctx.fillStyle=dk;ctx.fillRect(0,-.5*k,len,.9*k);ctx.restore()};
+ if(Q.brT!='kap'){
  /* Ufer links: Böschung mit Steinschüttung, Wiese, Büsche und Bäume; Vorlandbrücke und Wärterturm stehen darauf */{const ex=px-20*k,top=deck-.3*k,r=(()=>{let q=7;return()=>(q=(q*9301+49297)%233280)/233280})();ctx.fillStyle=night?'#070b10':'#6d7a4f';ctx.beginPath();ctx.moveTo(-10,yW+1);ctx.lineTo(-10,top-1.5*k);ctx.lineTo(ex-6*k,top-1.5*k);ctx.lineTo(ex-2*k,top);ctx.lineTo(ex+3*k,yW);ctx.closePath();ctx.fill();if(!night){ctx.fillStyle='#9a9488';ctx.beginPath();ctx.moveTo(ex-2*k,top);ctx.lineTo(ex+3*k,yW+1);ctx.lineTo(ex-4*k,yW+1);ctx.lineTo(ex-5*k,top+1.2*k);ctx.closePath();ctx.fill()}
   for(let x=-5;x<ex-8*k;x+=(4+r()*5)*k){const rr=(2.5+r()*3.5)*k,h=(1+r()*4)*k;ctx.fillStyle=night?'#060a0e':['#3f5f35','#4a6b3d','#577a46'][Math.floor(r()*3)];ctx.beginPath();ctx.arc(x,top-1.5*k-h,rr,0,7);ctx.fill();if(h>3*k){ctx.fillRect(x-.3*k,top-1.5*k-h,.6*k,h)}}}
  /* Pfeiler */ctx.fillStyle=night?'#0a0e13':'#8a8a84';for(const x of [px,qx,qx+40*k,qx+80*k])ctx.fillRect(x-2*k,deck,4*k,yW-deck+1);
@@ -1982,6 +1983,20 @@ function drawBridge(night){ /* Bewegliche Brücke nach dem Vorbild der Lindaunis
  /* Klappe mit Gegengewicht, Drehpunkt am linken Pfeiler */truss(px,deck,L,3.5*k,a);
  ctx.save();ctx.translate(px,deck);ctx.rotate(-a);ctx.fillStyle=night?'#0b1118':'#77706a';ctx.fillRect(-7*k,-6*k,6*k,4.5*k);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(-1*k,-1.5*k);ctx.lineTo(0,0);ctx.moveTo(-1*k,-6*k);ctx.lineTo(3*k,-3.5*k);ctx.stroke();ctx.restore();
  ctx.fillStyle=night?'#0a0e13':'#4f565d';ctx.beginPath();ctx.arc(px,deck,1.6*k,0,7);ctx.fill();
+ }
+ else{ /* Schleibrücke Kappeln (Fotos Wikimedia Commons): Doppel-Klappbrücke, flache Betonbahn mit Geländer und Leuchten, Durchfahrt 27,5 m, Durchfahrtshöhe geschlossen 3,3 m (OpenSeaMap); zwei Klappen aus Stahl; Brückenhaus mit grünem Mansarddach links der Durchfahrt; hölzerne Leitwerke vor den Pfeilern */
+  coast(night,-10,W+10,[.004,.008,.01,.006,.012,.009,.005,.01,.008,.004],7);
+  const th=1.5*k,cc=night?'#0a0e13':'#c9ccce',cd=night?'#080c11':'#8d9296',rl=night?'#0b1118':'#5d6166';
+  ctx.fillStyle=night?'#0a0e13':'#9a9d9f';for(let x=px-20*k;x>-40*k;x-=20*k)ctx.fillRect(x-1*k,deck,2*k,yW-deck+1);for(let x=qx+20*k;x<W+40*k;x+=20*k)ctx.fillRect(x-1*k,deck,2*k,yW-deck+1);
+  ctx.fillStyle=night?'#0a0e13':'#8a8a84';ctx.fillRect(px-5*k,deck-th,5*k,yW-deck+th+1);ctx.fillRect(qx,deck-th,5*k,yW-deck+th+1); // Klappenpfeiler
+  ctx.fillStyle=cc;ctx.fillRect(-10,deck-th,px+10,th);ctx.fillRect(qx,deck-th,W*2,th);ctx.fillStyle=cd;ctx.fillRect(-10,deck-.35*k,px+10,.35*k);ctx.fillRect(qx,deck-.35*k,W*2,.35*k);
+  ctx.strokeStyle=rl;ctx.lineWidth=Math.max(1,.15*k);ctx.beginPath();for(const [x0,x1] of [[-10,px],[qx,W+10]]){ctx.moveTo(x0,deck-th-1.1*k);ctx.lineTo(x1,deck-th-1.1*k);for(let x=x0;x<x1;x+=2.5*k){ctx.moveTo(x,deck-th);ctx.lineTo(x,deck-th-1.1*k)}}ctx.stroke();
+  for(const x of [px-30*k,px-55*k,qx+12*k,qx+37*k,qx+62*k]){ctx.strokeStyle=rl;ctx.beginPath();ctx.moveTo(x,deck-th);ctx.lineTo(x,deck-th-8*k);ctx.lineTo(x+1.2*k,deck-th-8.2*k);ctx.stroke();if(night){ctx.fillStyle='rgba(255,214,150,.9)';ctx.fillRect(x+.8*k,deck-th-8.3*k,1.5,1.5)}}
+  {const hx=px-15*k,hw=9*k,hh=6*k,yb=deck-th;ctx.fillStyle=night?'#0a0e13':'#f2f1ec';ctx.fillRect(hx,yb-hh,hw,hh);ctx.fillStyle=night?'#070a0e':'#2f6b55';ctx.beginPath();ctx.moveTo(hx-.6*k,yb-hh);ctx.lineTo(hx+1.2*k,yb-hh-3*k);ctx.lineTo(hx+2.6*k,yb-hh-4.2*k);ctx.lineTo(hx+hw-2.6*k,yb-hh-4.2*k);ctx.lineTo(hx+hw-1.2*k,yb-hh-3*k);ctx.lineTo(hx+hw+.6*k,yb-hh);ctx.fill();ctx.fillRect(hx+hw/2-.3*k,yb-hh-6*k,.6*k,1.8*k);
+   ctx.fillStyle=night?'rgba(255,214,150,.85)':'#2e3a44';for(let q=0;q<3;q++){ctx.fillRect(hx+1.2*k+q*2.6*k,yb-hh+1.2*k,1.6*k,1.8*k);ctx.fillRect(hx+1.2*k+q*2.6*k,yb-hh+3.8*k,1.6*k,1.6*k)}ctx.fillStyle=night?'#0a0e13':'#e6e4dc';ctx.fillRect(hx+hw/2-1*k,yb-hh-3.2*k,2*k,1.4*k)} // Brückenhaus
+  const leaf=(x,dir)=>{ctx.save();ctx.translate(x,deck-th/2);ctx.rotate(dir*-a);const x0=dir>0?0:-L/2;ctx.fillStyle=night?'#0b1118':'#9aa0a5';ctx.fillRect(x0,-th*.7,L/2,th*1.4);if(!night){ctx.fillStyle='#7d8489';for(let q=1;q<6;q++)ctx.fillRect(x0+q*L/12,-th*.7,Math.max(1,.15*k),th*1.4);ctx.fillStyle='#c9ccce';ctx.fillRect(x0,-th*.7,L/2,.3*k)}ctx.restore()};leaf(px,1);leaf(qx,-1); // Klappen
+  {const d3=115,k3=FF/d3,y3=HY()+FF*2/d3,s3=x=>W/2+(x-W/2)*d/d3;ctx.fillStyle=night?'#090d12':'#5b4636';ctx.fillRect(s3(px-16*k),y3-1.6*k3,s3(px)-s3(px-16*k),1.6*k3);ctx.fillRect(s3(qx),y3-1.6*k3,s3(qx+16*k)-s3(qx),1.6*k3);ctx.fillStyle=night?'#070a0e':'#45352a';for(const [x0,x1] of [[s3(px-16*k),s3(px)],[s3(qx),s3(qx+16*k)]])for(let x=x0;x<x1;x+=1.4*k3)ctx.fillRect(x,y3-2.1*k3,.35*k3,2.1*k3)} // Leitwerke
+ }
  /* Betonnung vor der Durchfahrt nach OpenSeaMap: rote Bake (Backbord) links, grüne (Steuerbord) rechts, etwa 30 m vor der Brücke; gelbe Festmachetonnen als Warteplätze seitlich */
  {const d2=110,k2=FF/d2,y2=HY()+FF*2/d2,bk=(x,c)=>{const h=4.5*k2,w=Math.max(1.5,.35*k2);ctx.fillStyle=night?'#0b1118':c=='R'?'#c62828':'#2e7d32';ctx.fillRect(x-w/2,y2-h,w,h);if(c=='R')ctx.fillRect(x-w*1.6,y2-h-1.2*k2,w*3.2,1.2*k2);else{ctx.beginPath();ctx.moveTo(x-w*1.8,y2-h);ctx.lineTo(x,y2-h-1.5*k2);ctx.lineTo(x+w*1.8,y2-h);ctx.fill()}};
   bk(W/2+(px-W/2)*d/d2+1*k2,'R');bk(W/2+(qx-W/2)*d/d2-1*k2,'G');
@@ -1989,7 +2004,7 @@ function drawBridge(night){ /* Bewegliche Brücke nach dem Vorbild der Lindaunis
  /* Signallaternen am rechten Pfeiler der Durchfahrt; mit Fernglas groß in der Bildmitte */
  const z=bino?Math.max(10,W*.018):Math.max(2.5,k*.5),bx=bino?W/2:qx-1.2*k,by=bino?H*.42:deck-3.2*k; /* wie an der Lindaunisbrücke: Signalmast auf dem Pfeiler am Ende der Klappe, Laternen nebeneinander über dem Überbau */
  if(!bino){ctx.fillStyle=night?'#0b1118':'#2b2f33';ctx.fillRect(bx-.25*k,by,.5*k,yW-by-(yW-deck)*.2)}
- if(!bino&&!night){const sx=qx+1.6*k,sy=deck-4*k,sw=1.8*k,sh=1.8*k; /* rechts daneben Tafel „Ankern verboten“: weiß mit rotem Rand, schwarzer Anker, roter Schrägbalken */
+ if(!bino&&!night&&Q.brT!='kap'){const sx=qx+1.6*k,sy=deck-4*k,sw=1.8*k,sh=1.8*k; /* rechts daneben Tafel „Ankern verboten“: weiß mit rotem Rand, schwarzer Anker, roter Schrägbalken */
   ctx.fillStyle='#2b2f33';ctx.fillRect(sx+sw/2-.15*k,sy+sh,.3*k,deck-sy-sh);ctx.fillStyle='#d32f2f';ctx.fillRect(sx,sy,sw,sh);ctx.fillStyle='#fff';ctx.fillRect(sx+sw*.1,sy+sh*.1,sw*.8,sh*.8);
   const ax=sx+sw/2,ay=sy+sh/2,u=sw*.3;ctx.strokeStyle='#111';ctx.lineWidth=Math.max(1,u*.18);ctx.beginPath();ctx.moveTo(ax,ay-u*.9);ctx.lineTo(ax,ay+u*.8);ctx.moveTo(ax-u*.45,ay-u*.55);ctx.lineTo(ax+u*.45,ay-u*.55);ctx.moveTo(ax-u*.8,ay+u*.2);ctx.quadraticCurveTo(ax-u*.6,ay+u*.9,ax,ay+u*.8);ctx.quadraticCurveTo(ax+u*.6,ay+u*.9,ax+u*.8,ay+u*.2);ctx.stroke();ctx.beginPath();ctx.arc(ax,ay-u*1.05,u*.18,0,7);ctx.stroke();
   ctx.strokeStyle='#d32f2f';ctx.lineWidth=Math.max(1,sw*.12);ctx.beginPath();ctx.moveTo(sx+sw*.15,sy+sh*.15);ctx.lineTo(sx+sw*.85,sy+sh*.85);ctx.stroke()}
