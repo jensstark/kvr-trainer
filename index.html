@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.1.2
+KVR-Trainer 2.1.3
 
 MIT License
 
@@ -96,7 +96,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.1.2</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.1.3</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -187,7 +187,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.1.2 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.1.3 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -220,8 +220,8 @@ const TW=(l,h)=>({k:'stern',c:'Y',l,t:0,h});
 const RD=(c,l,h,t=0)=>({k:'round',c,l,t,h});
 const FL=(c,l,h,p)=>({k:'flash',c,l,t:0,h,p});
 const ISO=(k,l,h,t=0)=>({k,c:'Y',l,t,h});
-const HVAR={power_big:['big','big','tanker','gas','frigate'],anchor:['big','tanker','gas'],cbd:['big','tanker','tanker'],nuc:['big','tanker','gas'],nuc_still:['big','tanker','gas'],aground:['big','tanker','gas'],dg:['tanker','gas'],power_small:['small','small','tug','sar'],police:['small','sar']}; // Erscheinungsformen beim Erkennen
-const HLM={frigate:{s:[18,15,6.5],m:[[26,26],[-10,31]],st:[-62,6]},tug:{s:[5,5.5,3.8],m:[[6,10.5]],st:[-14,3]},sar:{s:[1,5.5,2.8],m:[[3,10]],st:[-11.5,2.6],fl:[0,9.2]},hadag:{s:[0,5,3.2],m:[[2,9.5]],st:[-14,2.6]},tanker:{dk:5.6},gas:{dk:7.6}}; // Lichter an den Aufbau der Erscheinungsform
+const HVAR={power_big:['big','big','tanker','gas','frigate'],anchor:['big','tanker'],cbd:['big','tanker','tanker'],nuc:['big','tanker','gas'],nuc_still:['big','tanker','gas'],aground:['big','tanker'],dg:['tanker','gas'],power_small:['small','small','tug','sar'],police:['small','sar']}; // Erscheinungsformen beim Erkennen
+const HLM={frigate:{s:[18,15,6.5],m:[[14,27],[-10,31]],st:[-62,6]},tug:{s:[5,5.5,3.8],m:[[6,11.5]],st:[-14,3]},sar:{s:[1,5.5,2.8],m:[[3,10]],st:[-11.5,2.6],fl:[0,9.2]},hadag:{s:[0,5,3.2],m:[[2,9.5]],st:[-14,2.6]},tanker:{dk:5.6,m:[[32,22],[-30,32]],st:[-60,7],aw:-59},gas:{dk:7.6,m:[[32,24],[-30,33]],st:[-60,8]}}; // Lichter an den Aufbau der Erscheinungsform
 const BIG=()=>[M(30,22),M(-28,32),...SD(-38,17,9),ST(-55,9)]; // Anlage I Nr. 3 a: Topplichter mind. halbe Länge auseinander, vorderes höchstens ¼ Länge hinter dem Vorsteven; Seitenlichter an den Brückennocken
 const SMALL=()=>[M(5,11),...SD(0,6,3.5),ST(-17,4)];
 const HULL={
@@ -229,14 +229,14 @@ const HULL={
  small:[{l0:-17,l1:17,b:7,fb:3,sup:[[-9,3,7]]}],
  big:[{l0:-55,l1:55,b:18,fb:8,sup:[[-53,-33,17]]}],
  fish:[{l0:-14,l1:14,b:6,fb:3,sup:[[-3,6,6.5]]}],
- kutter:[{l0:-10,l1:10,b:5.6,fb:1.7,sup:[[-1.5,3,4.6]]}],
+ kutter:[{l0:-10,l1:10,b:5.6,fb:1.7,sup:[[-1.5,3,4.6]]}], // Fischkutter um 20 m wie an Nord- und Ostsee üblich
  trawler:[{l0:-35,l1:35,b:13,fb:5,sup:[[6,24,14]]}], // Hecktrawler über 50 m: Aufbau vorn, Heckgalgen achtern
  tanker:[{l0:-60,l1:60,b:20,fb:5,sup:[[-58,-38,18]]}], // Öltanker: Brücke achtern, flaches Deck mit Rohrleitungen
  gas:[{l0:-60,l1:60,b:20,fb:7,sup:[[-58,-38,19]]}], // Gastanker mit Kugeltanks
  frigate:[{l0:-62,l1:62,b:16,fb:6,sup:[[-30,22,13],[8,20,19]]}], // Fregatte der Marine, grau
  tug:[{l0:-14,l1:14,b:9,fb:2.5,sup:[[0,9,7]]}], // Schlepper
  sar:[{l0:-11.5,l1:11.5,b:6,fb:2.2,sup:[[-4,6,5.2],[-1,5,7.2]]}], // Seenotrettungskreuzer der 23-m-Klasse
- hadag:[{l0:-14,l1:14,b:7,fb:1.6,sup:[[-11,11,4.4],[-1.5,3.5,6.6]]}], // HADAG-Hafenfähre // Fischkutter um 20 m wie an Nord- und Ostsee üblich
+ hadag:[{l0:-14,l1:14,b:7,fb:1.6,sup:[[-11,11,4.4],[-1.5,3.5,6.6]]}], // HADAG-Hafenfähre
  tow:[{l0:-12,l1:12,b:7,fb:3,sup:[[-4,6,7.5]]},{l0:-90,l1:-48,b:12,fb:4,sup:[]}],
  towlong:[{l0:-12,l1:12,b:7,fb:3,sup:[[-4,6,7.5]]},{l0:-262,l1:-220,b:12,fb:4,sup:[]}],
  push:[{l0:-10,l1:10,b:8,fb:3,sup:[[-6,3,9]]},{l0:11,l1:70,b:14,fb:3.5,sup:[]}],
@@ -260,7 +260,7 @@ const T={
  push:{n:'Schubverband (nicht starr verbunden)',hull:'push',L:()=>[M(3,13),M(3,11),...SD(0,6,4),ST(-10,4),...SD(68,4,7)],r:'Regel 24 c, f',d:'Schubschiff: zwei Topplichter übereinander, Seitenlichter, Hecklicht – aber kein gelbes Schlepplicht. Das geschobene Fahrzeug führt vorn Seitenlichter.'},
  along:{n:'Längsseits schleppender Verband',hull:'along',L:()=>[M(6,13),M(6,11),...SD(2,6,4),ST(-12,4),...SD(24,3,5.5,-10),ST(-20,3,-10)],r:'Regel 24 c, f',d:'Schlepper: zwei Topplichter übereinander, Seitenlichter, Hecklicht, kein Schlepplicht. Das längsseits geschleppte Fahrzeug: vorn Seitenlichter und ein Hecklicht.'},
  trawl:{n:'Trawler beim Fischen (mit Fahrt durchs Wasser)',hull:'kutter',L:()=>[RD('G',.8,8),RD('W',.8,6),...SD(1,3.3,2.3),ST(-10,2.4)],day:[{s:'hour',l:.8,h:7.6}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 b',d:'Grün über Weiß rundum; Seitenlichter und Hecklicht nur bei Fahrt durchs Wasser. Unter 50 m ist das achtere Topplicht freigestellt. Am Tage ein Stundenglas. In nächster Nähe anderer Fischer sind Zusatzzeichen nach Anlage II möglich (z. B. Weiß über Rot beim Einholen, Rot über Rot bei festgekommenem Netz) – nicht mit Lotse oder manövrierunfähig verwechseln.'},
- trawl_big:{n:'Trawler, wahrscheinlich 50 m oder länger, beim Fischen (mit Fahrt durchs Wasser)',hull:'trawler',L:()=>[RD('G',18,21),RD('W',18,18.5),M(-20,24),...SD(10,12,6.5),ST(-35,5)],day:[{s:'hour',l:18,h:21}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 b',d:'Grün über Weiß rundum und ein Topplicht achterlicher und höher als das grüne Licht – Pflicht ab 50 m, unter 50 m freigestellt (Regel 26 b ii); bei Fahrt durchs Wasser Seitenlichter und Hecklicht. Am Tage ein Stundenglas. In nächster Nähe anderer Fischer kann ein Trawler zusätzlich Zeichen nach Anlage II zeigen: zwei weiße Lichter übereinander beim Ausbringen, Weiß über Rot beim Einholen, Rot über Rot bei festgekommenem Netz – jeweils tiefer als Grün über Weiß.'},
+ trawl_big:{n:'Trawler, wahrscheinlich 50 m oder länger, beim Fischen (mit Fahrt durchs Wasser)',hull:'trawler',L:()=>[RD('G',18,21),RD('W',18,18.5),M(-20,30),...SD(10,12,6.5),ST(-35,5)],day:[{s:'hour',l:18,h:21}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 b',d:'Grün über Weiß rundum und ein Topplicht achterlicher und höher als das grüne Licht – Pflicht ab 50 m, unter 50 m freigestellt (Regel 26 b ii); bei Fahrt durchs Wasser Seitenlichter und Hecklicht. Am Tage ein Stundenglas. In nächster Nähe anderer Fischer kann ein Trawler zusätzlich Zeichen nach Anlage II zeigen: zwei weiße Lichter übereinander beim Ausbringen, Weiß über Rot beim Einholen, Rot über Rot bei festgekommenem Netz – jeweils tiefer als Grün über Weiß.'},
  fish:{n:'Fischendes Fahrzeug, nicht trawlend (mit Fahrt durchs Wasser)',hull:'kutter',L:()=>[RD('R',.8,8),RD('W',.8,6),...SD(1,3.3,2.3),ST(-10,2.4)],day:[{s:'hour',l:.8,h:7.6}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 c',d:'Rot über Weiß rundum; Seitenlichter und Hecklicht nur bei Fahrt durchs Wasser. Am Tage ein Stundenglas.'},
  fish_still:{n:'Fischendes Fahrzeug ohne Fahrt durchs Wasser',hull:'kutter',side:0,L:()=>[RD('R',.8,8),RD('W',.8,6)],day:[{s:'hour',l:.8,h:7.6}],dk:'fishing',dn:'Fischendes Fahrzeug',r:'Regel 26 c',d:'Rot über Weiß rundum; ohne Fahrt durchs Wasser keine Seitenlichter und kein Hecklicht. Am Tage ein Stundenglas.'},
  fish_gear:{n:'Fischendes Fahrzeug, Fanggerät über 150 m ausgebracht',hull:'kutter',L:()=>[RD('R',.8,8),RD('W',.8,6),RD('W',-2,4.2,3.2),...SD(1,3.3,2.3),ST(-10,2.4)],day:[{s:'hour',l:.8,h:7.6},{s:'coneU',l:-2,h:5.2,t:3.2}],dk:'fishgear',dn:'Fischendes Fahrzeug mit Fanggerät über 150 m',r:'Regel 26 c ii',d:'Zusätzlich zu Rot über Weiß ein weißes Rundumlicht in Richtung des Fanggeräts; am Tage dort ein Kegel mit der Spitze nach oben.'},
@@ -846,12 +846,12 @@ function genHH(night){
  if(c=='r3')return mk({kind:'plain',prompt:'Darfst du kreuzen?',sit:'Du: Segelyacht 11 m unter Segeln. Nach dem Auslaufen aus dem Rüschkanal willst du elbabwärts – der Wind kommt genau von vorn aus West.'},
   'Ja, aber du darfst die durchgehende Schifffahrt nicht behindern',
   ['Nein – im Hamburger Hafen ist Segeln verboten','Ja – als Segelfahrzeug müssen Maschinenfahrzeuge dir ausweichen','Nur zwischen den Tonnen des Fahrwassers'],
-  'Segelfahrzeuge, die kreuzen müssen, dürfen die durchgehende Schifffahrt nicht behindern. Die KVR-Regel „Maschine weicht Segel“ hilft dir hier nicht: Im engen Fahrwasser darf ein Segelfahrzeug ein Fahrzeug, das nur innerhalb des Fahrwassers sicher fahren kann, ohnehin nicht behindern.',
-  `${HVO} § 21 Abs. 1 Satz 2; KVR Regel 9 b`);
- if(c=='r4')return mk({kind:'plain',prompt:'Was ist das für ein Feuer, und was folgt daraus für dich?',sit:`${OWNH} Nachts, Ausfahrt Rüschkanal. Auf dem östlichen Molenkopf der Einfahrt steht ein rotes Feuer Iso.R.4s, weit dahinter im Westen ein zweites, höheres rotes Feuer mit derselben Kennung.`},
-  'Unterfeuer der Richtfeuerlinie Finkenwerder (273°): Talfahrer steuern auf dieser Linie auf die Einfahrt zu – rechne mit Großschiffen, die direkt auf dich zuhalten',
+  'Segelfahrzeuge, die kreuzen müssen, dürfen die durchgehende Schifffahrt nicht behindern. Im Hamburger Hafen gelten alle Verkehrsflächen als Fahrwasser im Sinne der SeeSchStrO; dort hat die dem Fahrwasser folgende Schifffahrt Vorfahrt, und wer kreuzt oder quert, darf sie nicht behindern. Die KVR-Regel „Maschine weicht Segel“ hilft dir hier also nicht.',
+  `${HVO} § 21 Abs. 1 Satz 2, § 4 Abs. 2; SeeSchStrO § 25 Abs. 1 und 2`);
+ if(c=='r4')return mk({kind:'plain',night:true,prompt:'Was ist das für ein Feuer, und was folgt daraus für dich?',sit:`${OWNH} Nachts, Ausfahrt Rüschkanal. Laut Seekarte steht auf dem östlichen Molenkopf der Einfahrt ein rotes Feuer Iso.R.4s (6 m); rund 1 km westlich steht auf 32 m ein zweites rotes Feuer mit derselben Kennung.`},
+  'Unterfeuer der Richtfeuerlinie Finkenwerder (273°): Talfahrer steuern auf dieser Linie in Richtung der Einfahrt – achte beim Auslaufen besonders auf Schiffe von Osten',
   ['Backbord-Molenfeuer des Rüschkanals – beim Auslaufen an Backbord lassen','Sperrfeuer – das Auslaufen ist verboten, solange es brennt','Feuer eines Ankerliegers vor der Einfahrt'],
-  'Laut Seekarte (OpenSeaMap) steht auf dem östlichen Molenkopf das <b>Unterfeuer Finkenwerder</b>, Iso.R.4s, 6 m; das <b>Oberfeuer</b> steht rund 1 km westlich auf 32 m Höhe. Die Leitlinie 273° führt elbabwärts fahrende Schiffe genau auf diese Stelle zu. Beim Auslaufen also besonders nach Osten schauen: Ein Talfahrer auf der Richtlinie kommt von dort direkt auf dich zu.',
+  'Laut Seekarte (OpenSeaMap) steht auf dem östlichen Molenkopf das <b>Unterfeuer Finkenwerder</b>, Iso.R.4s, 6 m; das <b>Oberfeuer</b> steht rund 1 km westlich auf 32 m Höhe. Die Leitlinie 273° führt elbabwärts fahrende Schiffe aus Richtung Teufelsbrück in Richtung dieser Stelle. Beim Auslaufen also besonders nach Osten schauen: Talfahrer kommen von dort auf die Einfahrt zu, bevor sie dem Fahrwasserverlauf folgen. Die Angaben stammen aus OpenSeaMap; maßgeblich sind amtliche Seekarte und Leuchtfeuerverzeichnis.',
   'OpenSeaMap (Finkenwerder Unterfeuer/Oberfeuer, Leitlinie 273°); '+HVO+' § 20 Abs. 4 Nr. 1');
  if(c=='k1')return mk({kind:'ves',v:{k:'power_small',phi:30,var:0,hl:'hadag'},b:-50,prompt:'Wer hat Vorrang?',sit:`${OWNH} Du läufst aus dem Köhlfleet in die Elbe aus. Von Backbord kommt auf der Elbe eine HADAG-Hafenfähre.`},
   'Die Fähre – Fahrzeuge im Hauptfahrwasser haben Vorrang vor Fahrzeugen aus Nebenfahrwassern',
@@ -866,9 +866,9 @@ function genHH(night){
  if(c=='k3')return mk({kind:'plain',prompt:'Darfst du gleich südlich des südlichen Tonnenstrichs fahren?',sit:`${OWNH} Du läufst aus dem Köhlfleet aus und willst elbabwärts Richtung Wedel.`},
   'Nein – diese Ausnahme gilt erst ab der Einfahrt Rüschkanal; bis dahin nach Möglichkeit die rechte Fahrwasserseite halten',
   ['Ja – auslaufende Sportfahrzeuge dürfen im ganzen Hafen außerhalb der Tonnen fahren','Ja – aber nur unter Segeln','Nein – Sportfahrzeuge müssen immer in der Mitte des Fahrwassers fahren'],
-  'Die Erlaubnis, die Flächen südlich des südlichen Tonnenstrichs zu benutzen, gilt für auslaufende Sportfahrzeuge nur im Hauptfahrwasser der Unterelbe <b>von der Einfahrt Rüschkanal bis zur Landesgrenze</b>. Das Köhlfleet mündet weiter elbaufwärts. Bis zum Rüschkanal gilt die allgemeine Regel: nach Möglichkeit rechte Seite halten und die Verkehrswege nicht länger als nötig beanspruchen.',
-  `${HVO} § 21 Abs. 1 Satz 1, § 20 Abs. 1`);
- return mk({kind:'ves',v:{k:'dg',phi:80,var:0,hl:'tanker'},b:-30,night:false,prompt:'Welchen Abstand musst du mindestens halten?',sit:'Du: Motorboot 10 m, der Auspuff hat keinen Funkenfänger. Im Köhlfleet kommt dir dieser Tanker mit der Flagge „B“ entgegen.'},
+  'Die Erlaubnis, die Flächen südlich des südlichen Tonnenstrichs zu benutzen, gilt für auslaufende Sportfahrzeuge nur im Hauptfahrwasser der Unterelbe <b>von der Einfahrt Rüschkanal bis zur Landesgrenze</b>. Das Köhlfleet mündet weiter elbaufwärts. Bis zum Rüschkanal gilt die allgemeine Regel: nach Möglichkeit rechte Seite halten – elbabwärts also die Nordseite – und die Verkehrswege nicht länger als nötig beanspruchen. Die linke Seite ist nur auf kurzen Strecken zwischen benachbarten Hafenbecken, Einfahrten oder Liegeplätzen zulässig, und nur, wenn die durchgehende Schifffahrt nicht gefährdet wird.',
+  `${HVO} § 21 Abs. 1 Satz 1, § 20 Abs. 1 Satz 1 und 2`);
+ return mk({kind:'ves',v:{k:'dg',phi:-25,var:0,hl:'tanker'},b:-20,prompt:'Welchen Abstand musst du mindestens halten?',sit:`Du: Motorboot 10 m, der Auspuff hat keinen Funkenfänger. Im Köhlfleet kommt dir dieser Tanker entgegen; er zeigt ${night?'zusätzlich ein rotes Rundumlicht':'die Flagge „B“'}.`},
   'Mindestens 30 m',
   ['Mindestens 10 m','Mindestens 100 m','Keinen festen Abstand – nur Sog und Wellenschlag vermeiden'],
   'Fahrzeuge mit laufenden Verbrennungsmotoren ohne wirksamen Funkenfänger müssen im Hamburger Hafen von Fahrzeugen mit den Sichtzeichen für bestimmte gefährliche Güter (Flagge „B“, nachts rotes Rundumlicht) mindestens 30 m Abstand halten. Die SeeSchStrO verlangt allgemein einen ausreichenden Sicherheitsabstand, besonders wegen Funkenflugs.',
@@ -882,17 +882,17 @@ function genMar(night){
   ['Ja – Munition gehört zu den bestimmten gefährlichen Gütern','Ja, aber nur im Nord-Ostsee-Kanal','Nur vor Anker'],
   'Fahrzeuge mit bestimmten gefährlichen Gütern zeigen am Tage die Flagge „B“, nachts ein rotes Rundumlicht. Die Anlage nimmt Kriegsfahrzeuge ausdrücklich aus. Halte trotzdem Abstand.',
   'SeeSchStrO Anlage II.1 Nr. 6');
- if(c=='star')return mk({kind:'ves',night:true,v:{k:'power_big',phi:60,var:0,hl:'frigate'},b:15,flare:1,prompt:'Was bedeutet das?',sit:'Ostsee, nachts. Du hältst auf dieses Fahrzeug zu. Es ist eine Fregatte der Marine; plötzlich steigen Leuchtkugeln mit weißen Sternen auf.'},
+ if(c=='star')return mk({kind:'ves',night:true,v:{k:'power_big',phi:60,var:0,hl:'frigate'},b:15,flare:1,prompt:'Was bedeutet das?',sit:'Kieler Förde, nachts. Du hältst auf dieses Fahrzeug zu. Es ist eine Fregatte der Marine; plötzlich steigen Leuchtkugeln mit weißen Sternen auf.'},
   'Du näherst dich in gefahrdrohender Weise – ausreichenden Abstand halten',
   ['Notsignal – du musst Hilfe leisten','Die Fregatte grüßt','Sie kündigt an, dass sie dir ausweicht'],
   'Fahrzeuge der Bundeswehr und der Bundespolizei sowie Maschinenfahrzeuge, die Schießscheiben schleppen, schießen nachts Leuchtkugeln mit weißen Sternen, wenn sich ihnen ein Fahrzeug in gefahrdrohender Weise nähert. Von ihnen ist ausreichender Abstand zu halten. Nicht verwechseln: Ein Notsignal sind <b>rote</b> Sterne.',
   'SeeSchStrO Anlage II.1 Nr. 3; KVR Anlage IV');
- if(c=='sar')return mk({kind:'ves',night:true,v:{k:'police',phi:-40,var:0,hl:'sar'},b:-20,prompt:'Was bedeutet das blaue Funkellicht?',sit:'Deutsche Bucht, nachts. Ein Seenotrettungskreuzer der DGzRS läuft mit hoher Fahrt.'},
+ if(c=='sar')return mk({kind:'ves',night:true,v:{k:'police',phi:-40,var:0,hl:'sar'},b:-20,prompt:'Was bedeutet das blaue Funkellicht?',sit:'Elbmündung vor Cuxhaven, nachts. Ein Seenotrettungskreuzer der DGzRS läuft mit hoher Fahrt.'},
   'Er ist im Rettungseinsatz und darf von der SeeSchStrO abweichen, soweit das dringend geboten ist – behindere ihn nicht',
   ['Er ist manövrierbehindert – du musst ihm wie einem Wegerechtschiff ausweichen','Er fordert dich zum Stoppen auf','Er sucht ein Fahrzeug in Seenot – du musst ihm folgen'],
-  'Fahrzeuge der DGzRS zeigen bei einem Rettungseinsatz ein dauerndes blaues Funkellicht, ebenso Fahrzeuge des öffentlichen Dienstes bei polizeilichen Aufgaben. Sie sind dann von den Vorschriften der SeeSchStrO befreit, soweit das dringend geboten ist. Die KVR gelten weiter; rechne aber mit ungewöhnlichem Verhalten und mach ihm Platz.',
+  'Fahrzeuge der DGzRS zeigen bei einem Rettungseinsatz ein dauerndes blaues Funkellicht, ebenso Fahrzeuge des öffentlichen Dienstes bei polizeilichen Aufgaben. Unabhängig vom Licht sind sie bei Such- und Rettungseinsätzen von den Vorschriften der SeeSchStrO befreit, soweit das dringend geboten ist. Die KVR gelten weiter; rechne aber mit ungewöhnlichem Verhalten und mach ihm Platz.',
   'SeeSchStrO § 7, Anlage II.1 Nr. 1');
- return mk({kind:'ves',v:{k:'dg',phi:172,var:0,hl:'gas'},b:8,prompt:'Was gilt für dich?',sit:`Elbe vor Brunsbüttel, ${night?'nachts':'am Tage'}. Du willst diesen Gastanker überholen; ${night?'er zeigt zusätzlich ein rotes Rundumlicht':'er führt die Flagge „B“'}.`},
+ return mk({kind:'ves',v:{k:'dg',phi:160,var:0,hl:'gas'},b:10,prompt:'Was gilt für dich?',sit:`Elbe vor Brunsbüttel, ${night?'nachts':'am Tage'}. Du willst diesen Gastanker überholen; ${night?'er zeigt zusätzlich ein rotes Rundumlicht':'er führt die Flagge „B“'}.`},
   'Ausreichenden Sicherheitsabstand halten – besonders wegen Funkenflugs',
   ['Du darfst ihn wie jedes andere Fahrzeug dicht passieren','Längsseitsgehen ist erlaubt, wenn du vorher anfragst','Das Zeichen gilt nur vor Anker – in Fahrt ist es bedeutungslos'],
   'Die Flagge „B“ bzw. das rote Rundumlicht kennzeichnen Fahrzeuge mit bestimmten gefährlichen Gütern – auch vor Anker und festgemacht. Andere Fahrzeuge müssen unter besonderer Berücksichtigung des Funkenflugs einen ausreichenden Sicherheitsabstand einhalten.',
@@ -1604,7 +1604,7 @@ function drawVessel(night,tt){
  const v=Q.v,t=T[v.k];if(t.hull=='sail'&&v.cat===undefined)v.cat=Math.random()<.3; // Segler: gelegentlich ein Katamaran
  if(v.hl===undefined)v.hl=(Q.cat=='ves'||v.k=='dg'||v.k=='police')&&HVAR[v.k]?pick(HVAR[v.k]):null; // Erscheinungsform nur dort, wo kein Text den Schiffstyp festlegt
  const hk=v.hl||t.hull,isBigH=['big','tanker','gas','frigate','trawler'].includes(hk),lm=HLM[hk];
- let mi=0;const L=t.L(v.var).map(x=>{if(!lm)return x;if(lm.s&&(x.k=='G'||x.k=='R'))return {...x,l:lm.s[0],h:lm.s[1],t:Math.sign(x.t)*lm.s[2]};if(lm.m&&x.k=='mast'){const m=lm.m[Math.min(mi++,lm.m.length-1)];return {...x,l:m[0],h:m[1]}}if(lm.st&&x.k=='stern')return {...x,l:lm.st[0],h:lm.st[1]};if(lm.fl&&x.k=='flash')return {...x,l:lm.fl[0],h:lm.fl[1]};if(lm.dk&&x.k=='deck')return {...x,h:lm.dk};return x}),hulls=v.cat&&t.hull=='sail'?HULL.cat:HULL[hk],phi=(v.phi-(Q.vd?Q.vb||0:0))*R,day=dayOf(t,v.var); // mit echter Peilung blickt die Kamera in Kursrichtung: Lage im Bild = Blickwinkel minus Peilung; Lichter weiter nach dem wahren Blickwinkel
+ let mi=0;const L=t.L(v.var).map(x=>{if(!lm)return x;if(lm.s&&(x.k=='G'||x.k=='R'))return {...x,l:lm.s[0],h:lm.s[1],t:Math.sign(x.t)*lm.s[2]};if(lm.m&&x.k=='mast'){const m=lm.m[Math.min(mi++,lm.m.length-1)];return {...x,l:m[0],h:m[1]}}if(lm.st&&x.k=='stern')return {...x,l:lm.st[0],h:lm.st[1]};if(lm.fl&&x.k=='flash')return {...x,l:lm.fl[0],h:lm.fl[1]};if(lm.dk&&x.k=='deck')return {...x,h:lm.dk};if(lm.aw&&x.k=='round'&&x.c=='W'&&x.l<-50)return {...x,l:lm.aw};return x}),hulls=v.cat&&t.hull=='sail'?HULL.cat:HULL[hk],phi=(v.phi-(Q.vd?Q.vb||0:0))*R,day=dayOf(t,v.var); // mit echter Peilung blickt die Kamera in Kursrichtung: Lage im Bild = Blickwinkel minus Peilung; Lichter weiter nach dem wahren Blickwinkel
  const lmin=Math.min(...hulls.map(h=>h.l0)),lmax=Math.max(...hulls.map(h=>h.l1));
  const span=lmax-lmin,hmax=Math.max(hk=='plane'?9:18,...L.map(x=>x.h),...day.map(x=>x.h+3));
  // Zentralperspektive: Auge 2 m über Wasser wie in vpProj (Cockpit einer Yacht um 11 m), Bildwinkel 50°, Horizont bei HY(). Abstand so, dass das Fahrzeug etwa wie bisher das Bild füllt.
