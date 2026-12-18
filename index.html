@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-KVR-Trainer 2.1.7
+KVR-Trainer 2.1.8
 
 MIT License
 
@@ -97,7 +97,7 @@ h1 b{color:var(--port)}h1 i{font-style:normal;color:var(--stb)}
  <div class="score"><div id="sc">0 / 0<span>richtig</span></div><div id="st">0<span>Serie</span></div><div id="be">0<span>beste Serie</span></div></div>
 </div>
 <div class="wrap ctl">
- <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.1.7</span></div>
+ <div class="setbar"><button id="setbtn" class="setbtn" aria-haspopup="dialog">⚙ Einstellungen</button><span id="setsum" class="setsum"></span><span class="ver" style="color:var(--muted,#8a97a3);font-size:13px">Version 2.1.8</span></div>
 </div>
 </header>
 <dialog id="setdlg" aria-labelledby="setttl">
@@ -188,7 +188,7 @@ footer{color:var(--dim);font-size:14px;padding:28px 0 40px}
   <div class="fb" id="fb"><div><h2 id="fh"></h2><div id="ft"></div><button class="next" id="nx">Weiter (Enter)</button></div></div>
  </section>
 </div></main>
-<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.1.7 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
+<footer><div class="wrap ftr"><button id="aboutbtn" class="setbtn">Über den KVR-Trainer …</button><span>Version 2.1.8 · © 2026 Jens Stark · Übungsprogramm, nicht zur Navigation</span></div></footer>
 <dialog id="aboutdlg" class="dlg" aria-labelledby="aboutttl">
  <h2 id="aboutttl" tabindex="-1" autofocus style="outline:none">Über den KVR-Trainer</h2>
  <h3>Bedienung</h3>
@@ -834,7 +834,7 @@ const HVO='Hafenverkehrsordnung Hamburg (HVO)';
 function genHH(night){
  let c=pick(['r1','r2','r3','r4','k1','k2','k3','k4']),mk=(o,ans,others,exp,ref)=>{const opts=shuf([ans,...others]);return mkQ(Object.assign({cat:'hh',chart:'none',night,opts,ans,exp:`<p>${exp}</p><p class="ref">${ref}</p>`},o))};
  const OWNH='Du: Segelyacht 11 m, unter Motor.';const _mk=mk;
- mk=(o,...r)=>_mk(Object.assign({shore:{s:1+Math.floor(Math.random()*50),p:c=='k4'?'far':c[0]=='k'?'near':0}},(c=='r1'||c=='r4')?{posts:[{b:-18,d:104,h:4,c:'G'},{b:20,d:59,h:4,c:'Or'},{b:31,d:119,h:6,c:'R',ch:'Iso'}]}:{},o),...r); // Rüschkanal: F.G und F.Or auf Pfählen, Unterfeuer Iso.R.4s am Molenkopf (Lage nach OSM, Standort kurz vor der Einfahrt im Kanal) // Köhlfleet: Lotsenhaus Seemannshöft an der Mündung (nah), vor Övelgönne gegenüber am Südufer // gegenüberliegendes Elbufer im Bild
+ mk=(o,...r)=>_mk(Object.assign({shore:{s:1+Math.floor(Math.random()*50),p:c=='k4'?'far':c[0]=='k'?'near':0,n:c!='k4'}},(c=='r1'||c=='r4')?{posts:[{b:-18,d:104,h:4,c:'G'},{b:20,d:59,h:4,c:'Or'},{b:31,d:119,h:6,c:'R',ch:'Iso'}]}:{},o),...r); // Rüschkanal: F.G und F.Or auf Pfählen, Unterfeuer Iso.R.4s am Molenkopf (Lage nach OSM, Standort kurz vor der Einfahrt im Kanal) // Köhlfleet: Lotsenhaus Seemannshöft an der Mündung (nah), vor Övelgönne gegenüber am Südufer // gegenüberliegendes Elbufer im Bild
  if(c=='r1')return mk({C:0,kind:'ves',v:{k:'power_big',phi:-35,var:0,hl:'big'},b:55,prompt:'Wer hat Vorrang?',sit:`${OWNH} Du läufst aus dem Rüschkanal (Finkenwerder) nach Norden in die Elbe aus. Von Steuerbord kommt elbabwärts ein Containerschiff.`},
   'Das Containerschiff – Fahrzeuge im Hauptfahrwasser haben Vorrang vor Fahrzeugen aus sonstigen Verkehrsflächen',
   ['Du – er kommt von deiner Steuerbordseite, du von seiner Backbordseite: er muss ausweichen','Du – Fahrzeuge, die einen Hafen verlassen, haben Vorrang','Keiner – beide ändern den Kurs nach Steuerbord'],
@@ -1825,12 +1825,23 @@ function drawPosts(night,tt){ // Feuer auf Pfählen im Wasser an der Einfahrt (L
 }
 function hhShore(night,sh){ // Hafenufer: Kaje, Hallen, Tanks, Werft- und Containerbrücken; Abstand rund 450 m
  const hy=HY(),F=(W/2)/Math.tan(25*R),k=F/450;let r=((sh&&sh.s)||1)*9301+49297;const rn=()=>(r=(r*9301+49297)%233280)/233280;
+ if(sh&&sh.n){ // Nordufer gegenüber (Othmarschen, Nienstedten, Teufelsbrück): Elbstrand, Elbhang mit Parks, Villen und Häusern, Sportboothafen
+  const hp=[];for(let i=0;i<=24;i++)hp.push([-20+(W+40)*i/24,hy-(18+12*Math.sin(i*.7+(sh.s||1))+8*rn())*k]);
+  ctx.fillStyle=night?'#070b10':'#5f7f4e';ctx.beginPath();ctx.moveTo(-20,hy);for(const q of hp)ctx.lineTo(...q);ctx.lineTo(W+20,hy);ctx.fill(); // Hang
+  if(!night){for(let i=0;i<70;i++){const x=rn()*W,y=hy-rn()*26*k,rr=(3+rn()*4)*k;ctx.fillStyle=['#4a6b3d','#3f5f35','#577a46'][i%3];ctx.beginPath();ctx.arc(x,y,rr,0,7);ctx.fill()}} // Bäume
+  for(let i=0;i<16;i++){const x=rn()*W,w=(8+rn()*10)*k,h=(6+rn()*5)*k,y=hy-(6+rn()*16)*k;ctx.fillStyle=night?'#0a0e13':['#f1ede4','#e8e2d6','#f4f1ea','#d9cfc0'][i%4];ctx.fillRect(x,y-h,w,h);ctx.fillStyle=night?'#080b10':['#8e3f2c','#4a4f55','#7a3a2c'][i%3];ctx.beginPath();ctx.moveTo(x-k,y-h);ctx.lineTo(x+w/2,y-h-4*k);ctx.lineTo(x+w+k,y-h);ctx.fill();if(night){ctx.fillStyle='rgba(255,214,150,.8)';if(rn()<.7)ctx.fillRect(x+w*.3,y-h*.6,1.8,1.8)}} // Villen
+  ctx.fillStyle=night?'#0b0f14':'#d9c58f';ctx.fillRect(0,hy-2.5*k,W,2.5*k+1); // Elbstrand
+  const mx=W*(.15+rn()*.5); // Sportboothafen mit Masten
+  ctx.fillStyle=night?'#0b0f14':'#8a8a84';ctx.fillRect(mx,hy-1.5*k,40*k,1.5*k);ctx.strokeStyle=night?'#111820':'#d8d8d4';ctx.lineWidth=1;for(let i=0;i<12;i++){const x=mx+2*k+i*3.2*k;ctx.beginPath();ctx.moveTo(x,hy-1.5*k);ctx.lineTo(x,hy-(10+rn()*5)*k);ctx.stroke()}
+  if(night){ctx.fillStyle='rgba(255,214,150,.75)';for(let i=0;i<30;i++)ctx.fillRect(rn()*W,hy-rn()*24*k,1.6,1.6)}
+ }else{
  ctx.fillStyle=night?'#070b10':'#6f746f';ctx.fillRect(0,hy-3*k,W,3*k+1); // Kaje
  let x=-20;while(x<W+20){const t=rn(),w=(15+rn()*55)*k,h=(8+rn()*22)*k;
   if(t<.75){ctx.fillStyle=night?'#090d12':['#8f969b','#7b8a96','#a7a49b','#6f7f8c','#9a8f86'][Math.floor(rn()*5)];ctx.fillRect(x,hy-3*k-h,w,h);if(!night){ctx.fillStyle='rgba(0,0,0,.12)';ctx.fillRect(x,hy-3*k-h,w,h*.15)}} // Halle
   else if(t<.88){const n=1+Math.floor(rn()*3),d=(9+rn()*8)*k;for(let i=0;i<n;i++){ctx.fillStyle=night?'#090d12':'#c9c6bd';ctx.fillRect(x+i*d*1.15,hy-3*k-d*.9,d,d*.9);ctx.fillStyle=night?'#090d12':'#b3afa5';ctx.fillRect(x+i*d*1.15,hy-3*k-d*.9,d,d*.12)}x+=n*d*1.15} // Tanks
   else{const ch=(35+rn()*25)*k,cw=(18+rn()*12)*k,bl=(30+rn()*25)*k;ctx.strokeStyle=night?'#0b1016':rn()<.5?'#c7432f':'#3d6f9a';ctx.lineWidth=Math.max(1.5,1.6*k);ctx.beginPath();ctx.moveTo(x,hy-3*k);ctx.lineTo(x,hy-3*k-ch);ctx.moveTo(x+cw,hy-3*k);ctx.lineTo(x+cw,hy-3*k-ch);ctx.moveTo(x-bl*.4,hy-3*k-ch);ctx.lineTo(x+cw+bl,hy-3*k-ch);ctx.moveTo(x,hy-3*k-ch*.55);ctx.lineTo(x+cw,hy-3*k-ch*.55);ctx.stroke()} // Werft- oder Containerbrücke
   x+=w+rn()*12*k}
+ }
  if(sh&&sh.p&&!(sh.p=='near'&&(Q.b||0)<-20)){const near=sh.p=='near',kk=near?F/320:k,px=near?W*.84:W*.64,b=near?hy+F*1.5/320:hy-3*k; // Lotsenhaus Seemannshöft (1914, Backstein, Turm mit Uhr) an der Spitze der Landzunge zwischen Köhlfleet und Elbe
   const br=night?'#090d12':'#8e3f2c',rf=night?'#070a0e':'#4a4f55',bw=34*kk,bh=10*kk,tw=7*kk,th=33*kk;
   if(near){ctx.fillStyle=night?'#070a0e':'#6d6a62';ctx.fillRect(px-bw*.9,b,bw*1.9,3*kk)} // Kaimauer
